@@ -14,8 +14,8 @@ const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
-      <div className="bg-slate-950/95 border border-slate-700 px-3 py-2 rounded-xl shadow-xl text-xs backdrop-blur-md">
-        <p className="font-bold text-white mb-1">Over {data.over}</p>
+      <div className="bg-slate-950/95 border border-slate-700 px-3 py-2 rounded-xl shadow-xl text-xs">
+        <p className="font-bold text-ink-900 mb-1">Over {data.over}</p>
         <p className="text-emerald-400 font-semibold">{data.runs} Runs scored</p>
         {data.wickets > 0 && (
           <p className="text-red-400 font-semibold mt-0.5">
@@ -40,20 +40,20 @@ export default function ManhattanChart({ data = [], title = 'Manhattan Chart' })
   ];
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl backdrop-blur-md flex flex-col justify-between">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-blue-500/10 rounded-lg border border-blue-500/20 text-blue-400">
+          <div className="p-2 bg-stadium-800 rounded-lg border border-stadium-700 text-blue-400">
             <BarChart2 className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+            <h3 className="font-bold text-ink-900 text-base tracking-wide flex items-center gap-2">
               {title}
-              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-stadium-800 text-blue-300 font-mono">
                 Runs / Over
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Over-by-over run production and wickets</p>
+            <p className="text-xs text-ink-500">Over-by-over run production and wickets</p>
           </div>
         </div>
       </div>
@@ -91,15 +91,15 @@ export default function ManhattanChart({ data = [], title = 'Manhattan Chart' })
       <div className="flex items-center justify-center gap-4 mt-3 pt-3 border-t border-slate-800 text-xs">
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded bg-blue-500"></span>
-          <span className="text-slate-300">Normal Over</span>
+          <span className="text-ink-700">Normal Over</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded bg-emerald-500"></span>
-          <span className="text-slate-300">Big Over (&ge;12)</span>
+          <span className="text-ink-700">Big Over (&ge;12)</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded bg-red-500"></span>
-          <span className="text-slate-300">Wicket Over</span>
+          <span className="text-ink-700">Wicket Over</span>
         </div>
       </div>
     </div>

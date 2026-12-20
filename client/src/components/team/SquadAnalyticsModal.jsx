@@ -54,7 +54,7 @@ export const SquadAnalyticsModal = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -71,7 +71,7 @@ export const SquadAnalyticsModal = ({
               <span className="text-[10px] font-mono text-gold-400 font-bold uppercase tracking-widest block">
                 PERFORMANCE INTELLIGENCE
               </span>
-              <h2 className="font-display text-2xl font-black uppercase text-white">
+              <h2 className="font-display text-2xl font-black uppercase text-ink-900">
                 SQUAD ANALYTICS & ATTRIBUTES
               </h2>
             </div>
@@ -79,7 +79,7 @@ export const SquadAnalyticsModal = ({
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-ink-500 hover:text-ink-900 flex items-center justify-center transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -90,7 +90,7 @@ export const SquadAnalyticsModal = ({
           {/* Key Metrics Stat Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="bg-stadium-950 p-4 rounded-2xl border border-gold-500/30">
-              <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+              <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
                 SQUAD STRENGTH
               </span>
               <span className="font-display font-black text-2xl text-gold-400">
@@ -98,8 +98,8 @@ export const SquadAnalyticsModal = ({
               </span>
             </div>
 
-            <div className="bg-stadium-950 p-4 rounded-2xl border border-cyan-500/30">
-              <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+            <div className="bg-stadium-950 p-4 rounded-2xl border border-stadium-700">
+              <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
                 BATTING POWER
               </span>
               <span className="font-display font-black text-2xl text-cyan-400">
@@ -108,7 +108,7 @@ export const SquadAnalyticsModal = ({
             </div>
 
             <div className="bg-stadium-950 p-4 rounded-2xl border border-pitch-500/30">
-              <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+              <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
                 BOWLING ATTACK
               </span>
               <span className="font-display font-black text-2xl text-pitch-400">
@@ -116,8 +116,8 @@ export const SquadAnalyticsModal = ({
               </span>
             </div>
 
-            <div className="bg-stadium-950 p-4 rounded-2xl border border-purple-500/30">
-              <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+            <div className="bg-stadium-950 p-4 rounded-2xl border border-stadium-700">
+              <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
                 CHEMISTRY SYNERGY
               </span>
               <span className="font-display font-black text-2xl text-purple-400">
@@ -129,8 +129,8 @@ export const SquadAnalyticsModal = ({
           {/* Charts Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Team Attributes Radar Chart */}
-            <div className="bg-stadium-950 p-5 rounded-2xl border border-white/5 flex flex-col items-center">
-              <span className="text-xs font-mono font-bold uppercase text-slate-300 self-start mb-2">
+            <div className="bg-stadium-950 p-5 rounded-2xl border border-stadium-750 flex flex-col items-center">
+              <span className="text-xs font-mono font-bold uppercase text-ink-700 self-start mb-2">
                 1–120 Team Attribute Radar
               </span>
               <div className="w-full h-64">
@@ -152,8 +152,8 @@ export const SquadAnalyticsModal = ({
             </div>
 
             {/* Role Distribution Chart */}
-            <div className="bg-stadium-950 p-5 rounded-2xl border border-white/5 flex flex-col">
-              <span className="text-xs font-mono font-bold uppercase text-slate-300 mb-2">
+            <div className="bg-stadium-950 p-5 rounded-2xl border border-stadium-750 flex flex-col">
+              <span className="text-xs font-mono font-bold uppercase text-ink-700 mb-2">
                 Playing XI Role Distribution
               </span>
               <div className="w-full h-64">
@@ -176,29 +176,29 @@ export const SquadAnalyticsModal = ({
           </div>
 
           {/* Squad Balance Assessment Banner */}
-          <div className="p-4 rounded-2xl bg-stadium-950 border border-white/10 flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-stadium-950 border border-stadium-750 flex items-center justify-between">
             <div className="flex items-center gap-3">
               {balance.isBalanced ? (
                 <div className="w-9 h-9 rounded-xl bg-pitch-500/20 border border-pitch-500/40 text-pitch-400 flex items-center justify-center">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
               ) : (
-                <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-stadium-800 border border-stadium-700 text-amber-400 flex items-center justify-center">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
               )}
               <div>
-                <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+                <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
                   TACTICAL SQUAD BALANCE
                 </span>
-                <p className="font-display font-bold text-sm text-white">
+                <p className="font-display font-bold text-sm text-ink-900">
                   {balance.summary || 'Squad assembled with complete Playing XI'}
                 </p>
               </div>
             </div>
 
             <div className="text-right">
-              <span className="text-[10px] font-mono text-slate-400 block font-bold">TOTAL SPENT</span>
+              <span className="text-[10px] font-mono text-ink-500 block font-bold">TOTAL SPENT</span>
               <span className="font-display font-black text-sm text-gold-400">
                 {team.totalSpending || 0} Points
               </span>

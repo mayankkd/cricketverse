@@ -69,20 +69,20 @@ export default function MatchHighlights({ highlights = [] }) {
   }, [displayList, activeFilter]);
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl backdrop-blur-md">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div className="flex items-center gap-2">
           <div className="p-2 bg-rose-500/10 rounded-lg border border-rose-500/20 text-rose-400">
             <Film className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+            <h3 className="font-bold text-ink-900 text-base tracking-wide flex items-center gap-2">
               Match Highlights & Replays
               <span className="text-xs px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-mono">
                 Key Moments
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Instant replay of boundaries, maximums and decisive wickets</p>
+            <p className="text-xs text-ink-500">Instant replay of boundaries, maximums and decisive wickets</p>
           </div>
         </div>
 
@@ -92,11 +92,7 @@ export default function MatchHighlights({ highlights = [] }) {
             <button
               key={f}
               onClick={() => setActiveFilter(f)}
-              className={`px-2.5 py-1 rounded-md transition-colors ${
-                activeFilter === f
-                  ? 'bg-rose-600 text-white font-semibold shadow'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
+              className={`px-2.5 py-1 rounded-md transition-colors ${ activeFilter === f ? 'bg-rose-600 text-ink-900 font-semibold shadow' : 'text-ink-500 hover:text-ink-900' }`}
             >
               {f === 'ALL' ? 'All Moments' : f === 'WICKETS' ? 'Wickets' : f === 'SIXES' ? 'Sixes' : 'Fours'}
             </button>
@@ -117,23 +113,19 @@ export default function MatchHighlights({ highlights = [] }) {
               className="bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 hover:border-rose-500/40 p-3.5 rounded-xl cursor-pointer transition-all duration-200 group flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                  h.badge === 'SIX' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' :
-                  h.badge === 'FOUR' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
-                  'bg-red-500/20 text-red-300 border border-red-500/30'
-                }`}>
+                <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${ h.badge === 'SIX' ? 'bg-stadium-800 text-purple-300 border border-stadium-700' : h.badge === 'FOUR' ? 'bg-stadium-800 text-emerald-300 border border-stadium-700' : 'bg-red-500/20 text-red-300 border border-red-500/30' }`}>
                   {h.badge}
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">
+                <span className="text-[11px] font-mono text-ink-500">
                   Over {h.over}
                 </span>
               </div>
 
-              <h4 className="text-xs font-semibold text-white group-hover:text-rose-400 transition-colors line-clamp-2 mb-2">
+              <h4 className="text-xs font-semibold text-ink-900 group-hover:text-rose-400 transition-colors line-clamp-2 mb-2">
                 {h.title}
               </h4>
 
-              <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-700/40">
+              <div className="flex items-center justify-between text-[11px] text-ink-500 pt-2 border-t border-slate-700/40">
                 <span className="truncate max-w-[140px]">{h.striker}</span>
                 <span className="flex items-center gap-1 text-rose-400 font-semibold group-hover:translate-x-0.5 transition-transform">
                   <PlayCircle className="w-3.5 h-3.5" /> Replay

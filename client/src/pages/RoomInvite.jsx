@@ -161,16 +161,16 @@ export const RoomInvite = () => {
           <AlertCircle className="w-8 h-8" />
         </div>
         <div>
-          <h1 className="font-display text-2xl font-black uppercase text-white">
+          <h1 className="font-display text-2xl font-black uppercase text-ink-900">
             INVITATION LINK INVALID
           </h1>
-          <p className="text-xs font-mono text-slate-400 mt-2 leading-relaxed">
+          <p className="text-xs font-mono text-ink-500 mt-2 leading-relaxed">
             {error || 'This invitation link has either been revoked by the host, expired, or does not exist.'}
           </p>
         </div>
         <Link
           to="/rooms/join"
-          className="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs px-6 py-3 rounded-xl shadow-gold-glow"
+          className="inline-flex items-center gap-2 bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs px-6 py-3 rounded-xl"
         >
           BROWSE ACTIVE ROOMS <ArrowRight className="w-4 h-4" />
         </Link>
@@ -187,37 +187,37 @@ export const RoomInvite = () => {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 space-y-8">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-stadium-900 via-stadium-850 to-gold-950/40 border border-gold-500/40 p-6 sm:p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+      <div className="bg-white border border-gold-500/40 p-6 sm:p-8 rounded-3xl shadow-2xl relative overflow-hidden">
         <div className="flex items-center justify-between gap-4 mb-4">
           <span className="bg-gold-500/20 text-gold-400 border border-gold-500/40 text-[10px] font-mono font-bold px-3 py-1 rounded-full uppercase">
             EXCLUSIVE ARENA INVITATION
           </span>
-          <span className="text-xs font-mono text-slate-400">
-            Room: <strong className="text-white font-bold">{room.roomCode}</strong>
+          <span className="text-xs font-mono text-ink-500">
+            Room: <strong className="text-ink-900 font-bold">{room.roomCode}</strong>
           </span>
         </div>
 
-        <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-white tracking-wide">
+        <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-ink-900 tracking-wide">
           {room.name}
         </h1>
-        <p className="text-xs font-mono text-slate-400 mt-1">
-          Host: <strong className="text-gold-400">{room.hostUsername}</strong> • Format: <strong className="text-white">{room.format}</strong> • Purse: <strong className="text-gold-300">{room.budgetPerTeam || (room.format === 'Test' ? 50 : room.format === 'ODI' ? 40 : 30)} Points</strong> per team
+        <p className="text-xs font-mono text-ink-500 mt-1">
+          Host: <strong className="text-gold-400">{room.hostUsername}</strong> • Format: <strong className="text-ink-900">{room.format}</strong> • Purse: <strong className="text-gold-300">{room.budgetPerTeam || (room.format === 'Test' ? 50 : room.format === 'ODI' ? 40 : 30)} Points</strong> per team
         </p>
 
         {/* Live Capacity Indicators */}
         <div className="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-stadium-800">
-          <div className="bg-stadium-950 p-3 rounded-xl border border-white/5 text-center">
-            <span className="text-[10px] font-mono text-slate-400 uppercase block">Active Players</span>
+          <div className="bg-stadium-950 p-3 rounded-xl border border-stadium-750 text-center">
+            <span className="text-[10px] font-mono text-ink-500 uppercase block">Active Players</span>
             <span className={`font-display font-black text-xl ${isPlayerSlotsFull ? 'text-red-400' : 'text-pitch-400'}`}>
               {activePlayers} / 6
             </span>
           </div>
-          <div className="bg-stadium-950 p-3 rounded-xl border border-white/5 text-center">
-            <span className="text-[10px] font-mono text-slate-400 uppercase block">Min Players</span>
+          <div className="bg-stadium-950 p-3 rounded-xl border border-stadium-750 text-center">
+            <span className="text-[10px] font-mono text-ink-500 uppercase block">Min Players</span>
             <span className="font-display font-black text-xl text-gold-400">2</span>
           </div>
-          <div className="bg-stadium-950 p-3 rounded-xl border border-white/5 text-center">
-            <span className="text-[10px] font-mono text-slate-400 uppercase block">Spectators</span>
+          <div className="bg-stadium-950 p-3 rounded-xl border border-stadium-750 text-center">
+            <span className="text-[10px] font-mono text-ink-500 uppercase block">Spectators</span>
             <span className="font-display font-black text-xl text-electric-400">{spectatorsCount}</span>
           </div>
         </div>
@@ -227,23 +227,23 @@ export const RoomInvite = () => {
       {!user && (
         <div className="bg-stadium-900 border border-stadium-750 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-center sm:text-left">
-            <span className="text-xs font-mono font-bold text-slate-300 block">
+            <span className="text-xs font-mono font-bold text-ink-700 block">
               You are currently viewing as a Guest
             </span>
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[11px] font-mono text-ink-500">
               Sign in to retain your franchise squad and record career stats.
             </span>
           </div>
           <div className="flex gap-2">
             <button
               onClick={handle1ClickDemo}
-              className="bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl shadow-gold-glow flex items-center gap-1.5"
+              className="bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5" /> 1-CLICK DEMO LOGIN
             </button>
             <Link
               to={`/login?redirect=/rooms/invite/${token}`}
-              className="bg-stadium-950 hover:bg-stadium-800 text-white font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl border border-stadium-700 flex items-center gap-1.5"
+              className="bg-stadium-950 hover:bg-stadium-800 text-ink-900 font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl border border-stadium-700 flex items-center gap-1.5"
             >
               <LogIn className="w-3.5 h-3.5" /> LOGIN
             </Link>
@@ -254,10 +254,10 @@ export const RoomInvite = () => {
       {/* Explicit Join Options (Two Cards) */}
       <div className="space-y-4">
         <div>
-          <h2 className="font-display text-xl font-bold uppercase text-white">
+          <h2 className="font-display text-xl font-bold uppercase text-ink-900">
             CHOOSE YOUR ROLE
           </h2>
-          <p className="text-xs font-mono text-slate-400">
+          <p className="text-xs font-mono text-ink-500">
             SELECT HOW YOU WILL PARTICIPATE IN THIS ARENA
           </p>
         </div>
@@ -271,31 +271,21 @@ export const RoomInvite = () => {
                 setSelectedRole('player');
               }
             }}
-            className={`p-6 rounded-2xl border transition-all cursor-pointer relative ${
-              isPlayerSlotsFull || !isPlayerJoiningAllowed
-                ? 'bg-stadium-950/60 border-red-500/30 opacity-70 cursor-not-allowed'
-                : selectedRole === 'player'
-                ? 'bg-pitch-500/10 border-pitch-400 shadow-pitch-glow'
-                : 'bg-stadium-900 border-stadium-800 hover:border-stadium-700'
-            }`}
+            className={`p-6 rounded-2xl border transition-all cursor-pointer relative ${ isPlayerSlotsFull || !isPlayerJoiningAllowed ? 'bg-stadium-950/60 border-red-500/30 opacity-70 cursor-not-allowed' : selectedRole === 'player' ? 'bg-pitch-500/10 border-pitch-400' : 'bg-stadium-900 border-stadium-800 hover:border-stadium-700' }`}
           >
             <div className="flex items-center justify-between mb-3">
               <div className="w-10 h-10 rounded-xl bg-pitch-500/20 border border-pitch-500/40 flex items-center justify-center text-pitch-400">
                 <Trophy className="w-5 h-5" />
               </div>
-              <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
-                isPlayerSlotsFull
-                  ? 'bg-red-500/20 text-red-400 border border-red-500/40'
-                  : 'bg-pitch-500/20 text-pitch-400 border border-pitch-500/40'
-              }`}>
+              <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${ isPlayerSlotsFull ? 'bg-red-500/20 text-red-400 border border-red-500/40' : 'bg-pitch-500/20 text-pitch-400 border border-pitch-500/40' }`}>
                 {isPlayerSlotsFull ? 'SLOTS FULL (6/6)' : `${6 - activePlayers} SLOTS LEFT`}
               </span>
             </div>
 
-            <h3 className="font-display text-xl font-bold uppercase text-white">
+            <h3 className="font-display text-xl font-bold uppercase text-ink-900">
               JOIN AS PLAYER
             </h3>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+            <p className="text-xs text-ink-500 mt-1 leading-relaxed">
               Take ownership of a franchise dugout, participate in live auction bidding wars, and command match tactics.
             </p>
 
@@ -315,13 +305,7 @@ export const RoomInvite = () => {
                 setSelectedRole('spectator');
               }
             }}
-            className={`p-6 rounded-2xl border transition-all cursor-pointer relative ${
-              !isSpectatorsAllowed
-                ? 'bg-stadium-950/60 border-slate-800 opacity-60 cursor-not-allowed'
-                : selectedRole === 'spectator'
-                ? 'bg-electric-500/10 border-electric-400 shadow-electric-glow'
-                : 'bg-stadium-900 border-stadium-800 hover:border-stadium-700'
-            }`}
+            className={`p-6 rounded-2xl border transition-all cursor-pointer relative ${ !isSpectatorsAllowed ? 'bg-stadium-950/60 border-slate-800 opacity-60 cursor-not-allowed' : selectedRole === 'spectator' ? 'bg-electric-500/10 border-electric-400 ' : 'bg-stadium-900 border-stadium-800 hover:border-stadium-700' }`}
           >
             <div className="flex items-center justify-between mb-3">
               <div className="w-10 h-10 rounded-xl bg-electric-500/20 border border-electric-500/40 flex items-center justify-center text-electric-400">
@@ -332,10 +316,10 @@ export const RoomInvite = () => {
               </span>
             </div>
 
-            <h3 className="font-display text-xl font-bold uppercase text-white">
+            <h3 className="font-display text-xl font-bold uppercase text-ink-900">
               JOIN AS SPECTATOR
             </h3>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+            <p className="text-xs text-ink-500 mt-1 leading-relaxed">
               Spectate live auction nominations and real-time bids, inspect authentic player photographs and 1–120 OVR cards, and follow live match commentary.
             </p>
           </div>
@@ -344,7 +328,7 @@ export const RoomInvite = () => {
         {/* Conditional Franchise Name */}
         {selectedRole === 'player' && (
           <div className="space-y-1.5 pt-2">
-            <label className="text-xs font-mono text-slate-300 uppercase block font-bold">
+            <label className="text-xs font-mono text-ink-700 uppercase block font-bold">
               Franchise Name
             </label>
             <input
@@ -353,7 +337,7 @@ export const RoomInvite = () => {
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
               placeholder="e.g. Bangalore Royal Titans"
-              className="w-full bg-stadium-900 border border-pitch-500/40 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-pitch-400 font-mono"
+              className="w-full bg-stadium-900 border border-pitch-500/40 rounded-xl px-4 py-3 text-xs text-ink-900 placeholder-ink-500 focus:outline-none focus:ring-1 focus:ring-pitch-400 font-mono"
             />
           </div>
         )}
@@ -361,7 +345,7 @@ export const RoomInvite = () => {
         {/* Conditional Password */}
         {room.requiresPassword && (
           <div className="space-y-1.5 pt-2">
-            <label className="text-xs font-mono text-slate-300 uppercase block font-bold flex items-center gap-1.5">
+            <label className="text-xs font-mono text-ink-700 uppercase block font-bold flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-gold-400" /> Passcode Required
             </label>
             <input
@@ -370,7 +354,7 @@ export const RoomInvite = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter room password"
-              className="w-full bg-stadium-900 border border-gold-500/40 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-gold-400 font-mono"
+              className="w-full bg-stadium-900 border border-gold-500/40 rounded-xl px-4 py-3 text-xs text-ink-900 placeholder-ink-500 focus:outline-none focus:ring-1 focus:ring-gold-400 font-mono"
             />
           </div>
         )}
@@ -379,13 +363,7 @@ export const RoomInvite = () => {
         <button
           onClick={() => handleJoin()}
           disabled={submitting || !selectedRole}
-          className={`w-full font-display uppercase font-bold text-xs py-4 rounded-2xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-xl ${
-            !selectedRole || submitting
-              ? 'bg-stadium-800 text-slate-500 cursor-not-allowed'
-              : selectedRole === 'player'
-              ? 'bg-pitch-500 hover:bg-pitch-400 text-slate-950 shadow-pitch-glow'
-              : 'bg-electric-500 hover:bg-electric-400 text-slate-950 shadow-electric-glow'
-          }`}
+          className={`w-full font-display uppercase font-bold text-xs py-4 rounded-2xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-xl ${ !selectedRole || submitting ? 'bg-stadium-800 text-slate-500 cursor-not-allowed' : selectedRole === 'player' ? 'bg-pitch-500 hover:bg-pitch-400 text-ink-900' : 'bg-electric-500 hover:bg-electric-400 text-ink-900 ' }`}
         >
           {submitting ? (
             'ENTERING ARENA DUGOUT...'

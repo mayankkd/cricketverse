@@ -93,7 +93,7 @@ export const TacticalManagementModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -108,14 +108,14 @@ export const TacticalManagementModal = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-display font-black text-xl text-white uppercase tracking-wider">
+                <h2 className="font-display font-black text-xl text-ink-900 uppercase tracking-wider">
                   TACTICAL MANAGEMENT CENTER
                 </h2>
                 <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-pitch-950 text-pitch-400 border border-pitch-500/30">
                   {tacticalBreak ? tacticalBreak.replace('_', ' ') : 'LIVE'}
                 </span>
               </div>
-              <p className="text-xs font-mono text-slate-400">
+              <p className="text-xs font-mono text-ink-500">
                 Format: <strong className="text-gold-400">{format}</strong> • 18 Field Positions • 6 Batting Tempos • Delivery Physics
               </p>
             </div>
@@ -126,7 +126,7 @@ export const TacticalManagementModal = ({
               sound.playClick();
               onClose();
             }}
-            className="w-9 h-9 rounded-xl bg-stadium-900 hover:bg-stadium-800 text-slate-400 hover:text-white flex items-center justify-center border border-white/5 transition-all"
+            className="w-9 h-9 rounded-xl bg-stadium-900 hover:bg-stadium-800 text-ink-500 hover:text-ink-900 flex items-center justify-center border border-stadium-750 transition-all"
           >
             <X className="w-5 h-5" />
           </button>
@@ -140,11 +140,7 @@ export const TacticalManagementModal = ({
               sound.playClick();
               setActiveTab('field');
             }}
-            className={`flex items-center gap-2 py-3.5 px-4 font-display font-bold text-xs uppercase border-b-2 transition-all ${
-              activeTab === 'field'
-                ? 'border-gold-500 text-gold-400'
-                : 'border-transparent text-slate-400 hover:text-white'
-            }`}
+            className={`flex items-center gap-2 py-3.5 px-4 font-display font-bold text-xs uppercase border-b-2 transition-all ${ activeTab === 'field' ? 'border-gold-500 text-gold-400' : 'border-transparent text-ink-500 hover:text-ink-900' }`}
           >
             <Shield className="w-4 h-4" />
             FIELD PLACEMENT (18 ZONES)
@@ -156,11 +152,7 @@ export const TacticalManagementModal = ({
               sound.playClick();
               setActiveTab('batting');
             }}
-            className={`flex items-center gap-2 py-3.5 px-4 font-display font-bold text-xs uppercase border-b-2 transition-all ${
-              activeTab === 'batting'
-                ? 'border-gold-500 text-gold-400'
-                : 'border-transparent text-slate-400 hover:text-white'
-            }`}
+            className={`flex items-center gap-2 py-3.5 px-4 font-display font-bold text-xs uppercase border-b-2 transition-all ${ activeTab === 'batting' ? 'border-gold-500 text-gold-400' : 'border-transparent text-ink-500 hover:text-ink-900' }`}
           >
             <Flame className="w-4 h-4" />
             BATTING STRATEGIES
@@ -172,11 +164,7 @@ export const TacticalManagementModal = ({
               sound.playClick();
               setActiveTab('bowling');
             }}
-            className={`flex items-center gap-2 py-3.5 px-4 font-display font-bold text-xs uppercase border-b-2 transition-all ${
-              activeTab === 'bowling'
-                ? 'border-gold-500 text-gold-400'
-                : 'border-transparent text-slate-400 hover:text-white'
-            }`}
+            className={`flex items-center gap-2 py-3.5 px-4 font-display font-bold text-xs uppercase border-b-2 transition-all ${ activeTab === 'bowling' ? 'border-gold-500 text-gold-400' : 'border-transparent text-ink-500 hover:text-ink-900' }`}
           >
             <Target className="w-4 h-4" />
             BOWLING PLANS & DELIVERY TACTICS
@@ -191,7 +179,7 @@ export const TacticalManagementModal = ({
           </div>
         )}
         {successMsg && (
-          <div className="mx-6 mt-4 p-3.5 rounded-2xl bg-emerald-950/60 border border-emerald-500/50 flex items-center gap-3 text-xs font-mono text-emerald-200">
+          <div className="mx-6 mt-4 p-3.5 rounded-2xl bg-emerald-950/60 border border-stadium-700 flex items-center gap-3 text-xs font-mono text-emerald-200">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
             <span>{successMsg}</span>
           </div>
@@ -264,7 +252,7 @@ export const TacticalManagementModal = ({
 
         {/* Modal Footer Controls */}
         <div className="p-6 border-t border-stadium-800 bg-stadium-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="text-xs font-mono text-slate-400">
+          <div className="text-xs font-mono text-ink-500">
             {isReadOnly ? (
               <span className="flex items-center gap-1.5 text-blue-400 font-bold">
                 <Lock className="w-3.5 h-3.5" /> Spectator Mode: Viewing tactical configurations
@@ -281,7 +269,7 @@ export const TacticalManagementModal = ({
                 sound.playClick();
                 onClose();
               }}
-              className="px-5 py-2.5 rounded-xl border border-stadium-700 bg-stadium-900 hover:bg-stadium-800 text-slate-300 font-display uppercase font-bold text-xs"
+              className="px-5 py-2.5 rounded-xl border border-stadium-700 bg-stadium-900 hover:bg-stadium-800 text-ink-700 font-display uppercase font-bold text-xs"
             >
               CLOSE
             </button>
@@ -291,7 +279,7 @@ export const TacticalManagementModal = ({
                 type="button"
                 disabled={saving}
                 onClick={handleSave}
-                className="bg-gold-500 hover:bg-gold-400 disabled:opacity-50 text-slate-950 font-display uppercase font-bold text-xs px-6 py-2.5 rounded-xl shadow-gold-glow flex items-center gap-2 transition-transform active:scale-95"
+                className="bg-gold-500 hover:bg-pitch-600 disabled:opacity-50 text-white font-display uppercase font-bold text-xs px-6 py-2.5 rounded-xl flex items-center gap-2 transition-transform active:scale-95"
               >
                 <Save className="w-4 h-4" />
                 {saving ? 'DEPLOYING TACTICS...' : 'SAVE & DEPLOY TACTICS'}

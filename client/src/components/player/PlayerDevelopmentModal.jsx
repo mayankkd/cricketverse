@@ -107,15 +107,15 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
 
   const getFormBadge = (val) => {
     if (val >= 95) return { label: 'ON FIRE 🔥', color: 'bg-red-500 text-white' };
-    if (val >= 85) return { label: 'IN FORM ⚡', color: 'bg-amber-400 text-slate-950 font-black' };
-    if (val >= 70) return { label: 'STEADY', color: 'bg-pitch-500 text-slate-950' };
-    return { label: 'SLUMP ❄️', color: 'bg-blue-500 text-white' };
+    if (val >= 85) return { label: 'IN FORM', color: 'bg-pitch-500 text-white font-bold' };
+    if (val >= 70) return { label: 'STEADY', color: 'bg-pitch-500 text-white' };
+    return { label: 'SLUMP', color: 'bg-crimson-500 text-white font-bold' };
   };
 
   const formBadge = getFormBadge(formVal);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 overflow-y-auto">
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -124,7 +124,7 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
       >
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-slate-400 hover:text-white p-1"
+          className="absolute top-5 right-5 text-ink-500 hover:text-ink-900 p-1"
         >
           <X className="w-5 h-5" />
         </button>
@@ -150,10 +150,10 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
                 LEVEL {training.level || 1}
               </span>
             </div>
-            <h2 className="font-display font-black text-2xl text-white uppercase">
+            <h2 className="font-display font-black text-2xl text-ink-900 uppercase">
               {player?.name}
             </h2>
-            <p className="text-xs font-mono text-slate-400">
+            <p className="text-xs font-mono text-ink-500">
               {player?.role} • {player?.country} • OVR {player?.overallRating || 95}
             </p>
           </div>
@@ -170,32 +170,32 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
         {/* Primary Readiness & Vitality Metrics (Form, Confidence, Fitness, Fatigue, Injury Risk) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {/* Form */}
-          <div className="p-3 bg-stadium-950 rounded-2xl border border-white/5 space-y-1">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 uppercase">
+          <div className="p-3 bg-stadium-950 rounded-2xl border border-stadium-750 space-y-1">
+            <div className="flex items-center justify-between text-[10px] font-mono text-ink-500 uppercase">
               <span>Match Form</span>
               <Flame className="w-3 h-3 text-amber-400" />
             </div>
             <div className="text-xl font-display font-black text-amber-400">{formVal} / 100</div>
             <div className="w-full h-1.5 bg-stadium-900 rounded-full overflow-hidden">
-              <div className="h-full bg-amber-400 rounded-full" style={{ width: `${formVal}%` }} />
+              <div className="h-full bg-pitch-500 rounded-full" style={{ width: `${formVal}%` }} />
             </div>
           </div>
 
           {/* Confidence */}
-          <div className="p-3 bg-stadium-950 rounded-2xl border border-white/5 space-y-1">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 uppercase">
+          <div className="p-3 bg-stadium-950 rounded-2xl border border-stadium-750 space-y-1">
+            <div className="flex items-center justify-between text-[10px] font-mono text-ink-500 uppercase">
               <span>Confidence</span>
               <Zap className="w-3 h-3 text-cyan-400" />
             </div>
             <div className="text-xl font-display font-black text-cyan-400">{confVal} / 100</div>
             <div className="w-full h-1.5 bg-stadium-900 rounded-full overflow-hidden">
-              <div className="h-full bg-cyan-400 rounded-full" style={{ width: `${confVal}%` }} />
+              <div className="h-full bg-electric-400 rounded-full" style={{ width: `${confVal}%` }} />
             </div>
           </div>
 
           {/* Fitness */}
-          <div className="p-3 bg-stadium-950 rounded-2xl border border-white/5 space-y-1">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 uppercase">
+          <div className="p-3 bg-stadium-950 rounded-2xl border border-stadium-750 space-y-1">
+            <div className="flex items-center justify-between text-[10px] font-mono text-ink-500 uppercase">
               <span>Stamina</span>
               <Heart className="w-3 h-3 text-pitch-400" />
             </div>
@@ -206,8 +206,8 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
           </div>
 
           {/* Fatigue & Injury */}
-          <div className="p-3 bg-stadium-950 rounded-2xl border border-white/5 space-y-1">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 uppercase">
+          <div className="p-3 bg-stadium-950 rounded-2xl border border-stadium-750 space-y-1">
+            <div className="flex items-center justify-between text-[10px] font-mono text-ink-500 uppercase">
               <span>Fatigue Workload</span>
               <Activity className="w-3 h-3 text-red-400" />
             </div>
@@ -219,14 +219,14 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
         </div>
 
         {/* Injury Status Banner */}
-        <div className="p-3 rounded-2xl bg-stadium-950 border border-white/5 flex items-center justify-between text-xs font-mono">
+        <div className="p-3 rounded-2xl bg-stadium-950 border border-stadium-750 flex items-center justify-between text-xs font-mono">
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-gold-400" />
             <span>
               Medical Status: <strong className="text-pitch-400 uppercase">{injury.status || 'HEALTHY'}</strong>
             </span>
           </div>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-ink-500">
             Injury Risk Index: <strong className="text-amber-400">{injury.injuryRisk || 10}%</strong>
           </span>
         </div>
@@ -234,10 +234,10 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
         {/* 6 TRAINING DRILLS */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-display font-black text-sm uppercase text-white flex items-center gap-1.5">
+            <h3 className="font-display font-black text-sm uppercase text-ink-900 flex items-center gap-1.5">
               <Dumbbell className="w-4 h-4 text-gold-400" /> ACADEMY TRAINING DRILLS (EARN XP & STAT BUFFS)
             </h3>
-            <span className="text-[10px] font-mono text-slate-400">
+            <span className="text-[10px] font-mono text-ink-500">
               Training Level {training.level || 1}
             </span>
           </div>
@@ -255,7 +255,7 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
                 key={drill.id}
                 disabled={actionLoading}
                 onClick={() => handleTrain(drill.id)}
-                className="p-3 rounded-2xl bg-stadium-950 border border-white/5 hover:border-gold-500/40 text-left transition-all active:scale-95 group disabled:opacity-40"
+                className="p-3 rounded-2xl bg-stadium-950 border border-stadium-750 hover:border-gold-500/40 text-left transition-all active:scale-95 group disabled:opacity-40"
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xl">{drill.icon}</span>
@@ -263,8 +263,8 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
                     TRAIN ↵
                   </span>
                 </div>
-                <div className="font-display font-bold text-xs text-white uppercase">{drill.name}</div>
-                <div className="text-[9px] font-mono text-slate-400 mt-0.5">{drill.desc}</div>
+                <div className="font-display font-bold text-xs text-ink-900 uppercase">{drill.name}</div>
+                <div className="text-[9px] font-mono text-ink-500 mt-0.5">{drill.desc}</div>
               </button>
             ))}
           </div>
@@ -272,7 +272,7 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
 
         {/* RECOVERY & PHYSIO ACTIONS */}
         <div className="space-y-3 pt-2 border-t border-stadium-800">
-          <h3 className="font-display font-black text-sm uppercase text-white flex items-center gap-1.5">
+          <h3 className="font-display font-black text-sm uppercase text-ink-900 flex items-center gap-1.5">
             <Heart className="w-4 h-4 text-pitch-400" /> SPORTS SCIENCE RECOVERY & WORKLOAD REHAB
           </h3>
 
@@ -290,7 +290,7 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
                 className="p-2.5 rounded-xl bg-stadium-950 border border-pitch-500/20 hover:border-pitch-400 text-left transition-colors active:scale-95 disabled:opacity-40"
               >
                 <div className="font-display font-bold text-xs text-pitch-300 uppercase">{rec.name}</div>
-                <div className="text-[9px] font-mono text-slate-400 mt-0.5">{rec.desc}</div>
+                <div className="text-[9px] font-mono text-ink-500 mt-0.5">{rec.desc}</div>
               </button>
             ))}
           </div>
@@ -298,7 +298,7 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
 
         {/* 8 SPECIAL ABILITIES */}
         <div className="space-y-3 pt-2 border-t border-stadium-800">
-          <h3 className="font-display font-black text-sm uppercase text-white flex items-center gap-1.5">
+          <h3 className="font-display font-black text-sm uppercase text-ink-900 flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-amber-400" /> SPECIAL ABILITIES & SIGNATURE TRAITS
           </h3>
 
@@ -307,19 +307,19 @@ export const PlayerDevelopmentModal = ({ player, isOpen, onClose, onUpdate }) =>
               specialAbilities.map(ability => (
                 <div
                   key={ability}
-                  className="p-3 bg-gradient-to-r from-amber-500/10 to-stadium-950 border border-amber-500/30 rounded-2xl flex items-center gap-3"
+                  className="p-3 bg-stadium-850 border border-stadium-700 rounded-2xl flex items-center gap-3"
                 >
                   <span className="text-2xl">⚡</span>
                   <div>
                     <h4 className="font-display font-black text-xs text-amber-400 uppercase">{ability}</h4>
-                    <p className="text-[10px] font-mono text-slate-300">
+                    <p className="text-[10px] font-mono text-ink-700">
                       Signature cricket ability unlocked. Triggers automatically during high-leverage deliveries.
                     </p>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="p-3 bg-stadium-950 rounded-2xl border border-white/5 text-slate-500 text-xs font-mono">
+              <div className="p-3 bg-stadium-950 rounded-2xl border border-stadium-750 text-slate-500 text-xs font-mono">
                 Train player to unlock unique special abilities.
               </div>
             )}

@@ -94,7 +94,7 @@ export const BowlingStrategyPanel = ({
             FORMAT RESTRICTION ({fmt}): <strong>{fmt === 'TEST' ? 'Unlimited Overs' : `${maxFormatOvers} Overs Max per Bowler`}</strong>
           </span>
         </div>
-        <span className="text-slate-400">
+        <span className="text-ink-500">
           {assignments.length} Primary Bowlers Assigned
         </span>
       </div>
@@ -102,11 +102,11 @@ export const BowlingStrategyPanel = ({
       {/* Bowler Assignments Table */}
       <div className="bg-stadium-950 border border-stadium-800 rounded-3xl p-5 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-stadium-800">
-          <h4 className="font-display text-sm font-bold uppercase text-white flex items-center gap-2">
+          <h4 className="font-display text-sm font-bold uppercase text-ink-900 flex items-center gap-2">
             <Target className="w-4 h-4 text-gold-400" />
             BOWLER ROLES & DELIVERY VARIATION TACTICS
           </h4>
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold">
             PHASE SPECIALIZATIONS
           </span>
         </div>
@@ -125,9 +125,7 @@ export const BowlingStrategyPanel = ({
             return (
               <div
                 key={bowler.playerId || idx}
-                className={`bg-stadium-900 border rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-all ${
-                  isOverLimit ? 'border-red-500/60 bg-red-950/20' : 'border-white/5 hover:border-gold-500/30'
-                }`}
+                className={`bg-stadium-900 border rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-all ${ isOverLimit ? 'border-red-500/60 bg-red-950/20' : 'border-stadium-750 hover:border-gold-500/30' }`}
               >
                 {/* Bowler Details */}
                 <div className="flex items-center gap-3 min-w-[210px]">
@@ -139,15 +137,15 @@ export const BowlingStrategyPanel = ({
                     <img
                       src={player.imageUrl}
                       alt={player.name}
-                      className="w-10 h-10 rounded-xl object-cover object-top border border-white/10 flex-shrink-0"
+                      className="w-10 h-10 rounded-xl object-cover object-top border border-stadium-750 flex-shrink-0"
                     />
                   )}
 
                   <div>
-                    <h5 className="font-display font-bold text-sm text-white truncate max-w-[150px]">
+                    <h5 className="font-display font-bold text-sm text-ink-900 truncate max-w-[150px]">
                       {player.name}
                     </h5>
-                    <p className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+                    <p className="text-[11px] font-mono text-ink-500 flex items-center gap-1.5">
                       <span>{player.countryFlag}</span>
                       <span>{player.bowlingStyle || player.role}</span>
                     </p>
@@ -156,17 +154,17 @@ export const BowlingStrategyPanel = ({
 
                 {/* Bowler Role / Phase */}
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-slate-400 uppercase font-bold min-w-[50px]">
+                  <span className="text-[11px] font-mono text-ink-500 uppercase font-bold min-w-[50px]">
                     PHASE:
                   </span>
                   <select
                     disabled={isReadOnly}
                     value={bowler.role || 'Middle-over specialists'}
                     onChange={(e) => handleRoleChange(bowler.playerId, e.target.value)}
-                    className="bg-stadium-950 border border-stadium-700 text-white font-mono text-xs rounded-xl px-3 py-1.5 focus:border-gold-400 outline-none disabled:opacity-50"
+                    className="bg-stadium-950 border border-stadium-700 text-ink-900 font-mono text-xs rounded-xl px-3 py-1.5 focus:border-gold-400 outline-none disabled:opacity-50"
                   >
                     {BOWLER_ROLES.map(r => (
-                      <option key={r.id} value={r.id} className="bg-stadium-950 text-white">
+                      <option key={r.id} value={r.id} className="bg-stadium-950 text-ink-900">
                         {r.name}
                       </option>
                     ))}
@@ -175,7 +173,7 @@ export const BowlingStrategyPanel = ({
 
                 {/* Delivery Tactic Selector */}
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-slate-400 uppercase font-bold min-w-[55px]">
+                  <span className="text-[11px] font-mono text-ink-500 uppercase font-bold min-w-[55px]">
                     TACTIC:
                   </span>
                   <select
@@ -185,7 +183,7 @@ export const BowlingStrategyPanel = ({
                     className="bg-stadium-950 border border-stadium-700 text-gold-400 font-mono text-xs font-bold rounded-xl px-3 py-1.5 focus:border-gold-400 outline-none disabled:opacity-50"
                   >
                     {DELIVERY_TACTICS.map(t => (
-                      <option key={t.id} value={t.id} className="bg-stadium-950 text-white">
+                      <option key={t.id} value={t.id} className="bg-stadium-950 text-ink-900">
                         {t.name}
                       </option>
                     ))}
@@ -194,7 +192,7 @@ export const BowlingStrategyPanel = ({
 
                 {/* Allocated Overs with Format Validation */}
                 <div className="flex items-center gap-2 min-w-[140px]">
-                  <span className="text-[11px] font-mono text-slate-400 uppercase font-bold min-w-[45px]">
+                  <span className="text-[11px] font-mono text-ink-500 uppercase font-bold min-w-[45px]">
                     OVERS:
                   </span>
                   <input
@@ -204,9 +202,7 @@ export const BowlingStrategyPanel = ({
                     disabled={isReadOnly}
                     value={bowler.oversAllocated || 4}
                     onChange={(e) => handleOversChange(bowler.playerId, e.target.value)}
-                    className={`w-14 bg-stadium-950 border text-center font-mono font-bold text-xs rounded-xl px-2 py-1 outline-none disabled:opacity-50 ${
-                      isOverLimit ? 'border-red-500 text-red-400' : 'border-stadium-700 text-white focus:border-gold-400'
-                    }`}
+                    className={`w-14 bg-stadium-950 border text-center font-mono font-bold text-xs rounded-xl px-2 py-1 outline-none disabled:opacity-50 ${ isOverLimit ? 'border-red-500 text-red-400' : 'border-stadium-700 text-ink-900 focus:border-gold-400' }`}
                   />
                   <span className="text-xs font-mono text-slate-500">
                     / {maxFormatOvers}

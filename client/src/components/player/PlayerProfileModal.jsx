@@ -54,8 +54,8 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
       title: 'Batting & Technique',
       items: [
         { label: 'Batting Skill', key: 'batting', val: player.attributes?.batting || 80, color: 'bg-gold-500' },
-        { label: 'Power Hitting', key: 'powerHitting', val: player.attributes?.powerHitting || 75, color: 'bg-amber-400' },
-        { label: 'Strike Rotation', key: 'strikeRotation', val: player.attributes?.strikeRotation || 80, color: 'bg-yellow-400' },
+        { label: 'Power Hitting', key: 'powerHitting', val: player.attributes?.powerHitting || 75, color: 'bg-pitch-500' },
+        { label: 'Strike Rotation', key: 'strikeRotation', val: player.attributes?.strikeRotation || 80, color: 'bg-pitch-400' },
         { label: 'Defensive Technique', key: 'defensiveTechnique', val: player.attributes?.defensiveTechnique || 85, color: 'bg-gold-300' }
       ]
     },
@@ -64,7 +64,7 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
       items: [
         { label: 'Bowling Overall', key: 'bowling', val: player.attributes?.bowling || 50, color: 'bg-pitch-500' },
         { label: 'Pace & Speed', key: 'pace', val: player.attributes?.pace || 40, color: 'bg-emerald-400' },
-        { label: 'Swing Movement', key: 'swing', val: player.attributes?.swing || 40, color: 'bg-teal-400' },
+        { label: 'Swing Movement', key: 'swing', val: player.attributes?.swing || 40, color: 'bg-electric-400' },
         { label: 'Spin & Turn', key: 'spin', val: player.attributes?.spin || 40, color: 'bg-green-400' },
         { label: 'Death Bowling', key: 'deathBowling', val: player.attributes?.deathBowling || 40, color: 'bg-pitch-400' }
       ]
@@ -72,17 +72,17 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
     {
       title: 'Athleticism & Mentality',
       items: [
-        { label: 'Fielding Reflexes', key: 'fielding', val: player.attributes?.fielding || 85, color: 'bg-cyan-500' },
-        { label: 'Physical Fitness', key: 'fitness', val: player.attributes?.fitness || 90, color: 'bg-blue-400' },
-        { label: 'Temperament', key: 'temperament', val: player.attributes?.temperament || 90, color: 'bg-indigo-400' },
-        { label: 'Match Consistency', key: 'consistency', val: player.attributes?.consistency || 88, color: 'bg-purple-400' },
+        { label: 'Fielding Reflexes', key: 'fielding', val: player.attributes?.fielding || 85, color: 'bg-pitch-500' },
+        { label: 'Physical Fitness', key: 'fitness', val: player.attributes?.fitness || 90, color: 'bg-electric-400' },
+        { label: 'Temperament', key: 'temperament', val: player.attributes?.temperament || 90, color: 'bg-pitch-300' },
+        { label: 'Match Consistency', key: 'consistency', val: player.attributes?.consistency || 88, color: 'bg-electric-300' },
         { label: 'Tactical Captaincy', key: 'captaincy', val: player.attributes?.captaincy || 80, color: 'bg-rose-400' }
       ]
     }
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-stadium-950/85 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40 overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -97,7 +97,7 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
               <span className="text-[10px] font-mono uppercase font-bold text-gold-400 tracking-wider block">
                 {player.country} • {player.era}
               </span>
-              <h2 className="font-display text-2xl font-black uppercase text-white tracking-wide">
+              <h2 className="font-display text-2xl font-black uppercase text-ink-900 tracking-wide">
                 {player.name}
               </h2>
             </div>
@@ -121,7 +121,7 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
                 sound.playClick();
                 onClose();
               }}
-              className="p-2 rounded-xl bg-stadium-950 text-slate-400 hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-stadium-950 text-ink-500 hover:text-ink-900 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -131,9 +131,9 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
         {/* Scrollable Modal Body */}
         <div className="p-6 overflow-y-auto space-y-6">
           {/* Top Profile Summary Card */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-stadium-950/60 p-5 rounded-2xl border border-white/5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-stadium-950/60 p-5 rounded-2xl border border-stadium-750">
             {/* Player Photograph with Legal Attribution */}
-            <div className="relative w-44 h-52 mx-auto md:mx-0 rounded-2xl overflow-hidden border-2 border-gold-500/50 shadow-gold-glow bg-stadium-900 flex-shrink-0">
+            <div className="relative w-44 h-52 mx-auto md:mx-0 rounded-2xl overflow-hidden border-2 border-gold-500/50 bg-stadium-900 flex-shrink-0">
               <PlayerImage
                 player={player}
                 format={selectedFormat}
@@ -146,7 +146,7 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 {/* Format OVR Selector Tabs (1–120 Scale!) */}
                 <div>
-                  <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1">
+                  <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1">
                     FORMAT OVR RATING (1–120 SCALE)
                   </span>
                   <div className="flex items-center gap-2">
@@ -161,11 +161,7 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
                           sound.playClick();
                           setSelectedFormat(fmt.id);
                         }}
-                        className={`px-3 py-1.5 rounded-xl border text-center transition-all ${
-                          selectedFormat === fmt.id
-                            ? 'bg-gold-500 text-slate-950 border-gold-400 font-bold shadow-gold-glow'
-                            : 'bg-stadium-900 border-stadium-750 text-slate-300 hover:text-white'
-                        }`}
+                        className={`px-3 py-1.5 rounded-xl border text-center transition-all ${ selectedFormat === fmt.id ? 'bg-gold-500 text-ink-900 border-gold-400 font-bold' : 'bg-stadium-900 border-stadium-750 text-ink-700 hover:text-ink-900' }`}
                       >
                         <span className="text-[10px] block font-mono uppercase">{fmt.label}</span>
                         <span className="font-display font-black text-lg">
@@ -178,7 +174,7 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
 
                 {/* Card Variant Selector */}
                 <div>
-                  <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1">
+                  <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1">
                     ACTIVE CARD VARIANT
                   </span>
                   <select
@@ -211,23 +207,23 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
 
               {/* Batting Hand & Bowling Style */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
-                <div className="p-2.5 rounded-xl bg-stadium-900 border border-white/5">
-                  <span className="text-[10px] text-slate-400 block uppercase">Batting Hand</span>
-                  <span className="font-bold text-white">{player.battingStyle}</span>
+                <div className="p-2.5 rounded-xl bg-stadium-900 border border-stadium-750">
+                  <span className="text-[10px] text-ink-500 block uppercase">Batting Hand</span>
+                  <span className="font-bold text-ink-900">{player.battingStyle}</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-stadium-900 border border-white/5">
-                  <span className="text-[10px] text-slate-400 block uppercase">Bowling Style</span>
-                  <span className="font-bold text-white">{player.bowlingStyle}</span>
+                <div className="p-2.5 rounded-xl bg-stadium-900 border border-stadium-750">
+                  <span className="text-[10px] text-ink-500 block uppercase">Bowling Style</span>
+                  <span className="font-bold text-ink-900">{player.bowlingStyle}</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-stadium-900 border border-white/5 col-span-2 sm:col-span-1">
-                  <span className="text-[10px] text-slate-400 block uppercase">Role</span>
+                <div className="p-2.5 rounded-xl bg-stadium-900 border border-stadium-750 col-span-2 sm:col-span-1">
+                  <span className="text-[10px] text-ink-500 block uppercase">Role</span>
                   <span className="font-bold text-gold-400">{player.role}</span>
                 </div>
               </div>
 
               {/* Bio snippet */}
               {player.bio && (
-                <p className="text-xs text-slate-300 leading-relaxed font-sans bg-stadium-900/60 p-3 rounded-xl border border-white/5">
+                <p className="text-xs text-ink-700 leading-relaxed font-sans bg-stadium-900/60 p-3 rounded-xl border border-stadium-750">
                   {player.bio}
                 </p>
               )}
@@ -247,11 +243,7 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
                   sound.playClick();
                   setActiveTab(tab.id);
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-display uppercase font-bold transition-all ${
-                  activeTab === tab.id
-                    ? 'bg-gold-500/10 border border-gold-500/50 text-gold-400 shadow-gold-glow'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-display uppercase font-bold transition-all ${ activeTab === tab.id ? 'bg-gold-500/10 border border-gold-500/50 text-gold-400' : 'text-ink-500 hover:text-ink-900' }`}
               >
                 {tab.label}
               </button>
@@ -262,18 +254,18 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
           {activeTab === 'attributes' && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {attributeGroups.map((group, idx) => (
-                <div key={idx} className="bg-stadium-950/70 p-4 rounded-2xl border border-white/5 space-y-3">
-                  <h4 className="font-display font-bold text-xs uppercase text-slate-300 border-b border-white/5 pb-2">
+                <div key={idx} className="bg-stadium-950/70 p-4 rounded-2xl border border-stadium-750 space-y-3">
+                  <h4 className="font-display font-bold text-xs uppercase text-ink-700 border-b border-stadium-750 pb-2">
                     {group.title}
                   </h4>
                   <div className="space-y-2.5">
                     {group.items.map((attr) => (
                       <div key={attr.key}>
                         <div className="flex items-center justify-between text-[11px] font-mono mb-1">
-                          <span className="text-slate-300">{attr.label}</span>
-                          <span className="font-bold text-white">{attr.val} / 120</span>
+                          <span className="text-ink-700">{attr.label}</span>
+                          <span className="font-bold text-ink-900">{attr.val} / 120</span>
                         </div>
-                        <div className="w-full bg-stadium-900 h-2 rounded-full overflow-hidden border border-white/5">
+                        <div className="w-full bg-stadium-900 h-2 rounded-full overflow-hidden border border-stadium-750">
                           <div
                             className={`h-full ${attr.color}`}
                             style={{ width: `${Math.min(100, (attr.val / 120) * 100)}%` }}
@@ -292,15 +284,15 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
                 {/* Test Stats */}
-                <div className="bg-stadium-950 p-4 rounded-2xl border border-white/5 space-y-2">
-                  <span className="font-display font-bold text-sm text-gold-400 block border-b border-white/5 pb-1">
+                <div className="bg-stadium-950 p-4 rounded-2xl border border-stadium-750 space-y-2">
+                  <span className="font-display font-bold text-sm text-gold-400 block border-b border-stadium-750 pb-1">
                     TEST MATCH RECORD
                   </span>
                   {player.formatEligibility?.test ? (
                     <div className="space-y-1.5 text-[11px]">
-                      <div className="flex justify-between"><span>Matches:</span> <strong className="text-white">{player.internationalStats?.test?.matches || 0}</strong></div>
-                      <div className="flex justify-between"><span>Runs:</span> <strong className="text-white">{player.internationalStats?.test?.runs || 0}</strong></div>
-                      <div className="flex justify-between"><span>High Score:</span> <strong className="text-white">{player.internationalStats?.test?.highestScore || '-'}</strong></div>
+                      <div className="flex justify-between"><span>Matches:</span> <strong className="text-ink-900">{player.internationalStats?.test?.matches || 0}</strong></div>
+                      <div className="flex justify-between"><span>Runs:</span> <strong className="text-ink-900">{player.internationalStats?.test?.runs || 0}</strong></div>
+                      <div className="flex justify-between"><span>High Score:</span> <strong className="text-ink-900">{player.internationalStats?.test?.highestScore || '-'}</strong></div>
                       <div className="flex justify-between"><span>Batting Avg:</span> <strong className="text-pitch-400">{player.internationalStats?.test?.average || 0}</strong></div>
                       <div className="flex justify-between"><span>Centuries (100s):</span> <strong className="text-gold-400">{player.internationalStats?.test?.hundreds || 0}</strong></div>
                       <div className="flex justify-between"><span>Wickets:</span> <strong className="text-cyan-400">{player.internationalStats?.test?.wickets || 0}</strong></div>
@@ -311,15 +303,15 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
                 </div>
 
                 {/* ODI Stats */}
-                <div className="bg-stadium-950 p-4 rounded-2xl border border-white/5 space-y-2">
-                  <span className="font-display font-bold text-sm text-pitch-400 block border-b border-white/5 pb-1">
+                <div className="bg-stadium-950 p-4 rounded-2xl border border-stadium-750 space-y-2">
+                  <span className="font-display font-bold text-sm text-pitch-400 block border-b border-stadium-750 pb-1">
                     ODI INTERNATIONAL RECORD
                   </span>
                   {player.formatEligibility?.odi ? (
                     <div className="space-y-1.5 text-[11px]">
-                      <div className="flex justify-between"><span>Matches:</span> <strong className="text-white">{player.internationalStats?.odi?.matches || 0}</strong></div>
-                      <div className="flex justify-between"><span>Runs:</span> <strong className="text-white">{player.internationalStats?.odi?.runs || 0}</strong></div>
-                      <div className="flex justify-between"><span>High Score:</span> <strong className="text-white">{player.internationalStats?.odi?.highestScore || '-'}</strong></div>
+                      <div className="flex justify-between"><span>Matches:</span> <strong className="text-ink-900">{player.internationalStats?.odi?.matches || 0}</strong></div>
+                      <div className="flex justify-between"><span>Runs:</span> <strong className="text-ink-900">{player.internationalStats?.odi?.runs || 0}</strong></div>
+                      <div className="flex justify-between"><span>High Score:</span> <strong className="text-ink-900">{player.internationalStats?.odi?.highestScore || '-'}</strong></div>
                       <div className="flex justify-between"><span>Batting Avg:</span> <strong className="text-pitch-400">{player.internationalStats?.odi?.average || 0}</strong></div>
                       <div className="flex justify-between"><span>Centuries (100s):</span> <strong className="text-gold-400">{player.internationalStats?.odi?.hundreds || 0}</strong></div>
                       <div className="flex justify-between"><span>Wickets:</span> <strong className="text-cyan-400">{player.internationalStats?.odi?.wickets || 0}</strong></div>
@@ -330,17 +322,17 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
                 </div>
 
                 {/* T20I Stats */}
-                <div className="bg-stadium-950 p-4 rounded-2xl border border-white/5 space-y-2">
-                  <span className="font-display font-bold text-sm text-cyan-400 block border-b border-white/5 pb-1">
+                <div className="bg-stadium-950 p-4 rounded-2xl border border-stadium-750 space-y-2">
+                  <span className="font-display font-bold text-sm text-cyan-400 block border-b border-stadium-750 pb-1">
                     T20 INTERNATIONAL RECORD
                   </span>
                   {player.formatEligibility?.t20 ? (
                     <div className="space-y-1.5 text-[11px]">
-                      <div className="flex justify-between"><span>Matches:</span> <strong className="text-white">{player.internationalStats?.t20i?.matches || 0}</strong></div>
-                      <div className="flex justify-between"><span>Runs:</span> <strong className="text-white">{player.internationalStats?.t20i?.runs || 0}</strong></div>
+                      <div className="flex justify-between"><span>Matches:</span> <strong className="text-ink-900">{player.internationalStats?.t20i?.matches || 0}</strong></div>
+                      <div className="flex justify-between"><span>Runs:</span> <strong className="text-ink-900">{player.internationalStats?.t20i?.runs || 0}</strong></div>
                       <div className="flex justify-between"><span>Strike Rate:</span> <strong className="text-gold-400">{player.internationalStats?.t20i?.strikeRate || 0}</strong></div>
                       <div className="flex justify-between"><span>Batting Avg:</span> <strong className="text-pitch-400">{player.internationalStats?.t20i?.average || 0}</strong></div>
-                      <div className="flex justify-between"><span>Fifties (50s):</span> <strong className="text-white">{player.internationalStats?.t20i?.fifties || 0}</strong></div>
+                      <div className="flex justify-between"><span>Fifties (50s):</span> <strong className="text-ink-900">{player.internationalStats?.t20i?.fifties || 0}</strong></div>
                       <div className="flex justify-between"><span>Wickets:</span> <strong className="text-cyan-400">{player.internationalStats?.t20i?.wickets || 0}</strong></div>
                     </div>
                   ) : (
@@ -356,14 +348,14 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
                 {/* Franchise (IPL) */}
-                <div className="bg-stadium-950 p-4 rounded-2xl border border-white/5 space-y-2">
-                  <span className="font-display font-bold text-sm text-amber-400 block border-b border-white/5 pb-1">
+                <div className="bg-stadium-950 p-4 rounded-2xl border border-stadium-750 space-y-2">
+                  <span className="font-display font-bold text-sm text-amber-400 block border-b border-stadium-750 pb-1">
                     IPL & FRANCHISE LEAGUE RECORD
                   </span>
                   <div className="space-y-1.5 text-[11px]">
-                    <div className="flex justify-between"><span>Franchises:</span> <strong className="text-white">{player.franchiseDomesticStats?.ipl?.teams?.join(', ') || player.franchise || 'Unsold'}</strong></div>
-                    <div className="flex justify-between"><span>Matches:</span> <strong className="text-white">{player.franchiseDomesticStats?.ipl?.matches || 0}</strong></div>
-                    <div className="flex justify-between"><span>Runs:</span> <strong className="text-white">{player.franchiseDomesticStats?.ipl?.runs || 0}</strong></div>
+                    <div className="flex justify-between"><span>Franchises:</span> <strong className="text-ink-900">{player.franchiseDomesticStats?.ipl?.teams?.join(', ') || player.franchise || 'Unsold'}</strong></div>
+                    <div className="flex justify-between"><span>Matches:</span> <strong className="text-ink-900">{player.franchiseDomesticStats?.ipl?.matches || 0}</strong></div>
+                    <div className="flex justify-between"><span>Runs:</span> <strong className="text-ink-900">{player.franchiseDomesticStats?.ipl?.runs || 0}</strong></div>
                     <div className="flex justify-between"><span>Strike Rate:</span> <strong className="text-gold-400">{player.franchiseDomesticStats?.ipl?.strikeRate || 0}</strong></div>
                     <div className="flex justify-between"><span>Wickets:</span> <strong className="text-cyan-400">{player.franchiseDomesticStats?.ipl?.wickets || 0}</strong></div>
                     <div className="flex justify-between"><span>IPL Titles:</span> <strong className="text-pitch-400">{player.franchiseDomesticStats?.ipl?.titles || 0} 🏆</strong></div>
@@ -371,14 +363,14 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
                 </div>
 
                 {/* Domestic / First Class */}
-                <div className="bg-stadium-950 p-4 rounded-2xl border border-white/5 space-y-2">
-                  <span className="font-display font-bold text-sm text-slate-300 block border-b border-white/5 pb-1">
+                <div className="bg-stadium-950 p-4 rounded-2xl border border-stadium-750 space-y-2">
+                  <span className="font-display font-bold text-sm text-ink-700 block border-b border-stadium-750 pb-1">
                     FIRST CLASS & LIST A DOMESTIC
                   </span>
                   <div className="space-y-1.5 text-[11px]">
-                    <div className="flex justify-between"><span>Domestic Teams:</span> <strong className="text-white">{player.franchiseDomesticStats?.domestic?.teams?.join(', ') || player.country}</strong></div>
-                    <div className="flex justify-between"><span>First Class Matches:</span> <strong className="text-white">{player.franchiseDomesticStats?.domestic?.firstClassMatches || 0}</strong></div>
-                    <div className="flex justify-between"><span>List A Matches:</span> <strong className="text-white">{player.franchiseDomesticStats?.domestic?.listAMatches || 0}</strong></div>
+                    <div className="flex justify-between"><span>Domestic Teams:</span> <strong className="text-ink-900">{player.franchiseDomesticStats?.domestic?.teams?.join(', ') || player.country}</strong></div>
+                    <div className="flex justify-between"><span>First Class Matches:</span> <strong className="text-ink-900">{player.franchiseDomesticStats?.domestic?.firstClassMatches || 0}</strong></div>
+                    <div className="flex justify-between"><span>List A Matches:</span> <strong className="text-ink-900">{player.franchiseDomesticStats?.domestic?.listAMatches || 0}</strong></div>
                     <div className="flex justify-between"><span>Career Runs:</span> <strong className="text-gold-400">{player.franchiseDomesticStats?.domestic?.totalRuns || 0}</strong></div>
                     <div className="flex justify-between"><span>Career Wickets:</span> <strong className="text-pitch-400">{player.franchiseDomesticStats?.domestic?.totalWickets || 0}</strong></div>
                   </div>
@@ -388,9 +380,9 @@ export const PlayerProfileModal = ({ player, onClose, onSelectCompare = null }) 
           )}
 
           {/* Legal Image Attribution Footer */}
-          <div className="p-3 bg-stadium-950 rounded-xl border border-white/5 text-[10px] font-mono text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div className="p-3 bg-stadium-950 rounded-xl border border-stadium-750 text-[10px] font-mono text-ink-500 flex flex-col sm:flex-row items-center justify-between gap-2">
             <span>
-              📷 Image Source: <strong className="text-slate-200">{player.imageSource || 'Wikimedia Commons'}</strong> • Credit: <strong className="text-slate-200">{player.attribution}</strong>
+              📷 Image Source: <strong className="text-ink-900">{player.imageSource || 'Wikimedia Commons'}</strong> • Credit: <strong className="text-ink-900">{player.attribution}</strong>
             </span>
             <span className="text-gold-400 font-bold">
               Licence: {player.licenceInfo || 'CC BY-SA 4.0'}

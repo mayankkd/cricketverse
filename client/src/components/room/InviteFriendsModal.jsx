@@ -144,7 +144,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -158,10 +158,10 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display text-xl font-bold uppercase text-white">
+              <h2 className="font-display text-xl font-bold uppercase text-ink-900">
                 INVITE FRIENDS & SCOUTS
               </h2>
-              <p className="text-xs font-mono text-slate-400">
+              <p className="text-xs font-mono text-ink-500">
                 OFFICIAL ARENA INVITATION PORTAL
               </p>
             </div>
@@ -171,7 +171,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
               sound.playClick();
               onClose();
             }}
-            className="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-stadium-800 transition-colors"
+            className="text-ink-500 hover:text-ink-900 p-2 rounded-xl hover:bg-stadium-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -184,7 +184,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
             <span>This invitation link has been REVOKED by the host. Regenerate a new one to invite friends.</span>
           </div>
         ) : isExpired ? (
-          <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center gap-3 text-xs font-mono">
+          <div className="p-3 rounded-2xl bg-stadium-800 border border-stadium-700 text-amber-400 flex items-center gap-3 text-xs font-mono">
             <Clock className="w-4 h-4 flex-shrink-0" />
             <span>This invitation link has EXPIRED. Regenerate to restore access.</span>
           </div>
@@ -192,24 +192,16 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
 
         {/* Mode Selector Tabs (Public vs Wi-Fi LAN) */}
         {lanInviteUrl && (
-          <div className="flex rounded-2xl bg-stadium-950 p-1 border border-white/10 text-xs font-display uppercase font-bold">
+          <div className="flex rounded-2xl bg-stadium-950 p-1 border border-stadium-750 text-xs font-display uppercase font-bold">
             <button
               onClick={() => setActiveTab('public')}
-              className={`flex-1 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-all ${
-                activeTab === 'public'
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`flex-1 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-all ${ activeTab === 'public' ? 'bg-gold-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
             >
               <Globe className="w-3.5 h-3.5" /> Public / Internet
             </button>
             <button
               onClick={() => setActiveTab('lan')}
-              className={`flex-1 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-all ${
-                activeTab === 'lan'
-                  ? 'bg-pitch-500 text-slate-950 shadow-pitch-glow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`flex-1 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-all ${ activeTab === 'lan' ? 'bg-pitch-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
             >
               <Wifi className="w-3.5 h-3.5" /> Same Wi-Fi (LAN)
             </button>
@@ -219,7 +211,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
         {/* Shareable Link Box */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-mono text-slate-300 font-bold uppercase flex items-center gap-1.5">
+            <label className="text-xs font-mono text-ink-700 font-bold uppercase flex items-center gap-1.5">
               {activeTab === 'lan' ? (
                 <>
                   <Wifi className="w-3.5 h-3.5 text-pitch-400" /> Wi-Fi LAN Invitation Link
@@ -230,7 +222,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
                 </>
               )}
             </label>
-            <span className="text-[10px] font-mono text-slate-400">
+            <span className="text-[10px] font-mono text-ink-500">
               {activeTab === 'lan' ? 'For devices on your local Wi-Fi' : 'For WhatsApp / Internet friends'}
             </span>
           </div>
@@ -240,22 +232,12 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
               type="text"
               readOnly
               value={currentInviteUrl}
-              className={`flex-1 bg-stadium-950 border rounded-xl px-4 py-3 text-xs font-mono select-all focus:outline-none ${
-                isRevoked || isExpired
-                  ? 'border-red-500/30 text-slate-500 line-through'
-                  : activeTab === 'lan'
-                  ? 'border-pitch-500/40 text-pitch-300'
-                  : 'border-gold-500/40 text-gold-400'
-              }`}
+              className={`flex-1 bg-stadium-950 border rounded-xl px-4 py-3 text-xs font-mono select-all focus:outline-none ${ isRevoked || isExpired ? 'border-red-500/30 text-slate-500 line-through' : activeTab === 'lan' ? 'border-pitch-500/40 text-pitch-300' : 'border-gold-500/40 text-gold-400' }`}
             />
             <button
               onClick={() => handleCopy(currentInviteUrl, activeTab === 'lan')}
               disabled={isRevoked || isExpired}
-              className={`font-display font-bold text-xs px-4 py-3 rounded-xl flex items-center gap-1.5 flex-shrink-0 transition-transform active:scale-95 ${
-                activeTab === 'lan'
-                  ? 'bg-pitch-500 hover:bg-pitch-400 text-slate-950 shadow-pitch-glow'
-                  : 'bg-gold-500 hover:bg-gold-400 text-slate-950 shadow-gold-glow'
-              }`}
+              className={`font-display font-bold text-xs px-4 py-3 rounded-xl flex items-center gap-1.5 flex-shrink-0 transition-transform active:scale-95 ${ activeTab === 'lan' ? 'bg-pitch-500 hover:bg-pitch-400 text-ink-900' : 'bg-gold-500 hover:bg-pitch-600 text-ink-900' }`}
             >
               {(activeTab === 'lan' ? copiedLan : copied) ? (
                 <Check className="w-4 h-4 text-emerald-950" />
@@ -266,7 +248,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
             </button>
           </div>
 
-          <p className="text-[10px] font-mono text-slate-400 italic">
+          <p className="text-[10px] font-mono text-ink-500 italic">
             {activeTab === 'lan'
               ? 'Works on any mobile, tablet, or PC connected to the same Wi-Fi router.'
               : 'Configurable via VITE_APP_URL for public domain / cloud deployment.'}
@@ -277,7 +259,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
         {typeof navigator !== 'undefined' && navigator.share && !isRevoked && !isExpired && (
           <button
             onClick={handleNativeShare}
-            className="w-full bg-stadium-850 hover:bg-stadium-800 border border-stadium-750 text-white font-display uppercase font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
+            className="w-full bg-stadium-850 hover:bg-stadium-800 border border-stadium-750 text-ink-900 font-display uppercase font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
           >
             <Share2 className="w-4 h-4 text-gold-400" /> SHARE VIA WHATSAPP / TELEGRAM / APPS
           </button>
@@ -285,18 +267,18 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
 
         {/* Link Metadata Indicators */}
         <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-          <div className="bg-stadium-950 p-3 rounded-xl border border-white/5">
-            <span className="text-slate-400 block text-[10px] uppercase">Expiration Policy</span>
-            <span className="text-white font-bold flex items-center gap-1 mt-0.5">
+          <div className="bg-stadium-950 p-3 rounded-xl border border-stadium-750">
+            <span className="text-ink-500 block text-[10px] uppercase">Expiration Policy</span>
+            <span className="text-ink-900 font-bold flex items-center gap-1 mt-0.5">
               <Clock className="w-3.5 h-3.5 text-gold-400" />
               {invitation?.expiresAt
                 ? new Date(invitation.expiresAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                 : 'Never Expires'}
             </span>
           </div>
-          <div className="bg-stadium-950 p-3 rounded-xl border border-white/5">
-            <span className="text-slate-400 block text-[10px] uppercase">Gate Security</span>
-            <span className="text-white font-bold flex items-center gap-1 mt-0.5">
+          <div className="bg-stadium-950 p-3 rounded-xl border border-stadium-750">
+            <span className="text-ink-500 block text-[10px] uppercase">Gate Security</span>
+            <span className="text-ink-900 font-bold flex items-center gap-1 mt-0.5">
               <Lock className="w-3.5 h-3.5 text-pitch-400" />
               {invitation?.password ? 'Password Protected' : 'Open Access'}
             </span>
@@ -306,19 +288,19 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
         {/* Host Controls: Expiry, Password, Revoke & Regenerate */}
         {isHost && (
           <div className="pt-4 border-t border-stadium-800 space-y-4">
-            <h3 className="font-display text-xs font-bold uppercase text-slate-300 tracking-wider">
+            <h3 className="font-display text-xs font-bold uppercase text-ink-700 tracking-wider">
               HOST INVITATION SETTINGS
             </h3>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1">
+                <label className="text-[10px] font-mono text-ink-500 uppercase block mb-1">
                   Expiry Duration
                 </label>
                 <select
                   value={expiryHours}
                   onChange={(e) => setExpiryHours(e.target.value)}
-                  className="w-full bg-stadium-950 border border-stadium-750 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-stadium-950 border border-stadium-750 rounded-xl px-3 py-2 text-xs text-ink-900"
                 >
                   <option value="">Never Expires</option>
                   <option value="1">1 Hour</option>
@@ -329,7 +311,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
               </div>
 
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1">
+                <label className="text-[10px] font-mono text-ink-500 uppercase block mb-1">
                   Passcode (Optional)
                 </label>
                 <input
@@ -337,7 +319,7 @@ export const InviteFriendsModal = ({ room, isHost, onClose, onRoomUpdated }) => 
                   placeholder="Leave empty for open"
                   value={invitePassword}
                   onChange={(e) => setInvitePassword(e.target.value)}
-                  className="w-full bg-stadium-950 border border-stadium-750 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-stadium-950 border border-stadium-750 rounded-xl px-3 py-2 text-xs text-ink-900"
                 />
               </div>
             </div>

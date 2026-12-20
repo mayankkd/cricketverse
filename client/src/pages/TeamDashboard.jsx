@@ -309,19 +309,15 @@ export const TeamDashboard = () => {
 
       {/* Room Franchise Switcher Ribbon (if multiple franchises exist in room) */}
       {roomTeams.length > 1 && (
-        <div className="bg-stadium-950 p-2.5 rounded-2xl border border-white/5 flex items-center gap-2 overflow-x-auto">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold px-2 flex-shrink-0">
+        <div className="bg-stadium-950 p-2.5 rounded-2xl border border-stadium-750 flex items-center gap-2 overflow-x-auto">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold px-2 flex-shrink-0">
             Room Franchises:
           </span>
           {roomTeams.map((t) => (
             <button
               key={t._id}
               onClick={() => handleSwitchTeam(t._id)}
-              className={`px-3 py-1.5 rounded-xl font-display uppercase font-bold text-xs flex items-center gap-1.5 flex-shrink-0 transition-colors ${
-                selectedTeamId === t._id
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'bg-stadium-900 border border-stadium-800 text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1.5 rounded-xl font-display uppercase font-bold text-xs flex items-center gap-1.5 flex-shrink-0 transition-colors ${ selectedTeamId === t._id ? 'bg-gold-500 text-ink-900' : 'bg-stadium-900 border border-stadium-800 text-ink-500 hover:text-ink-900' }`}
             >
               <span>{t.logo || '🏏'}</span> {t.name}
             </button>
@@ -340,7 +336,7 @@ export const TeamDashboard = () => {
         <div className="flex items-start gap-4">
           {/* Team Crest */}
           <div
-            className="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shadow-lg border border-white/10 flex-shrink-0 relative overflow-hidden"
+            className="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shadow-lg border border-stadium-750 flex-shrink-0 relative overflow-hidden"
             style={{ backgroundColor: team?.secondaryColor || '#1E293B' }}
           >
             {team?.logoUrl ? (
@@ -355,23 +351,23 @@ export const TeamDashboard = () => {
               <span className="bg-gold-500/20 text-gold-400 border border-gold-500/40 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase">
                 FRANCHISE MANAGEMENT
               </span>
-              <span className="bg-stadium-850 text-slate-300 text-xs font-mono font-bold px-2 py-0.5 rounded">
+              <span className="bg-stadium-850 text-ink-700 text-xs font-mono font-bold px-2 py-0.5 rounded">
                 SHORTCODE: {team?.shortCode || 'BRT'}
               </span>
               <span className="bg-pitch-500/10 text-pitch-400 text-xs font-mono font-bold px-2 py-0.5 rounded border border-pitch-500/30 uppercase">
                 {team?.format || 'T20'} ARENA
               </span>
               {roomCode && (
-                <span className="bg-stadium-850 text-slate-400 text-xs font-mono px-2 py-0.5 rounded">
+                <span className="bg-stadium-850 text-ink-500 text-xs font-mono px-2 py-0.5 rounded">
                   ROOM: {roomCode}
                 </span>
               )}
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-white tracking-wide">
+            <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-ink-900 tracking-wide">
               {team?.name || `${user?.username}'s Super XI`}
             </h1>
-            <p className="text-xs font-mono text-slate-400 mt-1">
+            <p className="text-xs font-mono text-ink-500 mt-1">
               Owner: <strong className="text-gold-400">{team?.ownerUsername || user?.username}</strong> • Total Squad: {populatedSquad.length} Players • Playing XI: 11
             </p>
           </div>
@@ -381,21 +377,21 @@ export const TeamDashboard = () => {
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setAnalyticsModalOpen(true)}
-            className="bg-stadium-950 hover:bg-stadium-850 border border-white/10 text-slate-300 hover:text-white font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
+            className="bg-stadium-950 hover:bg-stadium-850 border border-stadium-750 text-ink-700 hover:text-ink-900 font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
           >
             <TrendingUp className="w-4 h-4 text-gold-400" /> SQUAD ANALYTICS
           </button>
 
           <button
             onClick={() => setCompareModalOpen(true)}
-            className="bg-stadium-950 hover:bg-stadium-850 border border-white/10 text-slate-300 hover:text-white font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
+            className="bg-stadium-950 hover:bg-stadium-850 border border-stadium-750 text-ink-700 hover:text-ink-900 font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
           >
             <ArrowRightLeft className="w-4 h-4 text-cyan-400" /> COMPARE PLAYERS
           </button>
 
           <button
             onClick={() => setTacticsModalOpen(true)}
-            className="bg-stadium-950 hover:bg-stadium-850 border border-gold-500/40 text-gold-400 hover:text-white font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors shadow-gold-glow"
+            className="bg-stadium-950 hover:bg-stadium-850 border border-gold-500/40 text-gold-400 hover:text-ink-900 font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
           >
             <Shield className="w-4 h-4 text-gold-400" /> TACTICAL SETUP
           </button>
@@ -403,7 +399,7 @@ export const TeamDashboard = () => {
           {!isReadOnly && (
             <button
               onClick={() => setIdentityModalOpen(true)}
-              className="bg-stadium-950 hover:bg-stadium-850 border border-white/10 text-slate-300 hover:text-white font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
+              className="bg-stadium-950 hover:bg-stadium-850 border border-stadium-750 text-ink-700 hover:text-ink-900 font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
             >
               <Edit3 className="w-4 h-4 text-amber-400" /> EDIT BRANDING
             </button>
@@ -412,7 +408,7 @@ export const TeamDashboard = () => {
           {isHost && (
             <button
               onClick={() => setLimitsModalOpen(true)}
-              className="bg-stadium-950 hover:bg-stadium-850 border border-white/10 text-slate-300 hover:text-white font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
+              className="bg-stadium-950 hover:bg-stadium-850 border border-stadium-750 text-ink-700 hover:text-ink-900 font-mono text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
             >
               <Sliders className="w-4 h-4 text-purple-400" /> SQUAD LIMITS
             </button>
@@ -421,7 +417,7 @@ export const TeamDashboard = () => {
           {!isReadOnly && (
             <button
               onClick={handleSaveLineup}
-              className="bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-slate-950 font-display font-black uppercase text-xs px-5 py-3 rounded-2xl shadow-gold-glow flex items-center gap-2 transition-transform active:scale-95"
+              className="bg-pitch-500 hover:bg-pitch-600 text-white font-display font-black uppercase text-xs px-5 py-3 rounded-2xl flex items-center gap-2 transition-transform active:scale-95"
             >
               <Save className="w-4 h-4" /> LOCK PLAYING XI
             </button>
@@ -432,7 +428,7 @@ export const TeamDashboard = () => {
       {/* Squad Strength & Key Financial Metrics Banner */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
         <div className="bg-stadium-900 border border-gold-500/30 p-3.5 rounded-2xl">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
             SQUAD STRENGTH
           </span>
           <span className="font-display font-black text-2xl text-gold-400">
@@ -441,8 +437,8 @@ export const TeamDashboard = () => {
           <span className="text-[9px] font-mono text-slate-500 block">Overall (1–120)</span>
         </div>
 
-        <div className="bg-stadium-900 border border-amber-500/30 p-3.5 rounded-2xl">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+        <div className="bg-stadium-900 border border-stadium-700 p-3.5 rounded-2xl">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
             BATTING POWER
           </span>
           <span className="font-display font-black text-2xl text-amber-400">
@@ -451,8 +447,8 @@ export const TeamDashboard = () => {
           <span className="text-[9px] font-mono text-slate-500 block">Top Order Weight</span>
         </div>
 
-        <div className="bg-stadium-900 border border-cyan-500/30 p-3.5 rounded-2xl">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+        <div className="bg-stadium-900 border border-stadium-700 p-3.5 rounded-2xl">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
             BOWLING ATTACK
           </span>
           <span className="font-display font-black text-2xl text-cyan-400">
@@ -462,7 +458,7 @@ export const TeamDashboard = () => {
         </div>
 
         <div className="bg-stadium-900 border border-pitch-500/30 p-3.5 rounded-2xl">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
             FIELDING RATING
           </span>
           <span className="font-display font-black text-2xl text-pitch-400">
@@ -471,8 +467,8 @@ export const TeamDashboard = () => {
           <span className="text-[9px] font-mono text-slate-500 block">Catching & Agility</span>
         </div>
 
-        <div className="bg-stadium-900 border border-purple-500/30 p-3.5 rounded-2xl">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+        <div className="bg-stadium-900 border border-stadium-700 p-3.5 rounded-2xl">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
             CHEMISTRY SCORE
           </span>
           <span className="font-display font-black text-2xl text-purple-400">
@@ -481,18 +477,18 @@ export const TeamDashboard = () => {
           <span className="text-[9px] font-mono text-slate-500 block">Synergy Factor</span>
         </div>
 
-        <div className="bg-stadium-900 border border-white/10 p-3.5 rounded-2xl">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+        <div className="bg-stadium-900 border border-stadium-750 p-3.5 rounded-2xl">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
             TOTAL SPENT
           </span>
-          <span className="font-display font-black text-2xl text-slate-200">
+          <span className="font-display font-black text-2xl text-ink-900">
             {team?.totalSpending || 0} <span className="text-xs font-mono font-normal text-slate-500">PTS</span>
           </span>
           <span className="text-[9px] font-mono text-slate-500 block">Auction Outlay</span>
         </div>
 
-        <div className="bg-stadium-900 border border-gold-500/40 p-3.5 rounded-2xl shadow-gold-glow">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+        <div className="bg-stadium-900 border border-gold-500/40 p-3.5 rounded-2xl">
+          <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
             REMAINING PURSE
           </span>
           <span className="font-display font-black text-2xl text-gold-300">
@@ -505,16 +501,16 @@ export const TeamDashboard = () => {
       {/* Tactical Squad Balance Pill */}
       <div className="p-3 bg-stadium-900 border border-stadium-800 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
         <div className="flex items-center gap-2">
-          <span className="text-slate-400 uppercase font-bold">Lineup Balance:</span>
+          <span className="text-ink-500 uppercase font-bold">Lineup Balance:</span>
           <span className="text-gold-400 font-bold bg-gold-500/10 px-2 py-0.5 rounded">
             {team?.squadBalance?.summary || '11 Playing XI slots active'}
           </span>
         </div>
-        <div className="flex items-center gap-4 text-slate-400">
-          <span>🏏 Batters: <strong className="text-white">{team?.squadBalance?.battersCount || 0}</strong></span>
-          <span>🧤 Wicketkeepers: <strong className="text-white">{team?.squadBalance?.wicketKeepersCount || 0}</strong></span>
-          <span>⚡ All-Rounders: <strong className="text-white">{team?.squadBalance?.allRoundersCount || 0}</strong></span>
-          <span>🎯 Bowlers: <strong className="text-white">{team?.squadBalance?.bowlersCount || 0}</strong></span>
+        <div className="flex items-center gap-4 text-ink-500">
+          <span>🏏 Batters: <strong className="text-ink-900">{team?.squadBalance?.battersCount || 0}</strong></span>
+          <span>🧤 Wicketkeepers: <strong className="text-ink-900">{team?.squadBalance?.wicketKeepersCount || 0}</strong></span>
+          <span>⚡ All-Rounders: <strong className="text-ink-900">{team?.squadBalance?.allRoundersCount || 0}</strong></span>
+          <span>🎯 Bowlers: <strong className="text-ink-900">{team?.squadBalance?.bowlersCount || 0}</strong></span>
         </div>
       </div>
 
@@ -522,10 +518,10 @@ export const TeamDashboard = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-display text-2xl font-black uppercase text-white flex items-center gap-2">
+            <h2 className="font-display text-2xl font-black uppercase text-ink-900 flex items-center gap-2">
               <Shirt className="w-6 h-6 text-gold-400" /> PLAYING XI BATTING ORDER (1 THROUGH 11)
             </h2>
-            <p className="text-xs font-mono text-slate-400">
+            <p className="text-xs font-mono text-ink-500">
               ARRANGE BATTING ORDER • ASSIGN (C) CAPTAIN, (VC) VICE-CAPTAIN, (WK) WICKETKEEPER & BOWLING ROLES
             </p>
           </div>
@@ -545,32 +541,32 @@ export const TeamDashboard = () => {
             return (
               <div
                 key={player._id}
-                className="relative bg-stadium-950 p-2 rounded-3xl border border-white/5 hover:border-gold-500/40 transition-colors shadow-lg flex flex-col justify-between"
+                className="relative bg-stadium-950 p-2 rounded-3xl border border-stadium-750 hover:border-gold-500/40 transition-colors shadow-lg flex flex-col justify-between"
               >
                 {/* Batting Position Badge & Badges Ribbon */}
                 <div className="flex items-center justify-between mb-2 px-1">
-                  <span className="bg-gold-500 text-slate-950 font-display font-black text-xs px-2.5 py-0.5 rounded-lg shadow-gold-glow">
+                  <span className="bg-gold-500 text-white font-display font-black text-xs px-2.5 py-0.5 rounded-lg">
                     #{index + 1} BAT
                   </span>
 
                   <div className="flex items-center gap-1 flex-wrap">
                     {isCap && (
-                      <span className="bg-amber-400 text-slate-950 font-display font-black text-[10px] px-1.5 py-0.5 rounded shadow flex items-center gap-0.5">
+                      <span className="bg-pitch-500 text-white font-display font-bold text-[10px] px-1.5 py-0.5 rounded flex items-center gap-0.5">
                         <Crown className="w-2.5 h-2.5" /> (C)
                       </span>
                     )}
                     {isVC && (
-                      <span className="bg-cyan-400 text-slate-950 font-display font-black text-[10px] px-1.5 py-0.5 rounded">
+                      <span className="bg-stadium-800 text-ink-900 border border-stadium-700 font-display font-bold text-[10px] px-1.5 py-0.5 rounded">
                         (VC)
                       </span>
                     )}
                     {isWK && (
-                      <span className="bg-purple-400 text-slate-950 font-display font-black text-[10px] px-1.5 py-0.5 rounded">
+                      <span className="bg-stadium-800 text-pitch-500 border border-stadium-700 font-display font-bold text-[10px] px-1.5 py-0.5 rounded">
                         (WK)
                       </span>
                     )}
                     {isBowler && (
-                      <span className="bg-pitch-500 text-slate-950 font-display font-black text-[10px] px-1.5 py-0.5 rounded">
+                      <span className="bg-pitch-500 text-white font-display font-black text-[10px] px-1.5 py-0.5 rounded">
                         BWL
                       </span>
                     )}
@@ -592,12 +588,12 @@ export const TeamDashboard = () => {
                   <div className="mt-3 space-y-1.5 border-t border-stadium-800 pt-2 text-[10px] font-mono">
                     {/* Batting Order Shift */}
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-slate-400 uppercase font-bold">Order:</span>
+                      <span className="text-ink-500 uppercase font-bold">Order:</span>
                       <div className="flex items-center gap-1">
                         <button
                           disabled={index === 0}
                           onClick={() => handleMoveUp(index)}
-                          className="p-1 rounded bg-stadium-900 hover:bg-stadium-800 disabled:opacity-30 text-slate-300"
+                          className="p-1 rounded bg-stadium-900 hover:bg-stadium-800 disabled:opacity-30 text-ink-700"
                           title="Move up batting order"
                         >
                           <ChevronUp className="w-3.5 h-3.5" />
@@ -605,7 +601,7 @@ export const TeamDashboard = () => {
                         <button
                           disabled={index === playingXIIds.length - 1}
                           onClick={() => handleMoveDown(index)}
-                          className="p-1 rounded bg-stadium-900 hover:bg-stadium-800 disabled:opacity-30 text-slate-300"
+                          className="p-1 rounded bg-stadium-900 hover:bg-stadium-800 disabled:opacity-30 text-ink-700"
                           title="Move down batting order"
                         >
                           <ChevronDown className="w-3.5 h-3.5" />
@@ -620,9 +616,7 @@ export const TeamDashboard = () => {
                           sound.playClick();
                           setCaptainId(player._id);
                         }}
-                        className={`py-1 rounded font-bold uppercase transition-colors ${
-                          isCap ? 'bg-gold-500 text-slate-950 font-black' : 'bg-stadium-900 text-slate-400 hover:text-white'
-                        }`}
+                        className={`py-1 rounded font-bold uppercase transition-colors ${ isCap ? 'bg-gold-500 text-ink-900 font-black' : 'bg-stadium-900 text-ink-500 hover:text-ink-900' }`}
                       >
                         (C)
                       </button>
@@ -632,9 +626,7 @@ export const TeamDashboard = () => {
                           sound.playClick();
                           setViceCaptainId(player._id);
                         }}
-                        className={`py-1 rounded font-bold uppercase transition-colors ${
-                          isVC ? 'bg-cyan-500 text-slate-950 font-black' : 'bg-stadium-900 text-slate-400 hover:text-white'
-                        }`}
+                        className={`py-1 rounded font-bold uppercase transition-colors ${ isVC ? 'bg-pitch-500 text-ink-900 font-black' : 'bg-stadium-900 text-ink-500 hover:text-ink-900' }`}
                       >
                         (VC)
                       </button>
@@ -644,9 +636,7 @@ export const TeamDashboard = () => {
                           sound.playClick();
                           setWicketKeeperId(player._id);
                         }}
-                        className={`py-1 rounded font-bold uppercase transition-colors ${
-                          isWK ? 'bg-purple-500 text-slate-950 font-black' : 'bg-stadium-900 text-slate-400 hover:text-white'
-                        }`}
+                        className={`py-1 rounded font-bold uppercase transition-colors ${ isWK ? 'bg-purple-500 text-ink-900 font-black' : 'bg-stadium-900 text-ink-500 hover:text-ink-900' }`}
                       >
                         (WK)
                       </button>
@@ -660,9 +650,7 @@ export const TeamDashboard = () => {
                             setBowlingOrderIds([...bowlingOrderIds, player._id]);
                           }
                         }}
-                        className={`py-1 rounded font-bold uppercase transition-colors ${
-                          isBowler ? 'bg-pitch-500 text-slate-950 font-black' : 'bg-stadium-900 text-slate-400 hover:text-white'
-                        }`}
+                        className={`py-1 rounded font-bold uppercase transition-colors ${ isBowler ? 'bg-pitch-500 text-ink-900 font-black' : 'bg-stadium-900 text-ink-500 hover:text-ink-900' }`}
                       >
                         BWL
                       </button>
@@ -674,7 +662,7 @@ export const TeamDashboard = () => {
                         sound.playClick();
                         setDevModalPlayer(player);
                       }}
-                      className="w-full py-1 rounded bg-amber-500/10 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/30 text-amber-400 font-display font-bold text-[9px] uppercase flex items-center justify-center gap-1 transition-colors"
+                      className="w-full py-1 rounded bg-stadium-800 hover:bg-pitch-500 hover:text-white border border-stadium-700 text-pitch-500 font-display font-bold text-[9px] uppercase flex items-center justify-center gap-1 transition-colors"
                     >
                       <Dumbbell className="w-3 h-3" /> TRAIN & DEV
                     </button>
@@ -701,7 +689,7 @@ export const TeamDashboard = () => {
                             </div>
                             <button
                               onClick={() => setSwapTargetPlayerId(null)}
-                              className="text-[9px] text-slate-500 hover:text-slate-300 underline block"
+                              className="text-[9px] text-slate-500 hover:text-ink-700 underline block"
                             >
                               Cancel Swap
                             </button>
@@ -709,7 +697,7 @@ export const TeamDashboard = () => {
                         ) : (
                           <button
                             onClick={() => setSwapTargetPlayerId(player._id)}
-                            className="w-full py-1 rounded bg-stadium-900 hover:bg-stadium-850 text-slate-400 hover:text-gold-300 flex items-center justify-center gap-1"
+                            className="w-full py-1 rounded bg-stadium-900 hover:bg-stadium-850 text-ink-500 hover:text-gold-300 flex items-center justify-center gap-1"
                           >
                             <RefreshCw className="w-3 h-3" /> Swap with Bench
                           </button>
@@ -728,15 +716,15 @@ export const TeamDashboard = () => {
       <div className="space-y-4 pt-6 border-t border-stadium-800">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-display text-2xl font-black uppercase text-white flex items-center gap-2">
+            <h3 className="font-display text-2xl font-black uppercase text-ink-900 flex items-center gap-2">
               <Shield className="w-5 h-5 text-cyan-400" /> SQUAD BENCH RESERVES ({populatedBench.length})
             </h3>
-            <p className="text-xs font-mono text-slate-400">
+            <p className="text-xs font-mono text-ink-500">
               TACTICAL SUBSTITUTES ACQUIRED IN AUCTION • READY FOR ROTATION
             </p>
           </div>
-          <span className="text-xs font-mono text-slate-400">
-            Format Squad Limit: <strong className="text-white">{team?.squadLimits?.[activeFormat] || 13} Players</strong>
+          <span className="text-xs font-mono text-ink-500">
+            Format Squad Limit: <strong className="text-ink-900">{team?.squadLimits?.[activeFormat] || 13} Players</strong>
           </span>
         </div>
 
@@ -749,7 +737,7 @@ export const TeamDashboard = () => {
             {populatedBench.map((player) => (
               <div
                 key={player._id}
-                className="bg-stadium-950 p-2 rounded-3xl border border-white/5 hover:border-cyan-500/40 transition-colors shadow-lg flex flex-col justify-between"
+                className="bg-stadium-950 p-2 rounded-3xl border border-stadium-750 hover:border-stadium-700 transition-colors shadow-lg flex flex-col justify-between"
               >
                 <div className="w-full">
                   <FutCard
@@ -761,8 +749,8 @@ export const TeamDashboard = () => {
                 </div>
 
                 {!isReadOnly && (
-                  <div className="mt-3 p-2 bg-stadium-900 rounded-xl border border-stadium-800 text-[10px] font-mono text-slate-400 space-y-1.5">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">
+                  <div className="mt-3 p-2 bg-stadium-900 rounded-xl border border-stadium-800 text-[10px] font-mono text-ink-500 space-y-1.5">
+                    <span className="text-[9px] uppercase font-bold text-ink-500 block">
                       Substitute into Playing XI:
                     </span>
                     <select
@@ -772,7 +760,7 @@ export const TeamDashboard = () => {
                         }
                       }}
                       defaultValue=""
-                      className="w-full bg-stadium-950 border border-stadium-700 rounded-lg p-1.5 text-slate-300 text-[10px] focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-stadium-950 border border-stadium-700 rounded-lg p-1.5 text-ink-700 text-[10px] focus:outline-none focus:border-cyan-500"
                     >
                       <option value="" disabled>Replace player in XI...</option>
                       {populatedXI.map((xiP, i) => (

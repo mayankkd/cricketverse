@@ -238,15 +238,15 @@ export const Stadium3DView = ({
   }, [cameraAngle, cameraDistance, isRotating, ballProgress, pitchType, isNightMatch]);
 
   return (
-    <div className="relative bg-stadium-950 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+    <div className="relative bg-stadium-950 border border-stadium-750 rounded-3xl overflow-hidden shadow-2xl">
       {/* 3D Canvas Header Bar */}
       <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
-        <div className="bg-stadium-900/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-2xl flex items-center gap-2">
+        <div className="bg-stadium-900/80 border border-stadium-750 px-3 py-1.5 rounded-2xl flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-          <span className="font-display font-black text-xs uppercase text-white">
+          <span className="font-display font-black text-xs uppercase text-ink-900">
             {stadiumName} • 3D PITCH CAM
           </span>
-          <span className="text-[10px] font-mono text-cyan-300 bg-cyan-500/20 px-2 py-0.5 rounded">
+          <span className="text-[10px] font-mono text-cyan-300 bg-stadium-800 px-2 py-0.5 rounded">
             {pitchType} TURF
           </span>
         </div>
@@ -258,11 +258,7 @@ export const Stadium3DView = ({
               sound.playClick();
               setIsRotating(!isRotating);
             }}
-            className={`p-2 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 border transition-all ${
-              isRotating
-                ? 'bg-gold-500 text-slate-950 border-gold-400 shadow-gold-glow'
-                : 'bg-stadium-900/90 text-slate-300 border-white/10 hover:text-white'
-            }`}
+            className={`p-2 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 border transition-all ${ isRotating ? 'bg-gold-500 text-ink-900 border-gold-400' : 'bg-stadium-900/90 text-ink-700 border-stadium-750 hover:text-ink-900' }`}
             title="Auto-rotate 3D camera"
           >
             <RotateCw className={`w-3.5 h-3.5 ${isRotating ? 'animate-spin' : ''}`} />
@@ -274,7 +270,7 @@ export const Stadium3DView = ({
               sound.playClick();
               setCameraAngle((cameraAngle + 45) % 360);
             }}
-            className="p-2 rounded-xl bg-stadium-900/90 text-slate-300 hover:text-white border border-white/10 text-xs font-mono font-bold"
+            className="p-2 rounded-xl bg-stadium-900/90 text-ink-700 hover:text-ink-900 border border-stadium-750 text-xs font-mono font-bold"
             title="Rotate camera 45 degrees"
           >
             <Camera className="w-3.5 h-3.5" />
@@ -291,9 +287,9 @@ export const Stadium3DView = ({
       />
 
       {/* Trajectory & Status Footer */}
-      <div className="absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between text-[11px] font-mono text-slate-400 pointer-events-none">
+      <div className="absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between text-[11px] font-mono text-ink-500 pointer-events-none">
         <span>3D Coordinate Engine: Mulberry32 Deterministic Seed</span>
-        <span className="bg-black/60 px-2.5 py-1 rounded-xl border border-white/5">
+        <span className="bg-black/60 px-2.5 py-1 rounded-xl border border-stadium-750">
           Angle: {cameraAngle}° • Pitch: 22 Yards
         </span>
       </div>

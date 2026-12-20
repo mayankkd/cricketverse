@@ -19,12 +19,12 @@ export const T2VetoModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/90 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        className="w-full max-w-lg bg-gradient-to-b from-stadium-900 via-stadium-950 to-red-950/40 border border-red-500/50 rounded-3xl shadow-2xl p-6 relative overflow-hidden"
+        className="w-full max-w-lg bg-white border border-red-500/50 rounded-3xl shadow-2xl p-6 relative overflow-hidden"
       >
         {/* Glow backdrop */}
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-red-600/20 rounded-full blur-3xl pointer-events-none" />
@@ -38,7 +38,7 @@ export const T2VetoModal = ({
               <span className="text-[10px] font-mono text-red-400 font-bold uppercase tracking-widest block">
                 SPECIAL POWER PLAY
               </span>
-              <h3 className="font-display text-xl font-black uppercase text-white">
+              <h3 className="font-display text-xl font-black uppercase text-ink-900">
                 USE T2 VETO TOKEN?
               </h3>
             </div>
@@ -46,15 +46,15 @@ export const T2VetoModal = ({
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-stadium-800 hover:bg-stadium-700 text-slate-400 hover:text-white flex items-center justify-center"
+            className="w-8 h-8 rounded-lg bg-stadium-800 hover:bg-stadium-700 text-ink-500 hover:text-ink-900 flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Current Target Player */}
-        <div className="my-5 p-4 rounded-2xl bg-stadium-950 border border-white/10 flex items-center gap-4">
-          <div className="w-14 h-16 rounded-xl overflow-hidden border border-white/10 flex-shrink-0 bg-stadium-900">
+        <div className="my-5 p-4 rounded-2xl bg-stadium-950 border border-stadium-750 flex items-center gap-4">
+          <div className="w-14 h-16 rounded-xl overflow-hidden border border-stadium-750 flex-shrink-0 bg-stadium-900">
             <img
               src={currentLot.playerImage}
               alt={currentLot.playerName}
@@ -65,11 +65,11 @@ export const T2VetoModal = ({
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="text-sm">{currentLot.countryFlag || '🏏'}</span>
-              <p className="font-display font-bold text-sm text-white truncate">
+              <p className="font-display font-bold text-sm text-ink-900 truncate">
                 {currentLot.playerName}
               </p>
             </div>
-            <p className="text-xs font-mono text-slate-400 mt-0.5">
+            <p className="text-xs font-mono text-ink-500 mt-0.5">
               {currentLot.role} • {currentLot.cardVariant} • OVR {typeof currentLot.ovr === 'object' ? (currentLot.ovr.t20 || 95) : currentLot.ovr}
             </p>
             <span className="text-[10px] font-mono text-gold-400 font-bold">
@@ -79,7 +79,7 @@ export const T2VetoModal = ({
         </div>
 
         {/* Rules Reminder Box */}
-        <div className="space-y-2 p-3.5 rounded-2xl bg-red-950/20 border border-red-500/20 text-xs font-mono text-slate-300">
+        <div className="space-y-2 p-3.5 rounded-2xl bg-red-950/20 border border-red-500/20 text-xs font-mono text-ink-700">
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
             <span>
@@ -101,13 +101,13 @@ export const T2VetoModal = ({
         <div className="grid grid-cols-2 gap-3 mt-6">
           <button
             onClick={onClose}
-            className="py-3 px-4 rounded-xl border border-stadium-700 hover:bg-stadium-800 text-slate-300 font-display font-bold uppercase text-xs transition-colors"
+            className="py-3 px-4 rounded-xl border border-stadium-700 hover:bg-stadium-800 text-ink-700 font-display font-bold uppercase text-xs transition-colors"
           >
             CANCEL
           </button>
           <button
             onClick={handleConfirm}
-            className="py-3 px-4 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-display font-black uppercase text-xs shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+            className="py-3 px-4 rounded-xl bg-crimson-500 hover:bg-crimson-600 text-white font-display font-black uppercase text-xs shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
           >
             <ShieldAlert className="w-4 h-4" /> CONFIRM T2 VETO
           </button>

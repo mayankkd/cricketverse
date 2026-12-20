@@ -104,10 +104,10 @@ export const JoinRoom = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-black uppercase text-white tracking-wide">
+          <h1 className="font-display text-4xl font-black uppercase text-ink-900 tracking-wide">
             MULTIPLAYER ROOM LOBBIES
           </h1>
-          <p className="text-xs font-mono text-slate-400 mt-1">
+          <p className="text-xs font-mono text-ink-500 mt-1">
             ENTER VIA PASSCODE OR JOIN AN OPEN ARENA DUGOUT
           </p>
         </div>
@@ -115,22 +115,22 @@ export const JoinRoom = () => {
         <Link
           to="/rooms/create"
           onClick={() => sound.playClick()}
-          className="bg-pitch-600 hover:bg-pitch-500 text-white font-display uppercase font-bold text-xs px-5 py-3 rounded-xl shadow-pitch-glow flex items-center gap-2 self-start md:self-auto transition-transform active:scale-95"
+          className="bg-pitch-600 hover:bg-pitch-500 text-white font-display uppercase font-bold text-xs px-5 py-3 rounded-xl flex items-center gap-2 self-start md:self-auto transition-transform active:scale-95"
         >
           <PlusCircle className="w-4 h-4" /> CREATE NEW ROOM
         </Link>
       </div>
 
       {/* Direct Code Join Card */}
-      <div className="bg-gradient-to-r from-stadium-900 via-stadium-850 to-gold-950/30 border border-gold-500/40 p-6 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-white border border-gold-500/40 p-6 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <span className="text-[10px] font-mono text-gold-400 font-bold uppercase tracking-wider block">
             PRIVATE OR TOURNAMENT ACCESS
           </span>
-          <h2 className="font-display text-xl font-bold uppercase text-white mt-0.5">
+          <h2 className="font-display text-xl font-bold uppercase text-ink-900 mt-0.5">
             JOIN VIA UNIQUE ROOM CODE
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-ink-500 mt-1">
             Have a room pass from your league host? Enter it below.
           </p>
         </div>
@@ -146,12 +146,12 @@ export const JoinRoom = () => {
             value={roomCodeInput}
             onChange={(e) => setRoomCodeInput(e.target.value)}
             placeholder="e.g. CRIC-7821"
-            className="bg-stadium-950 border border-gold-500/50 rounded-xl px-4 py-3 text-sm text-white font-mono uppercase tracking-widest placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-gold-500 focus-visible:ring-2 focus-visible:ring-gold-400 w-full md:w-48 text-center font-bold"
+            className="bg-stadium-950 border border-gold-500/50 rounded-xl px-4 py-3 text-sm text-ink-900 font-mono uppercase tracking-widest placeholder-ink-500 focus:outline-none focus:ring-1 focus:ring-gold-500 focus-visible:ring-2 focus-visible:ring-gold-400 w-full md:w-48 text-center font-bold"
           />
           <button
             type="submit"
             aria-label="Enter arena room"
-            className="bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs px-6 py-3.5 rounded-xl shadow-gold-glow flex-shrink-0 transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:outline-none"
+            className="bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs px-6 py-3.5 rounded-xl flex-shrink-0 transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:outline-none"
           >
             ENTER ARENA
           </button>
@@ -165,7 +165,7 @@ export const JoinRoom = () => {
           <label htmlFor="search-rooms-input" className="sr-only">
             Search Rooms
           </label>
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             id="search-rooms-input"
             type="text"
@@ -173,7 +173,7 @@ export const JoinRoom = () => {
             onChange={(e) => setSearchFilter(e.target.value)}
             placeholder="Search room title or code..."
             aria-label="Search rooms by title or room code"
-            className="w-full bg-stadium-900 border border-stadium-800 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-stadium-700 focus-visible:ring-2 focus-visible:ring-gold-400"
+            className="w-full bg-stadium-900 border border-stadium-800 rounded-xl pl-10 pr-4 py-2 text-xs text-ink-900 placeholder-ink-500 focus:outline-none focus:border-stadium-700 focus-visible:ring-2 focus-visible:ring-gold-400"
           />
         </div>
 
@@ -187,11 +187,7 @@ export const JoinRoom = () => {
                 setSelectedFormat(fmt);
               }}
               aria-pressed={selectedFormat === fmt}
-              className={`px-3 py-1.5 rounded-lg text-xs font-display uppercase font-bold transition-colors focus-visible:ring-1 focus-visible:ring-gold-400 focus-visible:outline-none ${
-                selectedFormat === fmt
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'text-slate-300 hover:text-white'
-              }`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-display uppercase font-bold transition-colors focus-visible:ring-1 focus-visible:ring-gold-400 focus-visible:outline-none ${ selectedFormat === fmt ? 'bg-gold-500 text-ink-900' : 'text-ink-700 hover:text-ink-900' }`}
             >
               {fmt}
             </button>
@@ -217,46 +213,42 @@ export const JoinRoom = () => {
                   <span className="font-mono text-xs font-bold text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-1 rounded-lg">
                     {room.roomCode}
                   </span>
-                  <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full ${
-                    room.status === 'auction' ? 'bg-red-500/20 text-red-400 border border-red-500/40 animate-pulse' : 'bg-pitch-500/20 text-pitch-400 border border-pitch-500/40'
-                  }`}>
+                  <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full ${ room.status === 'auction' ? 'bg-red-500/20 text-red-400 border border-red-500/40 animate-pulse' : 'bg-pitch-500/20 text-pitch-400 border border-pitch-500/40' }`}>
                     {room.status === 'auction' ? '● AUCTION LIVE' : 'WAITING FOR MANAGERS'}
                   </span>
                 </div>
 
-                <h3 className="font-display text-xl font-bold uppercase text-white truncate">
+                <h3 className="font-display text-xl font-bold uppercase text-ink-900 truncate">
                   {room.name}
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
-                  Host: <strong className="text-slate-300">{room.hostUsername}</strong> • Format: {room.format}
+                <p className="text-xs text-ink-500 mt-1">
+                  Host: <strong className="text-ink-700">{room.hostUsername}</strong> • Format: {room.format}
                 </p>
 
                 {/* Progress bar of slots */}
                 <div className="mt-4">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-ink-500 mb-1">
                     <span>MANAGER CAPACITY</span>
-                    <span className="font-bold text-white">{filledSlots} / {maxSlots} Filled</span>
+                    <span className="font-bold text-ink-900">{filledSlots} / {maxSlots} Filled</span>
                   </div>
-                  <div className="w-full bg-stadium-950 h-2 rounded-full overflow-hidden border border-white/5">
+                  <div className="w-full bg-stadium-950 h-2 rounded-full overflow-hidden border border-stadium-750">
                     <div
-                      className={`h-full rounded-full transition-all ${
-                        isFull ? 'bg-red-500' : 'bg-gradient-to-r from-pitch-500 to-gold-400'
-                      }`}
+                      className={`h-full rounded-full transition-all ${ isFull ? 'bg-red-500' : 'bg-pitch-500' }`}
                       style={{ width: `${(filledSlots / maxSlots) * 100}%` }}
                     />
                   </div>
                 </div>
 
-                <div className="mt-4 p-3 bg-stadium-950 rounded-xl border border-white/5 flex items-center justify-between text-xs font-mono">
-                  <span className="text-slate-400">Purse: ₹{(room.budgetPerTeam / 10000000).toFixed(0)} Cr</span>
-                  <span className="text-slate-400">{room.isPrivate ? '🔒 Private' : '🌐 Public'}</span>
+                <div className="mt-4 p-3 bg-stadium-950 rounded-xl border border-stadium-750 flex items-center justify-between text-xs font-mono">
+                  <span className="text-ink-500">Purse: ₹{(room.budgetPerTeam / 10000000).toFixed(0)} Cr</span>
+                  <span className="text-ink-500">{room.isPrivate ? '🔒 Private' : '🌐 Public'}</span>
                 </div>
               </div>
 
               <div className="mt-6 pt-4 border-t border-stadium-800">
                 <button
                   onClick={() => handle1ClickJoin(room)}
-                  className="w-full font-display uppercase font-bold text-xs py-3 rounded-xl transition-transform active:scale-95 flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-slate-950 shadow-gold-glow"
+                  className="w-full font-display uppercase font-bold text-xs py-3 rounded-xl transition-transform active:scale-95 flex items-center justify-center gap-2 bg-gold-500 hover:bg-pitch-600 text-white"
                 >
                   {isFull ? (
                     <>

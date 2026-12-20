@@ -3,57 +3,63 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    background-color: #F5F2EA;
+    color: #1C2120;
+    color-scheme: light;
+  }
+
   body {
-    background-color: #06090F;
-    color: #F8FAFC;
+    background-color: #F5F2EA;
+    color: #1C2120;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
-  
+
   h1, h2, h3, h4, .font-display {
-    font-family: 'Rajdhani', 'Impact', 'Arial Black', sans-serif;
-    letter-spacing: 0.03em;
+    font-family: 'Rajdhani', Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.025em;
   }
 }
 
-/* Custom Scrollbars */
+/* Custom Scrollbars — subtle pavilion neutral */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0F17;
+  background: #F5F2EA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #23324D;
+  background: #C9C1B0;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F59E0B;
+  background: #1B4332;
 }
 
-/* FUT Card Shield Cut */
+/* Classic Card Shield Cut */
 .fut-card-shield {
   clip-path: polygon(
-    0% 0%, 
-    100% 0%, 
-    100% 88%, 
-    50% 100%, 
+    0% 0%,
+    100% 0%,
+    100% 88%,
+    50% 100%,
     0% 88%
   );
 }
 
 .fut-badge-cut {
   clip-path: polygon(
-    10% 0%, 
-    90% 0%, 
-    100% 50%, 
-    90% 100%, 
-    10% 100%, 
+    10% 0%,
+    90% 0%,
+    100% 50%,
+    90% 100%,
+    10% 100%,
     0% 50%
   );
 }
 
-/* Shimmer Keyframe */
+/* Subtle Shimmer Keyframe */
 @keyframes shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(200%); }
@@ -63,10 +69,111 @@
   animation: shimmer 2.5s infinite;
 }
 
-/* Stadium Floodlight Ambient Glow */
+/* Clean Test Cricket Flannel Background (replaces neon floodlight glow) */
 .stadium-bg {
-  background: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.15) 0%, rgba(6, 9, 15, 0.98) 70%),
-              radial-gradient(circle at 90% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 50%),
-              radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+  background: #F5F2EA;
 }
 
+/* Soften overly bright neon accent text for calm Test Cricket readability */
+.text-amber-300,
+.text-amber-400,
+.text-yellow-300,
+.text-yellow-400 {
+  color: #1B4332;
+}
+
+.text-emerald-300,
+.text-emerald-400 {
+  color: #1E4D36;
+}
+
+.text-cyan-300,
+.text-cyan-400,
+.text-blue-300,
+.text-blue-400,
+.text-sky-300,
+.text-sky-400,
+.text-purple-300,
+.text-purple-400,
+.text-indigo-300,
+.text-indigo-400,
+.text-pink-300,
+.text-pink-400,
+.text-teal-300,
+.text-teal-400 {
+  color: #333B37;
+}
+
+.text-red-300,
+.text-red-400,
+.text-rose-300,
+.text-rose-400 {
+  color: #8C242B;
+}
+
+/* Soften legacy dark slate surface utilities to match Pavilion Whites */
+.bg-slate-950,
+.bg-slate-950\/95,
+.bg-slate-950\/85,
+.bg-slate-950\/70,
+.bg-slate-950\/60 {
+  background-color: #F5F2EA;
+}
+
+.bg-slate-900,
+.bg-slate-900\/90,
+.bg-slate-900\/80 {
+  background-color: #FFFFFF;
+}
+
+.bg-slate-800,
+.bg-slate-800\/80,
+.bg-slate-800\/60,
+.bg-slate-800\/50,
+.bg-slate-800\/40,
+.bg-slate-800\/30 {
+  background-color: #ECE7DC;
+}
+
+.border-slate-800,
+.border-slate-800\/60,
+.border-slate-700,
+.border-slate-700\/80,
+.border-slate-700\/60,
+.border-slate-700\/40 {
+  border-color: #D2CBB9;
+}
+
+/* Restrain modal backdrop & photo overlays for clean legibility */
+.shadow-2xl {
+  box-shadow: 0 4px 18px rgba(28, 33, 32, 0.08);
+}
+
+.shadow-xl {
+  box-shadow: 0 2px 10px rgba(28, 33, 32, 0.06);
+}
+
+.shadow-lg {
+  box-shadow: 0 1px 4px rgba(28, 33, 32, 0.05);
+}
+
+/* Classic hairline borders for white cards that used translucent white borders */
+.border-white\/5,
+.border-white\/10,
+.border-white\/20,
+.border-white\/30 {
+  border-color: #E2DCD0;
+}
+
+/* Keep crisp contrast for red error/alert boxes on light canvas */
+.bg-red-950,
+.bg-red-950\/80,
+.bg-red-950\/50,
+.bg-red-950\/40,
+.bg-red-950\/30 {
+  background-color: #FBF2F2;
+  border-color: #DFB5B8;
+}
+.text-red-200 {
+  color: #6B1A20;
+}

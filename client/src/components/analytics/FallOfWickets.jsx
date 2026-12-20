@@ -8,20 +8,20 @@ export default function FallOfWickets({ fallOfWickets = [] }) {
   ];
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl backdrop-blur-md">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className="p-2 bg-red-500/10 rounded-lg border border-red-500/20 text-red-400">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+            <h3 className="font-bold text-ink-900 text-base tracking-wide flex items-center gap-2">
               Fall of Wickets
               <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono">
                 Dismissals
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Chronological timeline of dismissals and team score</p>
+            <p className="text-xs text-ink-500">Chronological timeline of dismissals and team score</p>
           </div>
         </div>
       </div>
@@ -34,7 +34,7 @@ export default function FallOfWickets({ fallOfWickets = [] }) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400 uppercase text-[10px] tracking-wider">
+              <tr className="border-b border-slate-800 text-ink-500 uppercase text-[10px] tracking-wider">
                 <th className="pb-2.5 font-semibold">Wkt</th>
                 <th className="pb-2.5 font-semibold">Score</th>
                 <th className="pb-2.5 font-semibold">Over</th>
@@ -48,16 +48,16 @@ export default function FallOfWickets({ fallOfWickets = [] }) {
                   <td className="py-2.5 font-mono font-bold text-red-400">
                     {f.wicketNumber}-{f.score}
                   </td>
-                  <td className="py-2.5 font-mono font-bold text-white">
+                  <td className="py-2.5 font-mono font-bold text-ink-900">
                     {f.score}
                   </td>
-                  <td className="py-2.5 font-mono text-slate-400">
+                  <td className="py-2.5 font-mono text-ink-500">
                     Ov {f.over}
                   </td>
-                  <td className="py-2.5 font-semibold text-slate-200">
+                  <td className="py-2.5 font-semibold text-ink-900">
                     {f.batterName}
                   </td>
-                  <td className="py-2.5 text-slate-400">
+                  <td className="py-2.5 text-ink-500">
                     {f.dismissal || 'Dismissed'}
                   </td>
                 </tr>

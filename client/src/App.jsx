@@ -29,8 +29,8 @@ const BroadcastMode = lazy(() => import('./pages/BroadcastMode'));
 
 const PageLoader = () => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 space-y-3" role="status" aria-live="polite">
-    <div className="w-10 h-10 rounded-full border-2 border-gold-500/20 border-t-gold-400 animate-spin" />
-    <span className="font-display uppercase tracking-widest text-xs font-bold text-slate-400">Loading Stadium...</span>
+    <div className="w-8 h-8 rounded-full border-2 border-stadium-700 border-t-pitch-500 animate-spin" />
+    <span className="font-display uppercase tracking-widest text-xs font-bold text-ink-500">Loading...</span>
   </div>
 );
 
@@ -39,7 +39,7 @@ export function App() {
     <Router>
       <NotificationProvider>
         <AuthProvider>
-          <div className="flex flex-col min-h-screen bg-stadium-950 text-slate-100 selection:bg-gold-500 selection:text-slate-950">
+          <div className="flex flex-col min-h-screen bg-stadium-950 text-ink-900 selection:bg-pitch-500 selection:text-white">
             <Navbar />
             <main className="flex-1">
               <ErrorBoundary>

@@ -87,7 +87,7 @@ export const Dashboard = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Manager Passport Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-stadium-900 via-stadium-850 to-amber-950/40 border border-gold-500/30 p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-white border border-gold-500/30 p-6 sm:p-8 shadow-2xl">
         <div className="absolute right-0 top-0 w-96 h-full bg-gold-gradient opacity-5 pointer-events-none" />
         
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -96,9 +96,9 @@ export const Dashboard = () => {
               <img
                 src={user?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80'}
                 alt={user?.username}
-                className="w-20 h-20 rounded-2xl object-cover border-2 border-gold-400 shadow-gold-glow"
+                className="w-20 h-20 rounded-2xl object-cover border-2 border-gold-400"
               />
-              <span className="absolute -bottom-2 -right-2 bg-gold-500 text-slate-950 font-display font-black text-xs px-2 py-0.5 rounded-full uppercase">
+              <span className="absolute -bottom-2 -right-2 bg-gold-500 text-white font-display font-black text-xs px-2 py-0.5 rounded-full uppercase">
                 LVL {user?.level || 14}
               </span>
             </div>
@@ -112,10 +112,10 @@ export const Dashboard = () => {
                   {user?.tier || 'Legend'} Tier
                 </span>
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl font-black text-white uppercase tracking-wide mt-0.5">
+              <h1 className="font-display text-3xl sm:text-4xl font-black text-ink-900 uppercase tracking-wide mt-0.5">
                 {user?.username}
               </h1>
-              <p className="text-xs text-slate-400 flex items-center gap-2 mt-1">
+              <p className="text-xs text-ink-500 flex items-center gap-2 mt-1">
                 <span>{user?.favoriteTeam}</span> • <span>Rating: <strong className="text-gold-400">{user?.rating || 1845} ELO</strong></span>
               </p>
             </div>
@@ -123,20 +123,20 @@ export const Dashboard = () => {
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="bg-stadium-950/80 border border-white/5 p-3 rounded-2xl text-center">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Auction Purse</span>
+            <div className="bg-stadium-950 border border-stadium-750 p-3 rounded-2xl text-center">
+              <span className="text-[10px] font-mono text-ink-500 uppercase block">Auction Purse</span>
               <span className="font-display font-black text-xl text-gold-400">{formatPurse(user?.budget)}</span>
             </div>
-            <div className="bg-stadium-950/80 border border-white/5 p-3 rounded-2xl text-center">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Win Ratio</span>
+            <div className="bg-stadium-950 border border-stadium-750 p-3 rounded-2xl text-center">
+              <span className="text-[10px] font-mono text-ink-500 uppercase block">Win Ratio</span>
               <span className="font-display font-black text-xl text-pitch-400">{user?.stats?.winRate || 70.8}%</span>
             </div>
-            <div className="bg-stadium-950/80 border border-white/5 p-3 rounded-2xl text-center">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Matches</span>
-              <span className="font-display font-black text-xl text-white">{user?.stats?.matchesPlayed || 48}</span>
+            <div className="bg-stadium-950 border border-stadium-750 p-3 rounded-2xl text-center">
+              <span className="text-[10px] font-mono text-ink-500 uppercase block">Matches</span>
+              <span className="font-display font-black text-xl text-ink-900">{user?.stats?.matchesPlayed || 48}</span>
             </div>
-            <div className="bg-stadium-950/80 border border-white/5 p-3 rounded-2xl text-center">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Trophies</span>
+            <div className="bg-stadium-950 border border-stadium-750 p-3 rounded-2xl text-center">
+              <span className="text-[10px] font-mono text-ink-500 uppercase block">Trophies</span>
               <span className="font-display font-black text-xl text-amber-400">{user?.stats?.tournamentsWon || 3} 🏆</span>
             </div>
           </div>
@@ -161,10 +161,10 @@ export const Dashboard = () => {
               onClick={() => sound.playClick()}
               className={`bg-stadium-900 border border-stadium-800 p-4 rounded-2xl flex flex-col items-center justify-center text-center group transition-all ${item.bg}`}
             >
-              <div className={`p-2.5 rounded-xl bg-stadium-950 border border-white/5 ${item.color} mb-2 group-hover:scale-110 transition-transform`}>
+              <div className={`p-2.5 rounded-xl bg-stadium-950 border border-stadium-750 ${item.color} mb-2 group-hover:scale-110 transition-transform`}>
                 <Icon className="w-5 h-5" />
               </div>
-              <span className="font-display font-bold text-xs uppercase text-slate-200 group-hover:text-white">
+              <span className="font-display font-bold text-xs uppercase text-ink-900 group-hover:text-ink-900">
                 {item.label}
               </span>
             </Link>
@@ -178,8 +178,8 @@ export const Dashboard = () => {
         <div className="bg-stadium-900 border border-stadium-800 p-6 rounded-3xl flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="font-display text-lg font-bold uppercase text-white">Match Outcome Index</h3>
-              <p className="text-[11px] font-mono text-slate-400">CAREER WIN / LOSS DISTRIBUTION</p>
+              <h3 className="font-display text-lg font-bold uppercase text-ink-900">Match Outcome Index</h3>
+              <p className="text-[11px] font-mono text-ink-500">CAREER WIN / LOSS DISTRIBUTION</p>
             </div>
             <Award className="w-5 h-5 text-pitch-400" />
           </div>
@@ -218,8 +218,8 @@ export const Dashboard = () => {
         <div className="bg-stadium-900 border border-stadium-800 p-6 rounded-3xl flex flex-col justify-between lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="font-display text-lg font-bold uppercase text-white">Rating Curve (ELO)</h3>
-              <p className="text-[11px] font-mono text-slate-400">CHAMPIONSHIP ARENA PROGRESSION</p>
+              <h3 className="font-display text-lg font-bold uppercase text-ink-900">Rating Curve (ELO)</h3>
+              <p className="text-[11px] font-mono text-ink-500">CHAMPIONSHIP ARENA PROGRESSION</p>
             </div>
             <TrendingUp className="w-5 h-5 text-gold-400" />
           </div>
@@ -241,7 +241,7 @@ export const Dashboard = () => {
             </ResponsiveContainer>
           </div>
 
-          <div className="flex items-center justify-between border-t border-stadium-800 pt-3 text-xs text-slate-400 font-mono">
+          <div className="flex items-center justify-between border-t border-stadium-800 pt-3 text-xs text-ink-500 font-mono">
             <span>PEAK RATING: 1892</span>
             <span className="text-gold-400 font-bold">CURRENT: {user?.rating || 1845} (GLOBAL RANK #14)</span>
           </div>
@@ -259,9 +259,9 @@ export const Dashboard = () => {
               <span className="text-[10px] font-mono font-bold bg-red-600 text-white px-2 py-0.5 rounded-full uppercase">
                 ARENA IN PROGRESS
               </span>
-              <span className="text-xs font-mono text-slate-400">Eden Gardens, Night Final</span>
+              <span className="text-xs font-mono text-ink-500">Eden Gardens, Night Final</span>
             </div>
-            <h4 className="font-display text-xl font-bold uppercase text-white mt-0.5">
+            <h4 className="font-display text-xl font-bold uppercase text-ink-900 mt-0.5">
               Bangalore Royal Titans (184/4) vs Mumbai Kings XI (178/6)
             </h4>
             <p className="text-xs text-gold-400 font-medium">
@@ -283,8 +283,8 @@ export const Dashboard = () => {
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="font-display text-xl font-bold uppercase text-white">Top Franchise Signings</h3>
-            <p className="text-xs font-mono text-slate-400">ACTIVE PLAYING XI HEADLINERS</p>
+            <h3 className="font-display text-xl font-bold uppercase text-ink-900">Top Franchise Signings</h3>
+            <p className="text-xs font-mono text-ink-500">ACTIVE PLAYING XI HEADLINERS</p>
           </div>
           <Link
             to="/players"

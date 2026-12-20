@@ -14,14 +14,14 @@ import { TrendingUp } from 'lucide-react';
 const CustomWormTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-slate-950/95 border border-slate-700 px-3.5 py-2.5 rounded-xl shadow-xl text-xs backdrop-blur-md">
-        <p className="font-bold text-white mb-1.5 border-b border-slate-800 pb-1">Over {label}</p>
+      <div className="bg-slate-950/95 border border-slate-700 px-3.5 py-2.5 rounded-xl shadow-xl text-xs">
+        <p className="font-bold text-ink-900 mb-1.5 border-b border-slate-800 pb-1">Over {label}</p>
         {payload.map((entry, idx) => (
           <div key={idx} className="flex items-center justify-between gap-4 py-0.5">
             <span className="font-medium" style={{ color: entry.color }}>
               {entry.name}:
             </span>
-            <span className="font-mono font-bold text-white">
+            <span className="font-mono font-bold text-ink-900">
               {entry.value} runs
             </span>
           </div>
@@ -47,26 +47,26 @@ export default function WormChart({
   ];
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl backdrop-blur-md flex flex-col justify-between">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-purple-500/10 rounded-lg border border-purple-500/20 text-purple-400">
+          <div className="p-2 bg-stadium-800 rounded-lg border border-stadium-700 text-purple-400">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+            <h3 className="font-bold text-ink-900 text-base tracking-wide flex items-center gap-2">
               Worm Comparison
-              <span className="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-stadium-800 text-purple-300 font-mono">
                 Cumulative
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Head-to-head innings trajectories</p>
+            <p className="text-xs text-ink-500">Head-to-head innings trajectories</p>
           </div>
         </div>
 
         {targetScore && (
           <div className="text-right">
-            <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Target</span>
+            <span className="text-[10px] text-ink-500 uppercase tracking-wider block">Target</span>
             <span className="font-mono font-bold text-amber-400 text-sm">{targetScore}</span>
           </div>
         )}
@@ -124,7 +124,7 @@ export default function WormChart({
         </ResponsiveContainer>
       </div>
 
-      <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-800 text-xs text-slate-400">
+      <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-800 text-xs text-ink-500">
         <span>Innings Progress</span>
         <span>Comparison of Team Run Rates</span>
       </div>

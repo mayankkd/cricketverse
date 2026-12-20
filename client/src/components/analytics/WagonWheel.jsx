@@ -59,20 +59,20 @@ export default function WagonWheel({ deliveries = [], boundaryMeters = 70 }) {
   };
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl backdrop-blur-md">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-emerald-500/10 rounded-lg border border-emerald-500/20 text-emerald-400">
+          <div className="p-2 bg-stadium-800 rounded-lg border border-stadium-700 text-emerald-400">
             <Target className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+            <h3 className="font-bold text-ink-900 text-base tracking-wide flex items-center gap-2">
               Wagon Wheel
-              <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-stadium-800 text-emerald-300 font-mono">
                 360° Field
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Shot distribution and scoring zones</p>
+            <p className="text-xs text-ink-500">Shot distribution and scoring zones</p>
           </div>
         </div>
 
@@ -82,7 +82,7 @@ export default function WagonWheel({ deliveries = [], boundaryMeters = 70 }) {
             <select
               value={selectedBatter}
               onChange={(e) => setSelectedBatter(e.target.value)}
-              className="bg-slate-800 text-xs text-slate-200 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500"
+              className="bg-slate-800 text-xs text-ink-900 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500"
             >
               <option value="ALL">All Batters</option>
               {batters.map(b => (
@@ -96,11 +96,7 @@ export default function WagonWheel({ deliveries = [], boundaryMeters = 70 }) {
               <button
                 key={f}
                 onClick={() => setSelectedFilter(f)}
-                className={`px-2 py-1 rounded-md transition-colors ${
-                  selectedFilter === f
-                    ? 'bg-emerald-600 text-white font-semibold shadow'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
+                className={`px-2 py-1 rounded-md transition-colors ${ selectedFilter === f ? 'bg-emerald-600 text-ink-900 font-semibold shadow' : 'text-ink-500 hover:text-ink-900' }`}
               >
                 {f === 'ALL' ? 'All' : f === 'SIXES' ? '6s' : f === 'FOURS' ? '4s' : f === 'ONES_TWOS' ? '1s & 2s' : 'Wkts'}
               </button>
@@ -186,21 +182,17 @@ export default function WagonWheel({ deliveries = [], boundaryMeters = 70 }) {
 
         {/* Hover Tooltip Overlay */}
         {hoveredDelivery && (
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-slate-950/95 border border-slate-700 px-3.5 py-2 rounded-xl shadow-xl text-xs backdrop-blur-md pointer-events-none z-20 min-w-[200px] text-center">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-slate-950/95 border border-slate-700 px-3.5 py-2 rounded-xl shadow-xl text-xs pointer-events-none z-20 min-w-[200px] text-center">
             <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-1 mb-1">
-              <span className="font-bold text-white">{hoveredDelivery.striker?.name || 'Striker'}</span>
-              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                hoveredDelivery.runs === 6 ? 'bg-purple-500/20 text-purple-300' :
-                hoveredDelivery.runs === 4 ? 'bg-emerald-500/20 text-emerald-300' :
-                hoveredDelivery.isWicket ? 'bg-red-500/20 text-red-300' : 'bg-blue-500/20 text-blue-300'
-              }`}>
+              <span className="font-bold text-ink-900">{hoveredDelivery.striker?.name || 'Striker'}</span>
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${ hoveredDelivery.runs === 6 ? 'bg-stadium-800 text-purple-300' : hoveredDelivery.runs === 4 ? 'bg-stadium-800 text-emerald-300' : hoveredDelivery.isWicket ? 'bg-red-500/20 text-red-300' : 'bg-stadium-800 text-blue-300' }`}>
                 {hoveredDelivery.badge || `${hoveredDelivery.runs} Runs`}
               </span>
             </div>
-            <div className="text-[11px] text-slate-300">
-              <span className="text-slate-400">Direction: </span>{hoveredDelivery.direction || 'Cover'} ({hoveredDelivery.wagonWheel?.distanceMeters || 65}m)
+            <div className="text-[11px] text-ink-700">
+              <span className="text-ink-500">Direction: </span>{hoveredDelivery.direction || 'Cover'} ({hoveredDelivery.wagonWheel?.distanceMeters || 65}m)
             </div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-[11px] text-ink-500">
               vs {hoveredDelivery.bowler?.name || 'Bowler'} • {hoveredDelivery.shotType || 'Drive'}
             </div>
           </div>
@@ -211,23 +203,23 @@ export default function WagonWheel({ deliveries = [], boundaryMeters = 70 }) {
       <div className="flex flex-wrap items-center justify-center gap-4 mt-3 pt-3 border-t border-slate-800 text-xs">
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
-          <span className="text-slate-300 font-medium">6 Runs</span>
+          <span className="text-ink-700 font-medium">6 Runs</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span className="text-slate-300 font-medium">4 Runs</span>
+          <span className="text-ink-700 font-medium">4 Runs</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-          <span className="text-slate-300 font-medium">2 Runs</span>
+          <span className="text-ink-700 font-medium">2 Runs</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <span className="text-slate-300 font-medium">1 Run</span>
+          <span className="w-2.5 h-2.5 rounded-full bg-pitch-500"></span>
+          <span className="text-ink-700 font-medium">1 Run</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-          <span className="text-slate-300 font-medium">Wicket</span>
+          <span className="text-ink-700 font-medium">Wicket</span>
         </div>
       </div>
     </div>

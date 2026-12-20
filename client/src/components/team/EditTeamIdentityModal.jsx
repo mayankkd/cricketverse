@@ -35,7 +35,7 @@ export const EditTeamIdentityModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -51,7 +51,7 @@ export const EditTeamIdentityModal = ({
               <span className="text-[10px] font-mono text-gold-400 font-bold uppercase tracking-widest block">
                 FRANCHISE BRANDING
               </span>
-              <h3 className="font-display text-xl font-black uppercase text-white">
+              <h3 className="font-display text-xl font-black uppercase text-ink-900">
                 EDIT TEAM IDENTITY
               </h3>
             </div>
@@ -59,7 +59,7 @@ export const EditTeamIdentityModal = ({
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-stadium-800 hover:bg-stadium-700 text-slate-400 hover:text-white flex items-center justify-center"
+            className="w-8 h-8 rounded-lg bg-stadium-800 hover:bg-stadium-700 text-ink-500 hover:text-ink-900 flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
@@ -68,7 +68,7 @@ export const EditTeamIdentityModal = ({
         <form onSubmit={handleSubmit} className="space-y-4 my-5">
           {/* Team Name */}
           <div>
-            <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1">
+            <label className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1">
               Franchise Team Name
             </label>
             <input
@@ -76,14 +76,14 @@ export const EditTeamIdentityModal = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Bangalore Royal Titans"
-              className="w-full bg-stadium-950 border border-stadium-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white placeholder-slate-500 focus:outline-none"
+              className="w-full bg-stadium-950 border border-stadium-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-ink-900 placeholder-ink-500 focus:outline-none"
               required
             />
           </div>
 
           {/* Shortcode */}
           <div>
-            <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1">
+            <label className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1">
               3-Letter Shortcode
             </label>
             <input
@@ -92,14 +92,14 @@ export const EditTeamIdentityModal = ({
               value={shortCode}
               onChange={(e) => setShortCode(e.target.value.toUpperCase())}
               placeholder="e.g. BRT"
-              className="w-full bg-stadium-950 border border-stadium-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white placeholder-slate-500 focus:outline-none uppercase"
+              className="w-full bg-stadium-950 border border-stadium-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-ink-900 placeholder-ink-500 focus:outline-none uppercase"
               required
             />
           </div>
 
           {/* Logo Picker */}
           <div>
-            <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1.5">
+            <label className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1.5">
               Select Logo Crest
             </label>
             <div className="flex flex-wrap gap-2 mb-2">
@@ -111,11 +111,7 @@ export const EditTeamIdentityModal = ({
                     sound.playClick();
                     setLogo(emoji);
                   }}
-                  className={`w-10 h-10 rounded-xl text-xl flex items-center justify-center border transition-all ${
-                    logo === emoji
-                      ? 'bg-gold-500/20 border-gold-400 scale-105 shadow-gold-glow'
-                      : 'bg-stadium-950 border-stadium-800 hover:border-stadium-700'
-                  }`}
+                  className={`w-10 h-10 rounded-xl text-xl flex items-center justify-center border transition-all ${ logo === emoji ? 'bg-gold-500/20 border-gold-400 scale-105' : 'bg-stadium-950 border-stadium-800 hover:border-stadium-700' }`}
                 >
                   {emoji}
                 </button>
@@ -127,14 +123,14 @@ export const EditTeamIdentityModal = ({
               value={logoUrl}
               onChange={(e) => setLogoUrl(e.target.value)}
               placeholder="Or paste custom image logo URL..."
-              className="w-full bg-stadium-950 border border-stadium-700 focus:border-gold-500 rounded-xl px-3.5 py-2 text-xs font-mono text-white placeholder-slate-500 focus:outline-none mt-1"
+              className="w-full bg-stadium-950 border border-stadium-700 focus:border-gold-500 rounded-xl px-3.5 py-2 text-xs font-mono text-ink-900 placeholder-ink-500 focus:outline-none mt-1"
             />
           </div>
 
           {/* Colors */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1">
+              <label className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1">
                 Primary Jersey Color
               </label>
               <div className="flex items-center gap-2">
@@ -144,12 +140,12 @@ export const EditTeamIdentityModal = ({
                   onChange={(e) => setPrimaryColor(e.target.value)}
                   className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0"
                 />
-                <span className="text-xs font-mono text-slate-300">{primaryColor}</span>
+                <span className="text-xs font-mono text-ink-700">{primaryColor}</span>
               </div>
             </div>
 
             <div>
-              <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1">
+              <label className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1">
                 Secondary Accent Color
               </label>
               <div className="flex items-center gap-2">
@@ -159,7 +155,7 @@ export const EditTeamIdentityModal = ({
                   onChange={(e) => setSecondaryColor(e.target.value)}
                   className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0"
                 />
-                <span className="text-xs font-mono text-slate-300">{secondaryColor}</span>
+                <span className="text-xs font-mono text-ink-700">{secondaryColor}</span>
               </div>
             </div>
           </div>
@@ -169,13 +165,13 @@ export const EditTeamIdentityModal = ({
             <button
               type="button"
               onClick={onClose}
-              className="py-3 rounded-xl border border-stadium-700 text-slate-300 hover:bg-stadium-800 font-display font-bold uppercase text-xs"
+              className="py-3 rounded-xl border border-stadium-700 text-ink-700 hover:bg-stadium-800 font-display font-bold uppercase text-xs"
             >
               CANCEL
             </button>
             <button
               type="submit"
-              className="py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-slate-950 font-display font-black uppercase text-xs shadow-gold-glow flex items-center justify-center gap-2"
+              className="py-3 rounded-xl bg-pitch-500 hover:bg-pitch-600 text-white font-display font-black uppercase text-xs flex items-center justify-center gap-2"
             >
               <Save className="w-4 h-4" /> SAVE BRANDING
             </button>

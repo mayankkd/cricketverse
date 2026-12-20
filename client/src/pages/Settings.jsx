@@ -66,10 +66,10 @@ export const Settings = () => {
           <SettingsIcon className="w-6 h-6" />
         </div>
         <div>
-          <h1 className="font-display text-3xl font-black uppercase text-white tracking-wide">
+          <h1 className="font-display text-3xl font-black uppercase text-ink-900 tracking-wide">
             CRICKETVERSE SETTINGS
           </h1>
-          <p className="text-xs font-mono text-slate-400">
+          <p className="text-xs font-mono text-ink-500">
             AUDIO, BROADCAST GRAPHICS & ENGINE PREFERENCES
           </p>
         </div>
@@ -89,8 +89,8 @@ export const Settings = () => {
                 {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
               </div>
               <div>
-                <h3 className="font-display font-bold text-sm uppercase text-white">Willow & Stadium Sound FX</h3>
-                <p className="text-xs text-slate-400">Web Audio synthesis for bat cracks, crowd roar & auction chimes</p>
+                <h3 className="font-display font-bold text-sm uppercase text-ink-900">Willow & Stadium Sound FX</h3>
+                <p className="text-xs text-ink-500">Web Audio synthesis for bat cracks, crowd roar & auction chimes</p>
               </div>
             </div>
             <button
@@ -101,14 +101,10 @@ export const Settings = () => {
                 sound.enabled = nextVal;
                 if (nextVal) sound.playBidChime();
               }}
-              className={`w-12 h-6 flex items-center rounded-full p-1 transition-colors ${
-                soundEnabled ? 'bg-gold-500' : 'bg-stadium-800'
-              }`}
+              className={`w-12 h-6 flex items-center rounded-full p-1 transition-colors ${ soundEnabled ? 'bg-gold-500' : 'bg-stadium-800' }`}
             >
               <div
-                className={`bg-slate-950 w-4 h-4 rounded-full shadow-md transform transition-transform ${
-                  soundEnabled ? 'translate-x-6' : 'translate-x-0'
-                }`}
+                className={`bg-slate-950 w-4 h-4 rounded-full shadow-md transform transition-transform ${ soundEnabled ? 'translate-x-6' : 'translate-x-0' }`}
               />
             </button>
           </div>
@@ -121,8 +117,8 @@ export const Settings = () => {
               <Globe className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-sm uppercase text-white">Broadcast Commentary Feed</h3>
-              <p className="text-xs text-slate-400">Voices and style for live match center ball commentary</p>
+              <h3 className="font-display font-bold text-sm uppercase text-ink-900">Broadcast Commentary Feed</h3>
+              <p className="text-xs text-ink-500">Voices and style for live match center ball commentary</p>
             </div>
           </div>
 
@@ -139,11 +135,7 @@ export const Settings = () => {
                   sound.playClick();
                   setCommentaryLang(lang);
                 }}
-                className={`p-3 rounded-xl border text-left text-xs font-mono font-bold transition-all ${
-                  commentaryLang === lang
-                    ? 'bg-electric-500/10 border-electric-500 text-electric-400 shadow-electric-glow'
-                    : 'bg-stadium-950 border-stadium-800 text-slate-400 hover:text-white'
-                }`}
+                className={`p-3 rounded-xl border text-left text-xs font-mono font-bold transition-all ${ commentaryLang === lang ? 'bg-electric-500/10 border-electric-500 text-electric-400 ' : 'bg-stadium-950 border-stadium-800 text-ink-500 hover:text-ink-900' }`}
               >
                 {lang}
               </button>
@@ -154,13 +146,13 @@ export const Settings = () => {
         {/* Simulation Speed & Graphics Quality */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-stadium-800">
           <div>
-            <label className="block text-xs font-mono font-bold uppercase text-slate-300 mb-2">
+            <label className="block text-xs font-mono font-bold uppercase text-ink-700 mb-2">
               Match Simulation Pace
             </label>
             <select
               value={simulationSpeed}
               onChange={(e) => setSimulationSpeed(e.target.value)}
-              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500"
+              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-4 py-2.5 text-xs text-ink-900 focus:outline-none focus:border-gold-500"
             >
               <option value="Normal (1x)">Normal (1x - 3s per ball)</option>
               <option value="Fast (2x)">Fast (2x - 1.5s per ball)</option>
@@ -169,13 +161,13 @@ export const Settings = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-mono font-bold uppercase text-slate-300 mb-2">
+            <label className="block text-xs font-mono font-bold uppercase text-ink-700 mb-2">
               Visual Render Graphics Quality
             </label>
             <select
               value={graphicsQuality}
               onChange={(e) => setGraphicsQuality(e.target.value)}
-              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500"
+              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-4 py-2.5 text-xs text-ink-900 focus:outline-none focus:border-gold-500"
             >
               <option value="Ultra HDR">Ultra HDR (Full Stadium Glow & Beams)</option>
               <option value="High Quality">High Quality (Balanced 60FPS)</option>
@@ -191,21 +183,17 @@ export const Settings = () => {
               <Bell className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-sm uppercase text-white">Multiplayer Toast Notifications</h3>
-              <p className="text-xs text-slate-400">Alerts when rivals bid in auctions or enter room lobbies</p>
+              <h3 className="font-display font-bold text-sm uppercase text-ink-900">Multiplayer Toast Notifications</h3>
+              <p className="text-xs text-ink-500">Alerts when rivals bid in auctions or enter room lobbies</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setPushNotifs(!pushNotifs)}
-            className={`w-12 h-6 flex items-center rounded-full p-1 transition-colors ${
-              pushNotifs ? 'bg-pitch-500' : 'bg-stadium-800'
-            }`}
+            className={`w-12 h-6 flex items-center rounded-full p-1 transition-colors ${ pushNotifs ? 'bg-pitch-500' : 'bg-stadium-800' }`}
           >
             <div
-              className={`bg-slate-950 w-4 h-4 rounded-full shadow-md transform transition-transform ${
-                pushNotifs ? 'translate-x-6' : 'translate-x-0'
-              }`}
+              className={`bg-slate-950 w-4 h-4 rounded-full shadow-md transform transition-transform ${ pushNotifs ? 'translate-x-6' : 'translate-x-0' }`}
             />
           </button>
         </div>
@@ -214,7 +202,7 @@ export const Settings = () => {
         <div className="flex items-center justify-end gap-4 pt-2">
           <button
             type="submit"
-            className="bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs px-8 py-3.5 rounded-xl shadow-gold-glow flex items-center gap-2 transition-transform active:scale-95"
+            className="bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs px-8 py-3.5 rounded-xl flex items-center gap-2 transition-transform active:scale-95"
           >
             <Save className="w-4 h-4" /> SAVE PREFERENCES
           </button>

@@ -160,34 +160,22 @@ export const MatchCenter = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Top View Selector Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-1.5 bg-stadium-950 p-1.5 rounded-2xl border border-white/10 shadow-lg">
+        <div className="flex items-center gap-1.5 bg-stadium-950 p-1.5 rounded-2xl border border-stadium-750 shadow-lg">
           <button
             onClick={() => { sound.playClick(); setActiveView('arena'); }}
-            className={`px-4 py-2 rounded-xl text-xs font-display font-bold uppercase transition-all flex items-center gap-1.5 ${
-              activeView === 'arena'
-                ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-display font-bold uppercase transition-all flex items-center gap-1.5 ${ activeView === 'arena' ? 'bg-gold-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
           >
             🎮 2D PLAYABLE ARENA (PHASER 3)
           </button>
           <button
             onClick={() => { sound.playClick(); setActiveView('broadcast'); }}
-            className={`px-4 py-2 rounded-xl text-xs font-display font-bold uppercase transition-all flex items-center gap-1.5 ${
-              activeView === 'broadcast'
-                ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-display font-bold uppercase transition-all flex items-center gap-1.5 ${ activeView === 'broadcast' ? 'bg-gold-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
           >
             📊 BROADCAST HUD & WORM
           </button>
           <button
             onClick={() => { sound.playClick(); setActiveView('both'); }}
-            className={`px-4 py-2 rounded-xl text-xs font-display font-bold uppercase transition-all flex items-center gap-1.5 ${
-              activeView === 'both'
-                ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-display font-bold uppercase transition-all flex items-center gap-1.5 ${ activeView === 'both' ? 'bg-gold-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
           >
             ⚡ SPLIT THEATER VIEW
           </button>
@@ -195,24 +183,16 @@ export const MatchCenter = () => {
 
         <div className="flex items-center gap-3">
           {/* Active Role Switcher */}
-          <div className="flex items-center gap-1 bg-stadium-950 p-1 rounded-xl border border-white/10 text-xs font-mono">
+          <div className="flex items-center gap-1 bg-stadium-950 p-1 rounded-xl border border-stadium-750 text-xs font-mono">
             <button
               onClick={() => { sound.playClick(); setUserRole('player'); }}
-              className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-                userRole === 'player'
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all ${ userRole === 'player' ? 'bg-gold-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
             >
               🏏 PLAYER
             </button>
             <button
               onClick={() => { sound.playClick(); setUserRole('spectator'); }}
-              className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-                userRole === 'spectator'
-                  ? 'bg-blue-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-colors ${ userRole === 'spectator' ? 'bg-pitch-500 text-white' : 'text-ink-500 hover:text-ink-900' }`}
             >
               👁️ SPECTATOR
             </button>
@@ -221,7 +201,7 @@ export const MatchCenter = () => {
           <Link
             to={`/broadcast/${match._id || 'LIVE-IPL-FINAL'}`}
             onClick={() => sound.playClick()}
-            className="px-4 py-2 rounded-xl text-xs font-display uppercase font-bold flex items-center gap-1.5 bg-rose-600/20 border border-rose-500/40 text-rose-300 hover:bg-rose-600 hover:text-white transition-all shadow-md"
+            className="px-4 py-2 rounded-xl text-xs font-display uppercase font-bold flex items-center gap-1.5 bg-rose-600/20 border border-rose-500/40 text-rose-300 hover:bg-rose-600 hover:text-ink-900 transition-all shadow-md"
           >
             📺 TV BROADCAST
           </Link>
@@ -231,7 +211,7 @@ export const MatchCenter = () => {
               sound.playClick();
               setIsTacticsOpen(true);
             }}
-            className="px-4 py-2 rounded-xl text-xs font-display uppercase font-bold flex items-center gap-1.5 bg-stadium-900 border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-slate-950 transition-all shadow-gold-glow"
+            className="px-4 py-2 rounded-xl text-xs font-display uppercase font-bold flex items-center gap-1.5 bg-white border border-stadium-700 text-pitch-500 hover:bg-pitch-500 hover:text-white transition-colors"
           >
             <Sliders className="w-3.5 h-3.5" /> TACTICAL SETUP
           </button>
@@ -240,11 +220,11 @@ export const MatchCenter = () => {
 
       {/* Match Notification Banner */}
       {matchNotification && (
-        <div className="bg-gold-500/10 border border-gold-500/40 text-gold-400 p-3 rounded-2xl text-xs font-mono flex items-center justify-between shadow-gold-glow animate-pulse">
+        <div className="bg-gold-500/10 border border-gold-500/40 text-gold-400 p-3 rounded-2xl text-xs font-mono flex items-center justify-between animate-pulse">
           <span className="flex items-center gap-2">
             <Sparkles className="w-4 h-4" /> {matchNotification}
           </span>
-          <button onClick={() => setMatchNotification(null)} className="text-white hover:text-gold-300 font-bold">✕</button>
+          <button onClick={() => setMatchNotification(null)} className="text-ink-900 hover:text-gold-300 font-bold">✕</button>
         </div>
       )}
 
@@ -265,7 +245,7 @@ export const MatchCenter = () => {
             <span className="flex items-center gap-1.5 bg-red-600 text-white font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider animate-pulse">
               <Radio className="w-3.5 h-3.5" /> BROADCAST LIVE
             </span>
-            <span className="text-xs font-mono text-slate-400 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono text-ink-500 flex flex-wrap items-center gap-2">
               <span>{match.stadium?.name || match.venue}</span>
               <span>•</span>
               <span className="text-gold-400 font-bold">{match.format}</span>
@@ -294,11 +274,7 @@ export const MatchCenter = () => {
                 sound.playClick();
                 setAutoPlay(!autoPlay);
               }}
-              className={`px-4 py-2 rounded-xl text-xs font-display uppercase font-bold flex items-center gap-1.5 transition-all ${
-                autoPlay
-                  ? 'bg-pitch-500 text-slate-950 shadow-pitch-glow'
-                  : 'bg-stadium-900 border border-stadium-700 text-slate-300 hover:text-white'
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs font-display uppercase font-bold flex items-center gap-1.5 transition-all ${ autoPlay ? 'bg-pitch-500 text-ink-900' : 'bg-stadium-900 border border-stadium-700 text-ink-700 hover:text-ink-900' }`}
             >
               <Play className="w-3.5 h-3.5 fill-current" /> {autoPlay ? 'AUTO PLAYING (3s)' : 'AUTO SIMULATE'}
             </button>
@@ -306,7 +282,7 @@ export const MatchCenter = () => {
             <button
               onClick={handleSimulateBall}
               disabled={match.status === 'completed'}
-              className="bg-gold-500 hover:bg-gold-400 disabled:opacity-40 text-slate-950 font-display uppercase font-bold text-xs px-5 py-2 rounded-xl shadow-gold-glow flex items-center gap-1.5 transition-transform active:scale-95"
+              className="bg-gold-500 hover:bg-pitch-600 disabled:opacity-40 text-white font-display uppercase font-bold text-xs px-5 py-2 rounded-xl flex items-center gap-1.5 transition-transform active:scale-95"
             >
               <Zap className="w-3.5 h-3.5 fill-current" /> SIMULATE NEXT BALL
             </button>
@@ -318,10 +294,10 @@ export const MatchCenter = () => {
           {/* Team A (Chasing) */}
           <div className="p-4 rounded-2xl bg-stadium-900 border border-gold-500/30">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-display font-bold text-lg text-white">
+              <span className="font-display font-bold text-lg text-ink-900">
                 {match.teamA.name}
               </span>
-              <span className="bg-gold-500 text-slate-950 font-mono font-bold text-xs px-2 py-0.5 rounded">
+              <span className="bg-gold-500 text-white font-mono font-bold text-xs px-2 py-0.5 rounded">
                 CHASING
               </span>
             </div>
@@ -329,11 +305,11 @@ export const MatchCenter = () => {
               <span className="font-display font-black text-5xl text-gold-400 tracking-tight">
                 {match.teamA.score}/{match.teamA.wickets}
               </span>
-              <span className="font-mono text-base text-slate-400">
+              <span className="font-mono text-base text-ink-500">
                 ({match.teamA.overs} / {match.teamA.maxOvers} ov)
               </span>
             </div>
-            <p className="text-xs text-slate-400 font-mono mt-1">
+            <p className="text-xs text-ink-500 font-mono mt-1">
               Current Run Rate: <strong className="text-pitch-400">{(match.teamA.score / (match.teamA.overs || 1)).toFixed(2)} RPO</strong>
             </p>
           </div>
@@ -341,22 +317,22 @@ export const MatchCenter = () => {
           {/* Team B (Target) */}
           <div className="p-4 rounded-2xl bg-stadium-900 border border-stadium-800">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-display font-bold text-lg text-slate-300">
+              <span className="font-display font-bold text-lg text-ink-700">
                 {match.teamB.name}
               </span>
-              <span className="bg-stadium-800 text-slate-400 font-mono text-xs px-2 py-0.5 rounded">
+              <span className="bg-stadium-800 text-ink-500 font-mono text-xs px-2 py-0.5 rounded">
                 1ST INNINGS
               </span>
             </div>
             <div className="flex items-baseline gap-3">
-              <span className="font-display font-black text-4xl text-slate-300">
+              <span className="font-display font-black text-4xl text-ink-700">
                 {match.teamB.score}/{match.teamB.wickets}
               </span>
               <span className="font-mono text-sm text-slate-500">
                 ({match.teamB.overs} ov)
               </span>
             </div>
-            <p className="text-xs text-slate-400 font-mono mt-1">
+            <p className="text-xs text-ink-500 font-mono mt-1">
               {match.result || 'Target: 179 runs to win'}
             </p>
           </div>
@@ -364,22 +340,14 @@ export const MatchCenter = () => {
 
         {/* Recent Deliveries Strip */}
         <div className="flex items-center gap-3 pt-3 border-t border-stadium-800">
-          <span className="text-[11px] font-mono text-slate-400 uppercase font-bold">
+          <span className="text-[11px] font-mono text-ink-500 uppercase font-bold">
             THIS OVER:
           </span>
           <div className="flex items-center gap-2">
             {match.recentBalls?.map((ball, idx) => (
               <span
                 key={idx}
-                className={`w-7 h-7 rounded-full flex items-center justify-center font-display font-black text-xs ${
-                  ball === '6'
-                    ? 'bg-purple-600 text-white shadow-lg animate-bounce'
-                    : ball === '4'
-                    ? 'bg-cyan-600 text-white shadow-md'
-                    : ball === 'W'
-                    ? 'bg-red-600 text-white shadow-lg animate-ping'
-                    : 'bg-stadium-900 text-slate-300 border border-white/10'
-                }`}
+                className={`w-7 h-7 rounded-full flex items-center justify-center font-display font-bold text-xs ${ ball === '6' ? 'bg-pitch-500 text-white' : ball === '4' ? 'bg-pitch-300 text-white' : ball === 'W' ? 'bg-crimson-500 text-white' : 'bg-white text-ink-700 border border-stadium-700' }`}
               >
                 {ball}
               </span>
@@ -388,11 +356,11 @@ export const MatchCenter = () => {
         </div>
 
         {/* Live Broadcast Tactical Telemetry HUD */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stadium-800 text-[11px] font-mono text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stadium-800 text-[11px] font-mono text-ink-500">
           <div className="flex flex-wrap items-center gap-4">
             <span className="flex items-center gap-1.5">
               <Shield className="w-3.5 h-3.5 text-purple-400" />
-              <span>Field: <strong className="text-white uppercase">{match.teamBTactics?.fieldPlacement?.preset || 'Powerplay'}</strong> (9 Fielders)</span>
+              <span>Field: <strong className="text-ink-900 uppercase">{match.teamBTactics?.fieldPlacement?.preset || 'Powerplay'}</strong> (9 Fielders)</span>
             </span>
             <span className="flex items-center gap-1.5">
               <Flame className="w-3.5 h-3.5 text-gold-400" />
@@ -420,7 +388,7 @@ export const MatchCenter = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Striker */}
         <div className="bg-stadium-900 border border-gold-500/40 p-5 rounded-3xl flex items-center gap-4">
-          <div className="w-20 h-24 rounded-2xl overflow-hidden border border-gold-500/50 flex-shrink-0 shadow-gold-glow">
+          <div className="w-20 h-24 rounded-2xl overflow-hidden border border-gold-500/50 flex-shrink-0">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg/440px-Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg"
               alt="Striker"
@@ -430,29 +398,29 @@ export const MatchCenter = () => {
           <div className="flex-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[10px] font-mono font-bold uppercase text-gold-400">ON STRIKE ★</span>
-              <span className="text-[10px] font-mono text-slate-400">{strikeRate} SR</span>
+              <span className="text-[10px] font-mono text-ink-500">{strikeRate} SR</span>
             </div>
-            <h3 className="font-display text-xl font-bold uppercase text-white truncate">
+            <h3 className="font-display text-xl font-bold uppercase text-ink-900 truncate">
               {match.currentStriker?.name}
             </h3>
             <div className="flex items-baseline gap-2">
               <span className="font-display font-black text-3xl text-gold-400">
                 {match.currentStriker?.runs}*
               </span>
-              <span className="font-mono text-xs text-slate-400">
+              <span className="font-mono text-xs text-ink-500">
                 ({match.currentStriker?.balls}b)
               </span>
             </div>
-            <div className="text-[11px] font-mono text-slate-400 flex gap-3 mt-1">
-              <span>4s: <strong className="text-white">{match.currentStriker?.fours}</strong></span>
-              <span>6s: <strong className="text-white">{match.currentStriker?.sixes}</strong></span>
+            <div className="text-[11px] font-mono text-ink-500 flex gap-3 mt-1">
+              <span>4s: <strong className="text-ink-900">{match.currentStriker?.fours}</strong></span>
+              <span>6s: <strong className="text-ink-900">{match.currentStriker?.sixes}</strong></span>
             </div>
           </div>
         </div>
 
         {/* Non-Striker */}
         <div className="bg-stadium-900 border border-stadium-800 p-5 rounded-3xl flex items-center gap-4">
-          <div className="w-20 h-24 rounded-2xl overflow-hidden border border-white/10 flex-shrink-0">
+          <div className="w-20 h-24 rounded-2xl overflow-hidden border border-stadium-750 flex-shrink-0">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Heinrich_Klaasen_2023.jpg/440px-Heinrich_Klaasen_2023.jpg"
               alt="Non-Striker"
@@ -461,32 +429,32 @@ export const MatchCenter = () => {
           </div>
           <div className="flex-1">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-mono font-bold uppercase text-slate-400">NON-STRIKER</span>
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-[10px] font-mono font-bold uppercase text-ink-500">NON-STRIKER</span>
+              <span className="text-[10px] font-mono text-ink-500">
                 {((match.currentNonStriker.runs / match.currentNonStriker.balls) * 100).toFixed(1)} SR
               </span>
             </div>
-            <h3 className="font-display text-xl font-bold uppercase text-white truncate">
+            <h3 className="font-display text-xl font-bold uppercase text-ink-900 truncate">
               {match.currentNonStriker?.name}
             </h3>
             <div className="flex items-baseline gap-2">
-              <span className="font-display font-black text-3xl text-slate-200">
+              <span className="font-display font-black text-3xl text-ink-900">
                 {match.currentNonStriker?.runs}*
               </span>
-              <span className="font-mono text-xs text-slate-400">
+              <span className="font-mono text-xs text-ink-500">
                 ({match.currentNonStriker?.balls}b)
               </span>
             </div>
-            <div className="text-[11px] font-mono text-slate-400 flex gap-3 mt-1">
-              <span>4s: <strong className="text-white">{match.currentNonStriker?.fours}</strong></span>
-              <span>6s: <strong className="text-white">{match.currentNonStriker?.sixes}</strong></span>
+            <div className="text-[11px] font-mono text-ink-500 flex gap-3 mt-1">
+              <span>4s: <strong className="text-ink-900">{match.currentNonStriker?.fours}</strong></span>
+              <span>6s: <strong className="text-ink-900">{match.currentNonStriker?.sixes}</strong></span>
             </div>
           </div>
         </div>
 
         {/* Current Bowler */}
         <div className="bg-stadium-900 border border-pitch-500/40 p-5 rounded-3xl flex items-center gap-4">
-          <div className="w-20 h-24 rounded-2xl overflow-hidden border border-pitch-500/50 flex-shrink-0 shadow-pitch-glow">
+          <div className="w-20 h-24 rounded-2xl overflow-hidden border border-pitch-500/50 flex-shrink-0">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jasprit_Bumrah_in_2023.jpg/440px-Jasprit_Bumrah_in_2023.jpg"
               alt="Bowler"
@@ -500,19 +468,19 @@ export const MatchCenter = () => {
                 {(match.currentBowler.runs / (match.currentBowler.overs || 1)).toFixed(2)} ECON
               </span>
             </div>
-            <h3 className="font-display text-xl font-bold uppercase text-white truncate">
+            <h3 className="font-display text-xl font-bold uppercase text-ink-900 truncate">
               {match.currentBowler?.name}
             </h3>
             <div className="flex items-baseline gap-2">
               <span className="font-display font-black text-3xl text-pitch-400">
                 {match.currentBowler?.wickets}-{match.currentBowler?.runs}
               </span>
-              <span className="font-mono text-xs text-slate-400">
+              <span className="font-mono text-xs text-ink-500">
                 ({match.currentBowler?.overs} ov)
               </span>
             </div>
-            <div className="text-[11px] font-mono text-slate-400 flex gap-3 mt-1">
-              <span>Maidens: <strong className="text-white">{match.currentBowler?.maidens}</strong></span>
+            <div className="text-[11px] font-mono text-ink-500 flex gap-3 mt-1">
+              <span>Maidens: <strong className="text-ink-900">{match.currentBowler?.maidens}</strong></span>
               <span>Speed: <strong className="text-pitch-400">146.4 km/h</strong></span>
             </div>
           </div>
@@ -526,10 +494,10 @@ export const MatchCenter = () => {
           <div className="lg:col-span-2 bg-stadium-900 border border-stadium-800 p-6 rounded-3xl flex flex-col justify-between">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="font-display text-xl font-bold uppercase text-white">
+                <h3 className="font-display text-xl font-bold uppercase text-ink-900">
                   LIVE WORM GRAPH & RUN PROGRESSION
                 </h3>
-                <p className="text-xs font-mono text-slate-400">
+                <p className="text-xs font-mono text-ink-500">
                   OVER-BY-OVER SCORING RATE COMPARISON
                 </p>
               </div>
@@ -562,7 +530,7 @@ export const MatchCenter = () => {
           {/* Live Commentary Feed (1 Col) */}
           <div className="bg-stadium-900 border border-stadium-800 p-6 rounded-3xl flex flex-col h-[380px]">
             <div className="flex items-center justify-between pb-3 border-b border-stadium-800 mb-3">
-              <h3 className="font-display text-base font-bold uppercase text-white">
+              <h3 className="font-display text-base font-bold uppercase text-ink-900">
                 LIVE COMMENTARY
               </h3>
               <span className="text-[10px] font-mono text-pitch-400 font-bold">ENGLISH ON AIR</span>
@@ -570,21 +538,16 @@ export const MatchCenter = () => {
 
             <div className="flex-1 overflow-y-auto space-y-3 pr-2">
               {match.commentary?.map((item) => (
-                <div key={item.id} className="p-3 rounded-2xl bg-stadium-950 border border-white/5 space-y-1">
+                <div key={item.id} className="p-3 rounded-2xl bg-stadium-950 border border-stadium-750 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-gold-400">
                       Over {item.over}
                     </span>
-                    <span className={`text-[9px] font-mono font-black px-2 py-0.5 rounded ${
-                      item.badge === 'SIX' ? 'bg-purple-500 text-white' :
-                      item.badge === 'FOUR' ? 'bg-cyan-500 text-slate-950' :
-                      item.badge === 'WICKET' ? 'bg-red-500 text-white' :
-                      'bg-stadium-800 text-slate-300'
-                    }`}>
+                    <span className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded ${ item.badge === 'SIX' ? 'bg-pitch-500 text-white' : item.badge === 'FOUR' ? 'bg-pitch-300 text-white' : item.badge === 'WICKET' ? 'bg-crimson-500 text-white' : 'bg-stadium-800 text-ink-700 border border-stadium-700' }`}>
                       {item.badge}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-200 leading-relaxed font-sans">
+                  <p className="text-xs text-ink-900 leading-relaxed font-sans">
                     {item.text}
                   </p>
                 </div>
@@ -596,7 +559,7 @@ export const MatchCenter = () => {
         /* Sleek Live Commentary Strip for Arena Mode */
         <div className="bg-stadium-900 border border-stadium-800 p-5 rounded-3xl">
           <div className="flex items-center justify-between pb-2 border-b border-stadium-800 mb-3">
-            <h3 className="font-display text-sm font-bold uppercase text-white flex items-center gap-2">
+            <h3 className="font-display text-sm font-bold uppercase text-ink-900 flex items-center gap-2">
               <Radio className="w-4 h-4 text-pitch-400 animate-pulse" /> LIVE BROADCAST COMMENTARY LOG
             </h3>
             <span className="text-[10px] font-mono text-gold-400 uppercase font-bold">
@@ -605,21 +568,16 @@ export const MatchCenter = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {(match.commentary || []).slice(0, 3).map((item) => (
-              <div key={item.id} className="p-3 rounded-2xl bg-stadium-950 border border-white/5 space-y-1">
+              <div key={item.id} className="p-3 rounded-2xl bg-stadium-950 border border-stadium-750 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold text-gold-400">
                     Over {item.over}
                   </span>
-                  <span className={`text-[9px] font-mono font-black px-2 py-0.5 rounded ${
-                    item.badge === 'SIX' ? 'bg-purple-500 text-white' :
-                    item.badge === 'FOUR' ? 'bg-cyan-500 text-slate-950' :
-                    item.badge === 'WICKET' ? 'bg-red-500 text-white' :
-                    'bg-stadium-800 text-slate-300'
-                  }`}>
+                  <span className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded ${ item.badge === 'SIX' ? 'bg-pitch-500 text-white' : item.badge === 'FOUR' ? 'bg-pitch-300 text-white' : item.badge === 'WICKET' ? 'bg-crimson-500 text-white' : 'bg-stadium-800 text-ink-700 border border-stadium-700' }`}>
                     {item.badge}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 font-sans line-clamp-2">
+                <p className="text-xs text-ink-700 font-sans line-clamp-2">
                   {item.text}
                 </p>
               </div>

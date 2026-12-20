@@ -8,7 +8,7 @@ export const ProtectedRoute = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-stadium-950 flex flex-col items-center justify-center text-slate-300">
+      <div className="min-h-screen bg-stadium-950 flex flex-col items-center justify-center text-ink-700">
         <div className="w-12 h-12 border-4 border-gold-500/30 border-t-gold-400 rounded-full animate-spin mb-4" />
         <p className="font-display uppercase tracking-widest text-sm text-gold-400 font-bold">
           ENTERING STADIUM...

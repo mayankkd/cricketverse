@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Shield, Lock, Mail, User, Trophy, ArrowRight, Sparkles } from 'lucide-react';
+import { Lock, Mail, User, Trophy, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { sound } from '../services/sound';
 
@@ -53,39 +52,33 @@ export const Register = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-12 relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pitch-500/10 rounded-full blur-[140px] pointer-events-none" />
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-lg bg-stadium-900/90 border border-stadium-750 p-8 rounded-3xl shadow-2xl backdrop-blur-xl relative z-10"
-      >
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-pitch-500/10 border border-pitch-500/40 text-pitch-400 mb-3 shadow-pitch-glow">
-            <Trophy className="w-7 h-7" />
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-12 bg-stadium-950">
+      <div className="w-full max-w-lg bg-white border border-stadium-700 p-8 rounded-2xl shadow-lg">
+        <div className="text-center mb-7">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-pitch-500 text-white mb-3">
+            <Trophy className="w-6 h-6" />
           </div>
-          <h1 className="font-display text-3xl font-black uppercase text-white tracking-wide">
-            FOUND YOUR FRANCHISE
+          <h1 className="font-display text-3xl font-bold uppercase text-ink-900 tracking-wide">
+            Create Account
           </h1>
-          <p className="text-xs text-slate-400 mt-1 font-mono">
-            CREATE YOUR OFFICIAL MANAGER PASSPORT
+          <p className="text-xs text-ink-500 mt-1 font-mono uppercase">
+            Official Manager Profile
           </p>
         </div>
 
         {errorMsg && (
-          <div className="mb-4 p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-red-300 text-xs font-medium">
+          <div className="mb-4 p-3 rounded-lg bg-red-950/80 border border-crimson-400/40 text-crimson-500 text-xs font-medium">
             {errorMsg}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="reg-username" className="block text-xs font-mono font-bold uppercase text-slate-300 mb-1.5">
+            <label htmlFor="reg-username" className="block text-xs font-mono font-bold uppercase text-ink-700 mb-1.5">
               Manager Username
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="reg-username"
                 type="text"
@@ -95,17 +88,17 @@ export const Register = () => {
                 value={formData.username}
                 onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                 placeholder="e.g. CaptainVirat"
-                className="w-full bg-stadium-950 border border-stadium-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pitch-500 focus:ring-1 focus:ring-pitch-500 transition-colors focus-visible:ring-2 focus-visible:ring-pitch-400"
+                className="w-full bg-stadium-850 border border-stadium-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder-ink-500 focus:outline-none focus:border-pitch-500 focus-visible:ring-2 focus-visible:ring-pitch-500 transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="reg-email" className="block text-xs font-mono font-bold uppercase text-slate-300 mb-1.5">
+            <label htmlFor="reg-email" className="block text-xs font-mono font-bold uppercase text-ink-700 mb-1.5">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="reg-email"
                 type="email"
@@ -113,17 +106,17 @@ export const Register = () => {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="manager@cricketverse.com"
-                className="w-full bg-stadium-950 border border-stadium-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pitch-500 focus:ring-1 focus:ring-pitch-500 transition-colors focus-visible:ring-2 focus-visible:ring-pitch-400"
+                className="w-full bg-stadium-850 border border-stadium-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder-ink-500 focus:outline-none focus:border-pitch-500 focus-visible:ring-2 focus-visible:ring-pitch-500 transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="reg-password" className="block text-xs font-mono font-bold uppercase text-slate-300 mb-1.5">
+            <label htmlFor="reg-password" className="block text-xs font-mono font-bold uppercase text-ink-700 mb-1.5">
               Password (Min 6 Characters)
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="reg-password"
                 type="password"
@@ -132,60 +125,54 @@ export const Register = () => {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 placeholder="••••••••"
-                className="w-full bg-stadium-950 border border-stadium-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pitch-500 focus:ring-1 focus:ring-pitch-500 transition-colors focus-visible:ring-2 focus-visible:ring-pitch-400"
+                className="w-full bg-stadium-850 border border-stadium-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-ink-900 placeholder-ink-500 focus:outline-none focus:border-pitch-500 focus-visible:ring-2 focus-visible:ring-pitch-500 transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="reg-favorite-team" className="block text-xs font-mono font-bold uppercase text-slate-300 mb-1.5">
-              Primary Franchise Affinity
+            <label htmlFor="reg-favorite-team" className="block text-xs font-mono font-bold uppercase text-ink-700 mb-1.5">
+              Favourite Team
             </label>
             <select
               id="reg-favorite-team"
               value={formData.favoriteTeam}
               onChange={(e) => setFormData({ ...formData, favoriteTeam: e.target.value })}
-              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-pitch-500 transition-colors focus-visible:ring-2 focus-visible:ring-pitch-400"
+              className="w-full bg-stadium-850 border border-stadium-700 rounded-lg px-4 py-2.5 text-sm text-ink-900 focus:outline-none focus:border-pitch-500 focus-visible:ring-2 focus-visible:ring-pitch-500 transition-colors"
             >
               {franchiseTeams.map((team) => (
-                <option key={team} value={team} className="bg-stadium-900 text-white">
+                <option key={team} value={team} className="bg-white text-ink-900">
                   {team}
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="p-3 bg-stadium-950/70 border border-white/5 rounded-xl text-slate-400 text-[11px] font-mono flex items-center justify-between">
-            <span>STARTING AUCTION PURSE:</span>
-            <span className="text-gold-400 font-bold text-xs">₹100.0 Cr (1,000,000,000)</span>
-          </div>
-
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-pitch-600 hover:bg-pitch-500 disabled:opacity-50 text-white font-display uppercase font-bold text-sm py-3 rounded-xl shadow-pitch-glow transition-transform active:scale-95 flex items-center justify-center gap-2 mt-6"
+            className="w-full bg-pitch-500 hover:bg-pitch-600 disabled:opacity-50 text-white font-display uppercase font-bold text-sm py-3 rounded-lg transition-colors flex items-center justify-center gap-2 mt-5"
           >
             {loading ? (
               <span className="flex items-center gap-2">
                 <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                FOUNDING FRANCHISE...
+                Creating Account...
               </span>
             ) : (
               <>
-                REGISTER & ENTER STADIUM <ArrowRight className="w-4 h-4" />
+                Register <ArrowRight className="w-4 h-4" />
               </>
             )}
           </button>
         </form>
 
-        <p className="text-center text-xs text-slate-400 mt-6">
-          Already have a manager account?{' '}
-          <Link to="/login" className="text-pitch-400 hover:underline font-bold">
-            Sign In Here
+        <p className="text-center text-xs text-ink-500 mt-5">
+          Already have an account?{' '}
+          <Link to="/login" className="text-pitch-500 hover:underline font-semibold">
+            Sign In
           </Link>
         </p>
-      </motion.div>
+      </div>
     </div>
   );
 };
-

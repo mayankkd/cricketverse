@@ -247,19 +247,19 @@ export default function BroadcastMode() {
   return (
     <div
       ref={containerRef}
-      className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between selection:bg-rose-500 selection:text-white"
+      className="min-h-screen bg-slate-950 text-ink-900 flex flex-col justify-between selection:bg-rose-500 selection:text-white"
     >
       {/* Top TV Broadcast Ribbon */}
-      <header className="bg-slate-900/90 border-b border-slate-800 backdrop-blur-md sticky top-0 z-40 px-4 py-2.5 flex items-center justify-between shadow-lg">
+      <header className="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-40 px-4 py-2.5 flex items-center justify-between shadow-lg">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 bg-rose-600 text-white font-extrabold px-3 py-1 rounded-lg text-xs uppercase tracking-wider shadow-md shadow-rose-600/30 animate-pulse">
             <Tv className="w-4 h-4" /> LIVE BROADCAST
           </div>
           <div className="h-4 w-px bg-slate-700 hidden sm:block"></div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-            <span className="text-white font-bold">{match?.title || 'CricketVerse Championship'}</span>
+          <div className="flex items-center gap-2 text-xs font-semibold text-ink-700">
+            <span className="text-ink-900 font-bold">{match?.title || 'CricketVerse Championship'}</span>
             <span className="text-slate-500 hidden md:inline">•</span>
-            <span className="text-slate-400 hidden md:flex items-center gap-1">
+            <span className="text-ink-500 hidden md:flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 text-amber-400" /> {match?.stadium?.name || match?.venue || 'Eden Gardens'}
             </span>
           </div>
@@ -267,7 +267,7 @@ export default function BroadcastMode() {
 
         {/* Read-Only Spectator Pill & Controls */}
         <div className="flex items-center gap-2.5">
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs text-slate-400">
+          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs text-ink-500">
             <ShieldAlert className="w-3.5 h-3.5 text-emerald-400" />
             <span>Spectator Mode (Read-Only)</span>
           </div>
@@ -278,11 +278,7 @@ export default function BroadcastMode() {
               <button
                 key={p}
                 onClick={() => handlePersonalityChange(p)}
-                className={`px-2.5 py-1 rounded-lg transition-all text-xs font-semibold ${
-                  personality === p
-                    ? 'bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
+                className={`px-2.5 py-1 rounded-lg transition-all text-xs font-semibold ${ personality === p ? 'bg-gradient-to-r from-rose-600 to-amber-600 text-ink-900 shadow-md' : 'text-ink-500 hover:text-ink-900' }`}
               >
                 {p}
               </button>
@@ -293,11 +289,7 @@ export default function BroadcastMode() {
           <button
             onClick={toggleTTS}
             title={isTTSActive ? 'Mute AI Commentary Voice' : 'Enable AI Commentary Voice'}
-            className={`p-2 rounded-xl border transition-all ${
-              isTTSActive
-                ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400 shadow-md shadow-emerald-500/20'
-                : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
-            }`}
+            className={`p-2 rounded-xl border transition-all ${ isTTSActive ? 'bg-stadium-800 border-emerald-500 text-emerald-400 shadow-md shadow-emerald-500/20' : 'bg-slate-800 border-slate-700 text-ink-500 hover:text-ink-900' }`}
           >
             {isTTSActive ? <Volume2 className="w-4 h-4 animate-bounce" /> : <VolumeX className="w-4 h-4" />}
           </button>
@@ -305,7 +297,7 @@ export default function BroadcastMode() {
           {/* Player Comparison Modal Button */}
           <button
             onClick={() => setIsCompareOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-stadium-700 text-xs font-bold transition-all"
           >
             <ArrowRightLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Compare</span>
@@ -330,7 +322,7 @@ export default function BroadcastMode() {
               sound.playClick();
               setIsDocOpen(true);
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-stadium-700 text-xs font-bold transition-all"
             title="Open 5-Act Match Documentary"
           >
             <Film className="w-3.5 h-3.5 text-amber-400" />
@@ -343,11 +335,7 @@ export default function BroadcastMode() {
               sound.playClick();
               setViewMode3D(!viewMode3D);
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
-              viewMode3D
-                ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-md shadow-cyan-500/20'
-                : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'
-            }`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${ viewMode3D ? 'bg-pitch-500 text-ink-900 border-cyan-400 shadow-md shadow-cyan-500/20' : 'bg-slate-800 text-ink-700 border-slate-700 hover:text-ink-900' }`}
             title="Toggle 3D Pitch Perspective Camera"
           >
             <Layers className="w-3.5 h-3.5" />
@@ -357,7 +345,7 @@ export default function BroadcastMode() {
           {/* Fullscreen Toggle */}
           <button
             onClick={toggleFullScreen}
-            className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition-colors"
+            className="p-2 bg-slate-800 hover:bg-slate-700 text-ink-700 rounded-xl border border-slate-700 transition-colors"
           >
             {isFullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -384,11 +372,7 @@ export default function BroadcastMode() {
           {/* Recent Event Flash Overlay */}
           {recentFlash && (
             <div className="absolute top-2 right-4 animate-bounce">
-              <span className={`px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest shadow-lg ${
-                recentFlash === 'SIX' ? 'bg-purple-600 text-white shadow-purple-600/50' :
-                recentFlash === 'FOUR' ? 'bg-emerald-600 text-white shadow-emerald-600/50' :
-                'bg-red-600 text-white shadow-red-600/50'
-              }`}>
+              <span className={`px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest shadow-lg ${ recentFlash === 'SIX' ? 'bg-purple-600 text-ink-900 shadow-purple-600/50' : recentFlash === 'FOUR' ? 'bg-emerald-600 text-ink-900 shadow-emerald-600/50' : 'bg-red-600 text-ink-900 shadow-red-600/50' }`}>
                 {recentFlash}
               </span>
             </div>
@@ -401,22 +385,22 @@ export default function BroadcastMode() {
                 <span className="text-[11px] font-mono uppercase tracking-wider text-rose-400 font-bold block">
                   {match?.format || 'T20'} • {match?.status?.toUpperCase() || 'LIVE'}
                 </span>
-                <h1 className="text-2xl font-black text-white tracking-tight">
+                <h1 className="text-2xl font-black text-ink-900 tracking-tight">
                   {battingTeam.name}
                 </h1>
                 <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-4xl font-extrabold text-white font-mono">
+                  <span className="text-4xl font-extrabold text-ink-900 font-mono">
                     {battingTeam.score}/{battingTeam.wickets}
                   </span>
-                  <span className="text-slate-400 text-sm font-mono">
+                  <span className="text-ink-500 text-sm font-mono">
                     ({battingTeam.overs} / {battingTeam.maxOvers} ov)
                   </span>
                 </div>
               </div>
 
               <div className="text-right">
-                <div className="text-xs text-slate-400">
-                  CRR: <span className="font-mono font-bold text-white text-sm">{crr}</span>
+                <div className="text-xs text-ink-500">
+                  CRR: <span className="font-mono font-bold text-ink-900 text-sm">{crr}</span>
                 </div>
                 {rrr && (
                   <div className="text-xs text-rose-400 mt-0.5">
@@ -424,7 +408,7 @@ export default function BroadcastMode() {
                   </div>
                 )}
                 {match?.targetScore && (
-                  <div className="text-xs font-mono font-bold text-amber-400 mt-1 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                  <div className="text-xs font-mono font-bold text-amber-400 mt-1 bg-stadium-800 px-2 py-0.5 rounded border border-stadium-700">
                     Target {match.targetScore}
                   </div>
                 )}
@@ -434,7 +418,7 @@ export default function BroadcastMode() {
             {/* Live Batters in Middle */}
             <div className="lg:col-span-4 grid grid-cols-2 gap-3 border-b lg:border-b-0 lg:border-r border-slate-800 pb-4 lg:pb-0 lg:pr-5">
               {/* Striker */}
-              <div className="bg-slate-800/50 border border-emerald-500/30 rounded-2xl p-2.5 flex items-center gap-2.5 relative">
+              <div className="bg-slate-800/50 border border-stadium-700 rounded-2xl p-2.5 flex items-center gap-2.5 relative">
                 <div className="w-10 h-10 rounded-xl bg-slate-900 border border-emerald-400 overflow-hidden flex-shrink-0">
                   {striker.photoUrl ? (
                     <img src={striker.photoUrl} alt={striker.name} className="w-full h-full object-cover object-top" />
@@ -446,11 +430,11 @@ export default function BroadcastMode() {
                 </div>
                 <div className="overflow-hidden">
                   <div className="flex items-center gap-1">
-                    <span className="font-bold text-xs text-white truncate max-w-[85px]">{striker.name}</span>
+                    <span className="font-bold text-xs text-ink-900 truncate max-w-[85px]">{striker.name}</span>
                     <span className="text-emerald-400 font-black text-xs">*</span>
                   </div>
                   <div className="font-mono font-extrabold text-emerald-400 text-xs">
-                    {striker.runs} <span className="text-[10px] text-slate-400 font-normal">({striker.balls})</span>
+                    {striker.runs} <span className="text-[10px] text-ink-500 font-normal">({striker.balls})</span>
                   </div>
                   <div className="text-[9px] text-amber-400 font-mono font-bold">{striker.ovr || 115} OVR</div>
                 </div>
@@ -462,15 +446,15 @@ export default function BroadcastMode() {
                   {nonStriker.photoUrl ? (
                     <img src={nonStriker.photoUrl} alt={nonStriker.name} className="w-full h-full object-cover object-top" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center font-bold text-slate-400 text-xs">
+                    <div className="w-full h-full flex items-center justify-center font-bold text-ink-500 text-xs">
                       {nonStriker.name[0]}
                     </div>
                   )}
                 </div>
                 <div className="overflow-hidden">
-                  <span className="font-bold text-xs text-slate-300 truncate block max-w-[85px]">{nonStriker.name}</span>
-                  <div className="font-mono font-extrabold text-slate-200 text-xs">
-                    {nonStriker.runs} <span className="text-[10px] text-slate-400 font-normal">({nonStriker.balls})</span>
+                  <span className="font-bold text-xs text-ink-700 truncate block max-w-[85px]">{nonStriker.name}</span>
+                  <div className="font-mono font-extrabold text-ink-900 text-xs">
+                    {nonStriker.runs} <span className="text-[10px] text-ink-500 font-normal">({nonStriker.balls})</span>
                   </div>
                   <div className="text-[9px] text-amber-400 font-mono font-bold">{nonStriker.ovr || 108} OVR</div>
                 </div>
@@ -490,9 +474,9 @@ export default function BroadcastMode() {
                   )}
                 </div>
                 <div className="overflow-hidden">
-                  <span className="font-bold text-xs text-white truncate block">{bowler.name}</span>
+                  <span className="font-bold text-xs text-ink-900 truncate block">{bowler.name}</span>
                   <div className="font-mono text-purple-400 text-xs font-bold">
-                    {bowler.wickets}-{bowler.runs} <span className="text-[10px] text-slate-400 font-normal">({bowler.overs} ov)</span>
+                    {bowler.wickets}-{bowler.runs} <span className="text-[10px] text-ink-500 font-normal">({bowler.overs} ov)</span>
                   </div>
                   <div className="text-[9px] text-amber-400 font-mono font-bold">{bowler.ovr || 118} OVR</div>
                 </div>
@@ -500,17 +484,11 @@ export default function BroadcastMode() {
 
               {/* Recent Deliveries Strip */}
               <div className="flex items-center gap-1.5 justify-end">
-                <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mr-1">This Over:</span>
+                <span className="text-[10px] font-mono text-ink-500 uppercase tracking-wider mr-1">This Over:</span>
                 {(match?.recentBalls && match.recentBalls.length > 0 ? match.recentBalls.slice(0, 6) : ['0', '4', '1', '6', 'W', '2']).map((b, idx) => (
                   <span
                     key={idx}
-                    className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-bold ${
-                      b === '6' ? 'bg-purple-600 text-white' :
-                      b === '4' ? 'bg-emerald-600 text-white' :
-                      b === 'W' ? 'bg-red-600 text-white' :
-                      b === '0' ? 'bg-slate-800 text-slate-400 border border-slate-700' :
-                      'bg-blue-600 text-white'
-                    }`}
+                    className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-bold ${ b === '6' ? 'bg-purple-600 text-ink-900' : b === '4' ? 'bg-emerald-600 text-ink-900' : b === 'W' ? 'bg-red-600 text-ink-900' : b === '0' ? 'bg-slate-800 text-ink-500 border border-slate-700' : 'bg-blue-600 text-ink-900' }`}
                   >
                     {b}
                   </span>
@@ -526,12 +504,12 @@ export default function BroadcastMode() {
             <span className="text-xs px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold uppercase tracking-wider flex-shrink-0">
               {personality} Commentary
             </span>
-            <p className="text-xs md:text-sm text-slate-200 italic font-serif truncate">
+            <p className="text-xs md:text-sm text-ink-900 italic font-serif truncate">
               "{match?.commentary?.[0]?.multiCommentary?.[personality] || match?.commentary?.[0]?.text || 'What an electric atmosphere here inside the stadium! High quality cricket on display.'}"
             </p>
           </div>
 
-          <div className="text-[11px] font-mono text-slate-400 flex-shrink-0">
+          <div className="text-[11px] font-mono text-ink-500 flex-shrink-0">
             Ov {match?.commentary?.[0]?.over || battingTeam.overs}
           </div>
         </div>
@@ -550,11 +528,7 @@ export default function BroadcastMode() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 rounded-xl transition-all whitespace-nowrap ${
-                activeTab === tab.id
-                  ? 'bg-rose-600 text-white shadow-md shadow-rose-600/30 font-bold'
-                  : 'bg-slate-900 text-slate-400 hover:text-slate-200 hover:bg-slate-850'
-              }`}
+              className={`px-4 py-2 rounded-xl transition-all whitespace-nowrap ${ activeTab === tab.id ? 'bg-rose-600 text-ink-900 shadow-md shadow-rose-600/30 font-bold' : 'bg-slate-900 text-ink-500 hover:text-ink-900 hover:bg-slate-850' }`}
             >
               {tab.label}
             </button>
@@ -657,9 +631,9 @@ export default function BroadcastMode() {
       />
 
       {/* Bottom TV Ticker */}
-      <footer className="bg-slate-900/90 border-t border-slate-800 px-4 py-2 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-3 shadow-inner">
+      <footer className="bg-slate-900/90 border-t border-slate-800 px-4 py-2 text-xs text-ink-500 flex flex-wrap items-center justify-between gap-3 shadow-inner">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-white tracking-wide">CRICKETVERSE TV</span>
+          <span className="font-bold text-ink-900 tracking-wide">CRICKETVERSE TV</span>
           <span className="text-slate-600">•</span>
           <span>Pitch: <strong className="text-amber-400">{match?.stadium?.pitchType || 'Turning'}</strong></span>
           <span className="text-slate-600">•</span>

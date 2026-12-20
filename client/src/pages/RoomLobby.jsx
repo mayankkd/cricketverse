@@ -370,8 +370,8 @@ export const RoomLobby = () => {
             <span className="bg-gold-500/20 text-gold-400 border border-gold-500/40 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase">
               {room.format} ARENA
             </span>
-            <span className="bg-stadium-950 text-slate-300 border border-white/10 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full">
-              Code: <strong className="text-white font-mono">{room.roomCode}</strong>
+            <span className="bg-stadium-950 text-ink-700 border border-stadium-750 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full">
+              Code: <strong className="text-ink-900 font-mono">{room.roomCode}</strong>
             </span>
             {isSpectator && (
               <span className="bg-electric-500/20 text-electric-400 border border-electric-500/40 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
@@ -385,15 +385,15 @@ export const RoomLobby = () => {
             )}
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-white tracking-wide">
+          <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-ink-900 tracking-wide">
             {room.name}
           </h1>
-          <p className="text-xs font-mono text-slate-400 mt-1">
-            Host: <strong className="text-gold-400">{room.hostUsername}</strong> • Format: <strong className="text-white">{room.format}</strong> • Purse: <strong className="text-gold-300">{room.budgetPerTeam || (room.format === 'Test' ? 50 : room.format === 'ODI' ? 40 : 30)} Points</strong> per team
+          <p className="text-xs font-mono text-ink-500 mt-1">
+            Host: <strong className="text-gold-400">{room.hostUsername}</strong> • Format: <strong className="text-ink-900">{room.format}</strong> • Purse: <strong className="text-gold-300">{room.budgetPerTeam || (room.format === 'Test' ? 50 : room.format === 'ODI' ? 40 : 30)} Points</strong> per team
           </p>
 
           {/* Shareable Invitation Link Bar with Quick Copy */}
-          <div className="mt-3 flex items-center gap-2 max-w-lg bg-stadium-950/90 border border-gold-500/30 rounded-2xl p-1.5 px-3 shadow-inner">
+          <div className="mt-3 flex items-center gap-2 max-w-lg bg-stadium-950 border border-gold-500/30 rounded-2xl p-1.5 px-3 shadow-inner">
             <span className="text-[10px] font-mono text-gold-400 uppercase font-bold shrink-0 flex items-center gap-1">
               <Share2 className="w-3 h-3" /> INVITE LINK:
             </span>
@@ -401,11 +401,11 @@ export const RoomLobby = () => {
               type="text"
               readOnly
               value={inviteUrl}
-              className="bg-transparent text-xs font-mono text-slate-300 flex-1 outline-none select-all truncate"
+              className="bg-transparent text-xs font-mono text-ink-700 flex-1 outline-none select-all truncate"
             />
             <button
               onClick={handleCopyDirectInvite}
-              className="text-xs font-mono font-bold px-3 py-1 rounded-xl bg-gold-500 text-slate-950 hover:bg-gold-400 flex items-center gap-1 shrink-0 transition-transform active:scale-95 shadow-gold-glow"
+              className="text-xs font-mono font-bold px-3 py-1 rounded-xl bg-gold-500 text-white hover:bg-pitch-600 flex items-center gap-1 shrink-0 transition-transform active:scale-95"
               title="Copy shareable invitation link"
             >
               {copiedInvite ? <Check className="w-3.5 h-3.5 text-pitch-900" /> : <Copy className="w-3.5 h-3.5" />}
@@ -433,7 +433,7 @@ export const RoomLobby = () => {
               sound.playClick();
               setShowInviteModal(true);
             }}
-            className="bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs px-5 py-3 rounded-2xl shadow-gold-glow flex items-center gap-2 transition-transform active:scale-95"
+            className="bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs px-5 py-3 rounded-2xl flex items-center gap-2 transition-transform active:scale-95"
           >
             <Share2 className="w-4 h-4" /> INVITE FRIENDS
           </button>
@@ -444,7 +444,7 @@ export const RoomLobby = () => {
                 sound.playClick();
                 setShowSettingsModal(true);
               }}
-              className="bg-stadium-950 hover:bg-stadium-850 text-slate-300 border border-stadium-750 font-display uppercase font-bold text-xs px-4 py-3 rounded-2xl flex items-center gap-2 transition-colors"
+              className="bg-stadium-950 hover:bg-stadium-850 text-ink-700 border border-stadium-750 font-display uppercase font-bold text-xs px-4 py-3 rounded-2xl flex items-center gap-2 transition-colors"
             >
               <Settings className="w-4 h-4 text-gold-400" /> HOST SETTINGS
             </button>
@@ -456,7 +456,7 @@ export const RoomLobby = () => {
                 sound.playClick();
                 setShowRoleSelectModal(true);
               }}
-              className="bg-pitch-500 hover:bg-pitch-400 text-slate-950 font-display uppercase font-bold text-xs px-5 py-3 rounded-2xl shadow-pitch-glow flex items-center gap-2"
+              className="bg-pitch-500 hover:bg-pitch-400 text-white font-display uppercase font-bold text-xs px-5 py-3 rounded-2xl flex items-center gap-2"
             >
               <Users className="w-4 h-4" /> JOIN DUGOUT
             </button>
@@ -469,7 +469,7 @@ export const RoomLobby = () => {
         {/* Active Players: X / 6 */}
         <div className="bg-stadium-900 border border-stadium-800 p-4 rounded-3xl shadow-lg">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">Active Players</span>
+            <span className="text-[10px] font-mono text-ink-500 uppercase font-bold">Active Players</span>
             <Users className="w-4 h-4 text-pitch-400" />
           </div>
           <div className="flex items-baseline gap-1.5">
@@ -478,7 +478,7 @@ export const RoomLobby = () => {
             </span>
             <span className="font-mono text-sm text-slate-500 font-bold">/ 6 MAX</span>
           </div>
-          <p className="text-[10px] font-mono text-slate-400 mt-1">
+          <p className="text-[10px] font-mono text-ink-500 mt-1">
             {availableSlots === 0 ? '7th Person Rule: Slots full' : `${availableSlots} slots remaining`}
           </p>
         </div>
@@ -486,7 +486,7 @@ export const RoomLobby = () => {
         {/* Minimum Players: 2 */}
         <div className="bg-stadium-900 border border-stadium-800 p-4 rounded-3xl shadow-lg">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">Minimum to Start</span>
+            <span className="text-[10px] font-mono text-ink-500 uppercase font-bold">Minimum to Start</span>
             <Trophy className="w-4 h-4 text-gold-400" />
           </div>
           <div className="flex items-baseline gap-1.5">
@@ -509,7 +509,7 @@ export const RoomLobby = () => {
         {/* Spectator Count */}
         <div className="bg-stadium-900 border border-stadium-800 p-4 rounded-3xl shadow-lg">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">Spectator Dugout</span>
+            <span className="text-[10px] font-mono text-ink-500 uppercase font-bold">Spectator Dugout</span>
             <Eye className="w-4 h-4 text-electric-400" />
           </div>
           <div className="flex items-baseline gap-1.5">
@@ -518,7 +518,7 @@ export const RoomLobby = () => {
             </span>
             <span className="font-mono text-sm text-slate-500 font-bold">SCOUTS</span>
           </div>
-          <p className="text-[10px] font-mono text-slate-400 mt-1">
+          <p className="text-[10px] font-mono text-ink-500 mt-1">
             Spectators never count toward min
           </p>
         </div>
@@ -527,8 +527,8 @@ export const RoomLobby = () => {
         <div className="bg-stadium-900 border border-stadium-800 p-4 rounded-3xl shadow-lg flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">Arena Status</span>
-              <span className={`w-2.5 h-2.5 rounded-full ${canStartGame ? 'bg-pitch-400 animate-ping' : 'bg-amber-400'}`} />
+              <span className="text-[10px] font-mono text-ink-500 uppercase font-bold">Arena Status</span>
+              <span className={`w-2.5 h-2.5 rounded-full ${canStartGame ? 'bg-pitch-400' : 'bg-amber-400'}`} />
             </div>
             <div className="font-display font-black text-xs uppercase mb-2">
               {canStartGame ? (
@@ -543,11 +543,7 @@ export const RoomLobby = () => {
             <button
               onClick={handleStartArena}
               disabled={!canStartGame}
-              className={`w-full font-display uppercase font-bold text-xs py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 ${
-                canStartGame
-                  ? 'bg-gold-500 hover:bg-gold-400 text-slate-950 shadow-gold-glow active:scale-95'
-                  : 'bg-stadium-950 text-slate-500 border border-white/5 cursor-not-allowed'
-              }`}
+              className={`w-full font-display uppercase font-bold text-xs py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 ${ canStartGame ? 'bg-gold-500 hover:bg-pitch-600 text-ink-900 active:scale-95' : 'bg-stadium-950 text-slate-500 border border-stadium-750 cursor-not-allowed' }`}
             >
               <Flame className="w-3.5 h-3.5" />
               {canStartGame ? 'START AUCTION' : 'START AUCTION (MIN 2 PLAYERS)'}
@@ -559,11 +555,7 @@ export const RoomLobby = () => {
           ) : (
             <button
               onClick={handleToggleReady}
-              className={`w-full font-display uppercase font-bold text-xs py-2.5 rounded-xl transition-all ${
-                currentParticipant?.isReady
-                  ? 'bg-pitch-500 text-slate-950 shadow-pitch-glow'
-                  : 'bg-stadium-950 text-slate-300 border border-stadium-750 hover:bg-stadium-800'
-              }`}
+              className={`w-full font-display uppercase font-bold text-xs py-2.5 rounded-xl transition-all ${ currentParticipant?.isReady ? 'bg-pitch-500 text-ink-900' : 'bg-stadium-950 text-ink-700 border border-stadium-750 hover:bg-stadium-800' }`}
             >
               {currentParticipant?.isReady ? '✓ READY' : 'SET AS READY'}
             </button>
@@ -574,7 +566,7 @@ export const RoomLobby = () => {
       {/* Selected Match Stadium & Ground Conditions Banner */}
       <div className="bg-stadium-900 border border-stadium-800 p-5 rounded-3xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
         <div className="flex items-center gap-4 w-full md:w-auto">
-          <div className="w-24 h-16 rounded-2xl overflow-hidden bg-stadium-950 border border-white/10 flex-shrink-0 relative">
+          <div className="w-24 h-16 rounded-2xl overflow-hidden bg-stadium-950 border border-stadium-750 flex-shrink-0 relative">
             {currentStadium?.imageUrl ? (
               <img
                 src={currentStadium.imageUrl}
@@ -594,14 +586,14 @@ export const RoomLobby = () => {
               <span className="text-[10px] font-mono font-bold uppercase text-gold-400 tracking-wider">
                 MATCH VENUE & CONDITIONS
               </span>
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-[10px] font-mono text-ink-500">
                 • {currentStadium?.city || 'London'}, {currentStadium?.country || 'England'}
               </span>
             </div>
-            <h3 className="font-display font-black text-lg uppercase text-white leading-tight">
+            <h3 className="font-display font-black text-lg uppercase text-ink-900 leading-tight">
               {currentStadium?.fullName || currentStadium?.name || "Lord's Cricket Ground"}
             </h3>
-            <p className="text-xs text-slate-300 line-clamp-1 max-w-xl">
+            <p className="text-xs text-ink-700 line-clamp-1 max-w-xl">
               {currentStadium?.boundaryDimensions?.description || 'Authentic venue with pitch effects influencing swing, spin, and boundaries.'}
             </p>
           </div>
@@ -614,13 +606,13 @@ export const RoomLobby = () => {
                 sound.playClick();
                 setShowStadiumModal(true);
               }}
-              className="bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl shadow-gold-glow flex items-center gap-1.5 transition-transform active:scale-95"
+              className="bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-transform active:scale-95"
             >
               <Shield className="w-3.5 h-3.5" />
               CHOOSE STADIUM ({currentStadium?.name || "Lord's"})
             </button>
           ) : (
-            <div className="text-[11px] font-mono text-slate-400 bg-stadium-950 px-3 py-2 rounded-xl border border-stadium-800">
+            <div className="text-[11px] font-mono text-ink-500 bg-stadium-950 px-3 py-2 rounded-xl border border-stadium-800">
               Venue selected by Host
             </div>
           )}
@@ -635,11 +627,11 @@ export const RoomLobby = () => {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-display text-xl font-bold uppercase text-white flex items-center gap-2">
+                <h2 className="font-display text-xl font-bold uppercase text-ink-900 flex items-center gap-2">
                   <Trophy className="w-5 h-5 text-gold-400" />
                   ACTIVE FRANCHISE MANAGERS ({activePlayers.length} / 6)
                 </h2>
-                <p className="text-xs font-mono text-slate-400">
+                <p className="text-xs font-mono text-ink-500">
                   QUALIFIED TO NOMINATE, BID & COMMAND LINEUPS
                 </p>
               </div>
@@ -647,7 +639,7 @@ export const RoomLobby = () => {
               {availableSlots > 0 && isSpectator && (
                 <button
                   onClick={() => handleJoinRoleConfirmed({ role: 'player', teamName: `${user?.username || 'You'}'s XI` })}
-                  className="bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs px-3.5 py-1.5 rounded-xl shadow-gold-glow flex items-center gap-1.5"
+                  className="bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs px-3.5 py-1.5 rounded-xl flex items-center gap-1.5"
                 >
                   UPGRADE TO PLAYER SLOT <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -659,29 +651,23 @@ export const RoomLobby = () => {
               {activePlayers.map((player, idx) => (
                 <div
                   key={player.userId || idx}
-                  className={`p-4 rounded-3xl border transition-all relative overflow-hidden ${
-                    player.isReady
-                      ? 'bg-stadium-900 border-pitch-500/50 shadow-pitch-glow'
-                      : 'bg-stadium-900 border-stadium-800'
-                  }`}
+                  className={`p-4 rounded-3xl border transition-all relative overflow-hidden ${ player.isReady ? 'bg-stadium-900 border-pitch-500/50' : 'bg-stadium-900 border-stadium-800' }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
                       {/* Connection Indicator Dot */}
                       <span
-                        className={`w-2.5 h-2.5 rounded-full ${
-                          player.isConnected !== false ? 'bg-pitch-400 shadow-pitch-glow' : 'bg-amber-400'
-                        }`}
+                        className={`w-2.5 h-2.5 rounded-full ${ player.isConnected !== false ? 'bg-pitch-400' : 'bg-amber-400' }`}
                         title={player.isConnected !== false ? 'Connected Online' : 'Disconnected (Slot Preserved)'}
                       />
-                      <span className="font-display font-bold text-sm text-white truncate max-w-[120px]">
+                      <span className="font-display font-bold text-sm text-ink-900 truncate max-w-[120px]">
                         {player.username}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1">
                       {player.isHost && (
-                        <span className="bg-gold-500 text-slate-950 font-display font-bold text-[10px] px-2 py-0.5 rounded shadow-gold-glow flex items-center gap-0.5">
+                        <span className="bg-gold-500 text-white font-display font-bold text-[10px] px-2 py-0.5 rounded flex items-center gap-0.5">
                           <Crown className="w-3 h-3" /> HOST
                         </span>
                       )}
@@ -697,14 +683,14 @@ export const RoomLobby = () => {
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-2xl bg-stadium-950 border border-white/5 space-y-1 text-xs">
-                    <div className="flex justify-between items-center text-slate-400 font-mono text-[10px]">
+                  <div className="p-2.5 rounded-2xl bg-stadium-950 border border-stadium-750 space-y-1 text-xs">
+                    <div className="flex justify-between items-center text-ink-500 font-mono text-[10px]">
                       <span>FRANCHISE</span>
-                      <span className={`font-bold ${player.isReady ? 'text-pitch-400' : 'text-slate-400'}`}>
+                      <span className={`font-bold ${player.isReady ? 'text-pitch-400' : 'text-ink-500'}`}>
                         {player.isReady ? '✓ READY' : 'WAITING'}
                       </span>
                     </div>
-                    <div className="font-display font-bold text-white truncate text-xs">
+                    <div className="font-display font-bold text-ink-900 truncate text-xs">
                       {player.teamName}
                     </div>
                     <div className="text-[10px] font-mono text-gold-400">
@@ -735,11 +721,11 @@ export const RoomLobby = () => {
           <div className="space-y-3 pt-4 border-t border-stadium-800">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-display text-lg font-bold uppercase text-white flex items-center gap-2">
+                <h3 className="font-display text-lg font-bold uppercase text-ink-900 flex items-center gap-2">
                   <Eye className="w-4 h-4 text-electric-400" />
                   SPECTATOR DUGOUT ({spectators.length} WATCHING)
                 </h3>
-                <p className="text-[11px] font-mono text-slate-400">
+                <p className="text-[11px] font-mono text-ink-500">
                   VIEW-ONLY LIVE FEED OBSERVERS (UNLIMITED CAPACITY)
                 </p>
               </div>
@@ -747,7 +733,7 @@ export const RoomLobby = () => {
               {isPlayer && (
                 <button
                   onClick={() => handleJoinRoleConfirmed({ role: 'spectator', teamName: 'Spectator Dugout' })}
-                  className="text-xs font-mono text-slate-400 hover:text-white underline"
+                  className="text-xs font-mono text-ink-500 hover:text-ink-900 underline"
                 >
                   Switch to Spectator
                 </button>
@@ -766,8 +752,8 @@ export const RoomLobby = () => {
                     className="p-3 rounded-2xl bg-stadium-900 border border-stadium-800 flex items-center justify-between gap-2"
                   >
                     <div className="flex items-center gap-2 truncate">
-                      <span className="w-2 h-2 rounded-full bg-electric-400 shadow-electric-glow flex-shrink-0" />
-                      <span className="font-mono text-xs text-slate-200 truncate">
+                      <span className="w-2 h-2 rounded-full bg-electric-400 flex-shrink-0" />
+                      <span className="font-mono text-xs text-ink-900 truncate">
                         {spec.username}
                       </span>
                     </div>
@@ -791,7 +777,7 @@ export const RoomLobby = () => {
         <div className="bg-stadium-900 border border-stadium-800 p-5 rounded-3xl flex flex-col h-[560px] shadow-xl">
           <div className="flex items-center justify-between pb-3 border-b border-stadium-800 mb-3">
             <div>
-              <h3 className="font-display text-base font-bold uppercase text-white">DUGOUT COMMS</h3>
+              <h3 className="font-display text-base font-bold uppercase text-ink-900">DUGOUT COMMS</h3>
               <p className="text-[10px] font-mono text-pitch-400">MULTIPLAYER REAL-TIME CHAT</p>
             </div>
             <Radio className="w-4 h-4 text-pitch-400 animate-pulse" />
@@ -807,18 +793,12 @@ export const RoomLobby = () => {
               return (
                 <div
                   key={msg.id}
-                  className={`p-2.5 rounded-2xl text-xs ${
-                    isSys
-                      ? 'bg-stadium-950 border border-gold-500/20 text-gold-300 font-mono text-[11px]'
-                      : isMine
-                      ? 'bg-gold-500/10 border border-gold-500/30 text-white ml-4'
-                      : 'bg-stadium-950 border border-stadium-800 text-slate-300 mr-4'
-                  }`}
+                  className={`p-2.5 rounded-2xl text-xs ${ isSys ? 'bg-stadium-950 border border-gold-500/20 text-gold-300 font-mono text-[11px]' : isMine ? 'bg-gold-500/10 border border-gold-500/30 text-ink-900 ml-4' : 'bg-stadium-950 border border-stadium-800 text-ink-700 mr-4' }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="font-display font-bold text-[10px] uppercase text-slate-400 flex items-center gap-1">
+                    <span className="font-display font-bold text-[10px] uppercase text-ink-500 flex items-center gap-1">
                       {msg.senderRole === 'host' && (
-                        <span className="bg-gold-500 text-slate-950 px-1 rounded text-[9px] font-black font-mono">
+                        <span className="bg-gold-500 text-white px-1 rounded text-[9px] font-black font-mono">
                           HOST
                         </span>
                       )}
@@ -851,12 +831,12 @@ export const RoomLobby = () => {
                   ? 'Spectator chat disabled by host'
                   : 'Message managers & scouts...'
               }
-              className="flex-1 bg-stadium-950 border border-stadium-750 disabled:opacity-50 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 font-mono"
+              className="flex-1 bg-stadium-950 border border-stadium-750 disabled:opacity-50 rounded-xl px-3 py-2 text-xs text-ink-900 placeholder-ink-500 focus:outline-none focus:border-gold-500 font-mono"
             />
             <button
               type="submit"
               disabled={isSpectator && room.spectatorChatEnabled === false}
-              className="bg-gold-500 hover:bg-gold-400 disabled:opacity-50 text-slate-950 p-2.5 rounded-xl shadow-gold-glow flex-shrink-0 transition-transform active:scale-95"
+              className="bg-gold-500 hover:bg-pitch-600 disabled:opacity-50 text-white p-2.5 rounded-xl flex-shrink-0 transition-transform active:scale-95"
             >
               <Send className="w-4 h-4" />
             </button>
@@ -885,29 +865,29 @@ export const RoomLobby = () => {
 
       {/* Host Settings Modal */}
       {showSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="w-full max-w-md bg-stadium-900 border border-gold-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6"
           >
             <div className="flex items-center justify-between border-b border-stadium-800 pb-3">
-              <h2 className="font-display text-xl font-bold uppercase text-white">
+              <h2 className="font-display text-xl font-bold uppercase text-ink-900">
                 HOST ARENA CONTROLS
               </h2>
               <button
                 onClick={() => setShowSettingsModal(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-ink-500 hover:text-ink-900"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-4">
-              <label className="flex items-center justify-between p-3.5 rounded-2xl bg-stadium-950 border border-white/5 cursor-pointer">
+              <label className="flex items-center justify-between p-3.5 rounded-2xl bg-stadium-950 border border-stadium-750 cursor-pointer">
                 <div>
-                  <span className="text-xs font-mono font-bold text-white block">Allow Spectators</span>
-                  <span className="text-[10px] font-mono text-slate-400">Permit unassigned observers to watch arena</span>
+                  <span className="text-xs font-mono font-bold text-ink-900 block">Allow Spectators</span>
+                  <span className="text-[10px] font-mono text-ink-500">Permit unassigned observers to watch arena</span>
                 </div>
                 <input
                   type="checkbox"
@@ -917,10 +897,10 @@ export const RoomLobby = () => {
                 />
               </label>
 
-              <label className="flex items-center justify-between p-3.5 rounded-2xl bg-stadium-950 border border-white/5 cursor-pointer">
+              <label className="flex items-center justify-between p-3.5 rounded-2xl bg-stadium-950 border border-stadium-750 cursor-pointer">
                 <div>
-                  <span className="text-xs font-mono font-bold text-white block">Allow Player Joining</span>
-                  <span className="text-[10px] font-mono text-slate-400">Open seats for new active managers (up to 6)</span>
+                  <span className="text-xs font-mono font-bold text-ink-900 block">Allow Player Joining</span>
+                  <span className="text-[10px] font-mono text-ink-500">Open seats for new active managers (up to 6)</span>
                 </div>
                 <input
                   type="checkbox"
@@ -930,10 +910,10 @@ export const RoomLobby = () => {
                 />
               </label>
 
-              <label className="flex items-center justify-between p-3.5 rounded-2xl bg-stadium-950 border border-white/5 cursor-pointer">
+              <label className="flex items-center justify-between p-3.5 rounded-2xl bg-stadium-950 border border-stadium-750 cursor-pointer">
                 <div>
-                  <span className="text-xs font-mono font-bold text-white block">Spectator Chat Enabled</span>
-                  <span className="text-[10px] font-mono text-slate-400">Allow spectators to send dugout messages</span>
+                  <span className="text-xs font-mono font-bold text-ink-900 block">Spectator Chat Enabled</span>
+                  <span className="text-[10px] font-mono text-ink-500">Allow spectators to send dugout messages</span>
                 </div>
                 <input
                   type="checkbox"
@@ -946,7 +926,7 @@ export const RoomLobby = () => {
 
             <button
               onClick={handleSaveSettings}
-              className="w-full bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs py-3.5 rounded-2xl shadow-gold-glow"
+              className="w-full bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs py-3.5 rounded-2xl"
             >
               APPLY SETTINGS
             </button>

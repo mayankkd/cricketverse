@@ -13,14 +13,14 @@ import { Activity } from 'lucide-react';
 const CustomRRTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-slate-950/95 border border-slate-700 px-3.5 py-2.5 rounded-xl shadow-xl text-xs backdrop-blur-md">
-        <p className="font-bold text-white mb-1.5 border-b border-slate-800 pb-1">Over {label}</p>
+      <div className="bg-slate-950/95 border border-slate-700 px-3.5 py-2.5 rounded-xl shadow-xl text-xs">
+        <p className="font-bold text-ink-900 mb-1.5 border-b border-slate-800 pb-1">Over {label}</p>
         {payload.map((entry, idx) => (
           <div key={idx} className="flex items-center justify-between gap-4 py-0.5">
             <span className="font-medium" style={{ color: entry.color }}>
               {entry.name}:
             </span>
-            <span className="font-mono font-bold text-white">
+            <span className="font-mono font-bold text-ink-900">
               {entry.value} rpo
             </span>
           </div>
@@ -53,20 +53,20 @@ export default function RunRateGraph({ wormData = [], targetScore = null, maxOve
   ];
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl backdrop-blur-md flex flex-col justify-between">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl flex flex-col justify-between">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/20 text-cyan-400">
+          <div className="p-2 bg-stadium-800 rounded-lg border border-stadium-700 text-cyan-400">
             <Activity className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+            <h3 className="font-bold text-ink-900 text-base tracking-wide flex items-center gap-2">
               Run Rate Progression
-              <span className="text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-stadium-800 text-cyan-300 font-mono">
                 CRR vs RRR
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Current run rate compared with required chase rate</p>
+            <p className="text-xs text-ink-500">Current run rate compared with required chase rate</p>
           </div>
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function RunRateGraph({ wormData = [], targetScore = null, maxOve
         </ResponsiveContainer>
       </div>
 
-      <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-800 text-xs text-slate-400">
+      <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-800 text-xs text-ink-500">
         <span>Runs per over tempo</span>
         <span>Pressure line tracking</span>
       </div>

@@ -30,7 +30,7 @@ export const ConfigureSquadLimitsModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -46,7 +46,7 @@ export const ConfigureSquadLimitsModal = ({
               <span className="text-[10px] font-mono text-gold-400 font-bold uppercase tracking-widest block">
                 HOST TOURNAMENT CONTROLS
               </span>
-              <h3 className="font-display text-xl font-black uppercase text-white">
+              <h3 className="font-display text-xl font-black uppercase text-ink-900">
                 CONFIGURE SQUAD LIMITS
               </h3>
             </div>
@@ -54,7 +54,7 @@ export const ConfigureSquadLimitsModal = ({
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-stadium-800 hover:bg-stadium-700 text-slate-400 hover:text-white flex items-center justify-center"
+            className="w-8 h-8 rounded-lg bg-stadium-800 hover:bg-stadium-700 text-ink-500 hover:text-ink-900 flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
@@ -62,7 +62,7 @@ export const ConfigureSquadLimitsModal = ({
 
         <form onSubmit={handleSubmit} className="space-y-4 my-5 text-xs font-mono">
           <div>
-            <label className="text-slate-400 uppercase font-bold block mb-1">
+            <label className="text-ink-500 uppercase font-bold block mb-1">
               Test Match Squad Limit (Default: 15)
             </label>
             <input
@@ -71,12 +71,12 @@ export const ConfigureSquadLimitsModal = ({
               max={25}
               value={testLimit}
               onChange={(e) => setTestLimit(e.target.value)}
-              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-gold-500"
+              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-3.5 py-2 text-ink-900 focus:outline-none focus:border-gold-500"
             />
           </div>
 
           <div>
-            <label className="text-slate-400 uppercase font-bold block mb-1">
+            <label className="text-ink-500 uppercase font-bold block mb-1">
               ODI Squad Limit (Default: 15)
             </label>
             <input
@@ -85,12 +85,12 @@ export const ConfigureSquadLimitsModal = ({
               max={25}
               value={odiLimit}
               onChange={(e) => setOdiLimit(e.target.value)}
-              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-gold-500"
+              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-3.5 py-2 text-ink-900 focus:outline-none focus:border-gold-500"
             />
           </div>
 
           <div>
-            <label className="text-slate-400 uppercase font-bold block mb-1">
+            <label className="text-ink-500 uppercase font-bold block mb-1">
               T20 Squad Limit (Default: 13)
             </label>
             <input
@@ -99,12 +99,12 @@ export const ConfigureSquadLimitsModal = ({
               max={25}
               value={t20Limit}
               onChange={(e) => setT20Limit(e.target.value)}
-              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-gold-500"
+              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-3.5 py-2 text-ink-900 focus:outline-none focus:border-gold-500"
             />
           </div>
 
           <div>
-            <label className="text-slate-400 uppercase font-bold block mb-1">
+            <label className="text-ink-500 uppercase font-bold block mb-1">
               Maximum Overall Squad Size
             </label>
             <input
@@ -113,11 +113,11 @@ export const ConfigureSquadLimitsModal = ({
               max={30}
               value={maxSquad}
               onChange={(e) => setMaxSquad(e.target.value)}
-              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-gold-500"
+              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl px-3.5 py-2 text-ink-900 focus:outline-none focus:border-gold-500"
             />
           </div>
 
-          <div className="p-3 bg-stadium-950/50 rounded-xl border border-white/5 text-[11px] text-slate-400">
+          <div className="p-3 bg-stadium-950/50 rounded-xl border border-stadium-750 text-[11px] text-ink-500">
             Playing XI remains strictly fixed at 11 players for match center simulation.
           </div>
 
@@ -125,13 +125,13 @@ export const ConfigureSquadLimitsModal = ({
             <button
               type="button"
               onClick={onClose}
-              className="py-3 rounded-xl border border-stadium-700 text-slate-300 hover:bg-stadium-800 font-display font-bold uppercase text-xs"
+              className="py-3 rounded-xl border border-stadium-700 text-ink-700 hover:bg-stadium-800 font-display font-bold uppercase text-xs"
             >
               CANCEL
             </button>
             <button
               type="submit"
-              className="py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-slate-950 font-display font-black uppercase text-xs shadow-gold-glow flex items-center justify-center gap-2"
+              className="py-3 rounded-xl bg-pitch-500 hover:bg-pitch-600 text-white font-display font-black uppercase text-xs flex items-center justify-center gap-2"
             >
               <Save className="w-4 h-4" /> APPLY LIMITS
             </button>

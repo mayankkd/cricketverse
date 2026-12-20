@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Shield, Wind, Compass, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 export const StadiumCard = ({
   stadium,
@@ -13,16 +13,6 @@ export const StadiumCard = ({
 
   if (!stadium) return null;
 
-  const pitchTypeColors = {
-    Green: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
-    Flat: 'bg-amber-500/20 text-amber-400 border-amber-500/40',
-    Turning: 'bg-blue-500/20 text-blue-400 border-blue-500/40',
-    Dry: 'bg-orange-500/20 text-orange-400 border-orange-500/40',
-    Cracked: 'bg-red-500/20 text-red-400 border-red-500/40'
-  };
-
-  const pitchBadge = pitchTypeColors[stadium.pitchType] || 'bg-slate-500/20 text-slate-300 border-slate-500/40';
-
   return (
     <div
       onClick={() => {
@@ -30,19 +20,19 @@ export const StadiumCard = ({
           onSelect(stadium);
         }
       }}
-      className={`relative overflow-hidden rounded-2xl border transition-all ${
-        isHost ? 'cursor-pointer hover:border-gold-500/70 hover:scale-[1.01]' : ''
+      className={`relative overflow-hidden rounded-xl border transition-colors ${
+        isHost ? 'cursor-pointer hover:border-pitch-500' : ''
       } ${
         isSelected
-          ? 'bg-stadium-900 border-gold-400 shadow-gold-glow ring-2 ring-gold-400/50'
-          : 'bg-stadium-950/80 border-stadium-800'
+          ? 'bg-white border-pitch-500 ring-1 ring-pitch-500'
+          : 'bg-white border-stadium-700'
       }`}
     >
       {/* Stadium Photograph */}
-      <div className="relative h-40 w-full overflow-hidden bg-stadium-900">
+      <div className="relative h-36 w-full overflow-hidden bg-stadium-800">
         {!imgLoaded && !imgError && (
-          <div className="absolute inset-0 bg-stadium-900 animate-pulse flex items-center justify-center">
-            <span className="text-2xl animate-spin">🏟️</span>
+          <div className="absolute inset-0 bg-stadium-800 animate-pulse flex items-center justify-center">
+            <span className="text-xs font-mono text-ink-500 uppercase">Loading Ground...</span>
           </div>
         )}
 
@@ -53,63 +43,59 @@ export const StadiumCard = ({
             loading="lazy"
             onLoad={() => setImgLoaded(true)}
             onError={() => setImgError(true)}
-            className={`w-full h-full object-cover transition-transform duration-500 ${
-              isSelected ? 'scale-105' : 'hover:scale-105'
-            } ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+            className={`w-full h-full object-cover transition-opacity duration-300 ${
+              imgLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-pitch-950 via-stadium-900 to-amber-950 flex flex-col items-center justify-center p-4 text-center">
-            <span className="text-3xl mb-1">🏟️</span>
-            <span className="font-display font-black text-xs uppercase text-slate-300">
+          <div className="w-full h-full bg-stadium-800 flex flex-col items-center justify-center p-4 text-center">
+            <span className="font-display font-bold text-sm uppercase text-ink-700">
               {stadium.name}
             </span>
           </div>
         )}
 
-        {/* Gradient Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-stadium-950 via-transparent to-black/40" />
+        {/* Subtle Dark Scrim strictly for photo text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
         {/* Selected Pill */}
         {isSelected && (
-          <div className="absolute top-2.5 right-2.5 bg-gold-500 text-slate-950 text-[10px] font-mono font-black px-2.5 py-0.5 rounded-full uppercase shadow-gold-glow flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> CHOSEN VENUE
+          <div className="absolute top-2.5 right-2.5 bg-pitch-500 text-white text-[10px] font-mono font-bold px-2.5 py-0.5 rounded uppercase flex items-center gap-1">
+            <Check className="w-3 h-3" /> Selected
           </div>
         )}
 
         {/* Pitch Type Badge */}
         <div className="absolute top-2.5 left-2.5">
-          <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full border ${pitchBadge}`}>
+          <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-white/95 text-ink-900 border border-stadium-700">
             {stadium.pitchType} Pitch
           </span>
         </div>
 
-        {/* Bottom Bar on Photo */}
-        <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between">
-          <div>
-            <h4 className="font-display font-black text-base uppercase text-white drop-shadow-md leading-tight">
-              {stadium.fullName || stadium.name}
-            </h4>
-            <span className="text-[11px] font-mono text-slate-300 drop-shadow">
-              {stadium.city}, {stadium.country}
-            </span>
-          </div>
+        {/* Bottom Caption on Photo */}
+        <div className="absolute bottom-2 left-3 right-3">
+          <h4 className="font-display font-bold text-base uppercase text-white leading-tight">
+            {stadium.fullName || stadium.name}
+          </h4>
+          <span className="text-[11px] font-mono text-white/90">
+            {stadium.city}, {stadium.country}
+          </span>
         </div>
       </div>
 
       {/* Details & Ground Characteristics */}
       {showFullDetails && (
-        <div className="p-4 space-y-3">
-          {/* Characteristics description */}
-          <p className="text-[11px] text-slate-300 leading-snug line-clamp-2">
-            {stadium.boundaryDimensions?.description || 'Authentic world cricket ground with dynamic pitch behavior.'}
+        <div className="p-3.5 space-y-2.5">
+          <p className="text-[11px] text-ink-500 leading-snug line-clamp-2">
+            {stadium.boundaryDimensions?.description || 'Classic international cricket ground with authentic pitch behavior.'}
           </p>
 
           {/* Pace & Spin Ratings */}
-          <div className="grid grid-cols-2 gap-2 pt-1 border-t border-stadium-800">
+          <div className="grid grid-cols-2 gap-3 pt-2 border-t border-stadium-750">
             <div>
-              <div className="flex justify-between text-[10px] font-mono text-slate-400 mb-0.5">
-                <span>Pace Assistance</span>
-                <span className="text-white font-bold">{stadium.paceSupport}%</span>
+              <div className="flex justify-between text-[10px] font-mono text-ink-500 mb-1">
+                <span>Pace</span>
+                <span className="text-ink-900 font-bold">{stadium.paceSupport}%</span>
               </div>
               <div className="w-full bg-stadium-800 h-1.5 rounded-full overflow-hidden">
                 <div
@@ -120,9 +106,9 @@ export const StadiumCard = ({
             </div>
 
             <div>
-              <div className="flex justify-between text-[10px] font-mono text-slate-400 mb-0.5">
-                <span>Spin Assistance</span>
-                <span className="text-white font-bold">{stadium.spinSupport}%</span>
+              <div className="flex justify-between text-[10px] font-mono text-ink-500 mb-1">
+                <span>Spin</span>
+                <span className="text-ink-900 font-bold">{stadium.spinSupport}%</span>
               </div>
               <div className="w-full bg-stadium-800 h-1.5 rounded-full overflow-hidden">
                 <div
@@ -134,12 +120,12 @@ export const StadiumCard = ({
           </div>
 
           {/* Boundaries & Bounce */}
-          <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-2 border-t border-stadium-800/60">
+          <div className="flex items-center justify-between text-[10px] font-mono text-ink-500 pt-2 border-t border-stadium-750">
             <span>
-              Boundaries: <strong className="text-slate-200">{stadium.boundaryDimensions?.straight || 75}m S / {stadium.boundaryDimensions?.square || 65}m Sq</strong>
+              Boundaries: <strong className="text-ink-900">{stadium.boundaryDimensions?.straight || 75}m / {stadium.boundaryDimensions?.square || 65}m</strong>
             </span>
             <span>
-              Bounce: <strong className="text-gold-400">{stadium.bounce || 'True'}</strong>
+              Bounce: <strong className="text-pitch-500">{stadium.bounce || 'True'}</strong>
             </span>
           </div>
         </div>
@@ -147,4 +133,3 @@ export const StadiumCard = ({
     </div>
   );
 };
-

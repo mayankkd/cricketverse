@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cricketverse-gold.vercel.app/sitemap.xml
+

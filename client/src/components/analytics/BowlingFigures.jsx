@@ -28,20 +28,20 @@ export default function BowlingFigures({ bowlingFigures = [] }) {
   ];
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl backdrop-blur-md">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-emerald-500/10 rounded-lg border border-emerald-500/20 text-emerald-400">
+          <div className="p-2 bg-stadium-800 rounded-lg border border-stadium-700 text-emerald-400">
             <Award className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+            <h3 className="font-bold text-ink-900 text-base tracking-wide flex items-center gap-2">
               Bowling Figures
-              <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-stadium-800 text-emerald-300 font-mono">
                 O-M-R-W
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Detailed bowling spells, maidens, economy and dot balls</p>
+            <p className="text-xs text-ink-500">Detailed bowling spells, maidens, economy and dot balls</p>
           </div>
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function BowlingFigures({ bowlingFigures = [] }) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-800 text-slate-400 uppercase text-[10px] tracking-wider">
+            <tr className="border-b border-slate-800 text-ink-500 uppercase text-[10px] tracking-wider">
               <th className="pb-2.5 font-semibold">Bowler</th>
               <th className="pb-2.5 font-semibold text-center">O</th>
               <th className="pb-2.5 font-semibold text-center">M</th>
@@ -70,21 +70,21 @@ export default function BowlingFigures({ bowlingFigures = [] }) {
                       {b.photoUrl ? (
                         <img src={b.photoUrl} alt={bName} className="w-full h-full object-cover object-top" />
                       ) : (
-                        <span className="text-[10px] font-bold text-slate-400">
+                        <span className="text-[10px] font-bold text-ink-500">
                           {initials}
                         </span>
                       )}
                     </div>
                     <div>
-                      <div className="font-bold text-slate-200">{bName}</div>
+                      <div className="font-bold text-ink-900">{bName}</div>
                       <div className="text-[10px] text-amber-400 font-mono">{b.ovr || 100} OVR</div>
                     </div>
                   </td>
-                  <td className="py-2.5 text-center font-mono text-slate-300">{b.overs}</td>
-                  <td className="py-2.5 text-center font-mono text-slate-400">{b.maidens || 0}</td>
-                  <td className="py-2.5 text-center font-mono text-slate-200 font-semibold">{b.runs}</td>
+                  <td className="py-2.5 text-center font-mono text-ink-700">{b.overs}</td>
+                  <td className="py-2.5 text-center font-mono text-ink-500">{b.maidens || 0}</td>
+                  <td className="py-2.5 text-center font-mono text-ink-900 font-semibold">{b.runs}</td>
                   <td className="py-2.5 text-center font-mono font-bold text-red-400">{b.wickets}</td>
-                  <td className="py-2.5 text-center font-mono text-slate-400">{b.dots || 0}</td>
+                  <td className="py-2.5 text-center font-mono text-ink-500">{b.dots || 0}</td>
                   <td className="py-2.5 text-right font-mono font-bold text-emerald-400">{b.economy}</td>
                 </tr>
               );

@@ -36,28 +36,28 @@ export const TeamChemistryModal = ({ teamId, isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 overflow-y-auto">
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-stadium-900 border border-purple-500/40 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative space-y-6 my-8"
+        className="bg-stadium-900 border border-stadium-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative space-y-6 my-8"
       >
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-slate-400 hover:text-white p-1"
+          className="absolute top-5 right-5 text-ink-500 hover:text-ink-900 p-1"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div>
-          <span className="bg-purple-500/20 text-purple-400 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded uppercase">
+          <span className="bg-stadium-800 text-purple-400 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded uppercase">
             PHASE 12 CHEMISTRY ENGINE
           </span>
-          <h2 className="font-display font-black text-2xl text-white uppercase mt-1">
+          <h2 className="font-display font-black text-2xl text-ink-900 uppercase mt-1">
             FRANCHISE SQUAD CHEMISTRY & SYNERGIES
           </h2>
-          <p className="text-xs font-mono text-slate-400">
+          <p className="text-xs font-mono text-ink-500">
             BALANCED SYNERGY MULTIPLIERS FROM HISTORICAL PARTNERSHIPS, STYLES, TEAMS & COUNTRY
           </p>
         </div>
@@ -71,8 +71,8 @@ export const TeamChemistryModal = ({ teamId, isOpen, onClose }) => {
           <div className="space-y-6">
             {/* Primary Chemistry Banner */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-4 bg-stadium-950 rounded-2xl border border-purple-500/30 text-center">
-                <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+              <div className="p-4 bg-stadium-950 rounded-2xl border border-stadium-700 text-center">
+                <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
                   Overall Chemistry
                 </span>
                 <span className="font-display font-black text-3xl text-purple-400">
@@ -82,7 +82,7 @@ export const TeamChemistryModal = ({ teamId, isOpen, onClose }) => {
               </div>
 
               <div className="p-4 bg-stadium-950 rounded-2xl border border-gold-500/30 text-center">
-                <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+                <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
                   Synergy Multiplier
                 </span>
                 <span className="font-display font-black text-3xl text-gold-400">
@@ -91,8 +91,8 @@ export const TeamChemistryModal = ({ teamId, isOpen, onClose }) => {
                 <span className="text-[9px] font-mono text-slate-500 block">Balanced Output Boost</span>
               </div>
 
-              <div className="p-4 bg-stadium-950 rounded-2xl border border-cyan-500/30 text-center">
-                <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+              <div className="p-4 bg-stadium-950 rounded-2xl border border-stadium-700 text-center">
+                <span className="text-[10px] font-mono text-ink-500 uppercase font-bold block">
                   Compatibility Score
                 </span>
                 <span className="font-display font-black text-3xl text-cyan-400">
@@ -104,7 +104,7 @@ export const TeamChemistryModal = ({ teamId, isOpen, onClose }) => {
 
             {/* Active Historical Partnerships Section */}
             <div className="space-y-3">
-              <h3 className="font-display font-black text-sm uppercase text-white flex items-center gap-1.5">
+              <h3 className="font-display font-black text-sm uppercase text-ink-900 flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-gold-400" /> ACTIVE PARTNERSHIP SYNERGIES
               </h3>
 
@@ -113,12 +113,12 @@ export const TeamChemistryModal = ({ teamId, isOpen, onClose }) => {
                   chemistryData.activePartnerships.map((p, idx) => (
                     <div
                       key={idx}
-                      className="p-3 bg-stadium-950 rounded-2xl border border-white/5 flex items-center justify-between"
+                      className="p-3 bg-stadium-950 rounded-2xl border border-stadium-750 flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
                         <span className="text-xl">🤝</span>
                         <div>
-                          <p className="font-display font-bold text-xs text-white uppercase">
+                          <p className="font-display font-bold text-xs text-ink-900 uppercase">
                             {p.player1} & {p.player2}
                           </p>
                           <p className="text-[10px] font-mono text-purple-300">
@@ -132,7 +132,7 @@ export const TeamChemistryModal = ({ teamId, isOpen, onClose }) => {
                     </div>
                   ))
                 ) : (
-                  <div className="p-4 rounded-2xl bg-stadium-950 border border-white/5 text-slate-400 font-mono text-xs text-center">
+                  <div className="p-4 rounded-2xl bg-stadium-950 border border-stadium-750 text-ink-500 font-mono text-xs text-center">
                     Standard balanced synergy active across all squad combinations.
                   </div>
                 )}
@@ -140,7 +140,7 @@ export const TeamChemistryModal = ({ teamId, isOpen, onClose }) => {
             </div>
 
             {/* Chemistry Balancing Rules Pill */}
-            <div className="p-3 rounded-2xl bg-stadium-950 border border-white/5 text-[11px] font-mono text-slate-400 flex items-center justify-between">
+            <div className="p-3 rounded-2xl bg-stadium-950 border border-stadium-750 text-[11px] font-mono text-ink-500 flex items-center justify-between">
               <span>Fair Play Balance Clamp: Synergy capped strictly between 0.95x and 1.08x.</span>
               <span className="text-pitch-400 font-bold">BALANCED ✓</span>
             </div>

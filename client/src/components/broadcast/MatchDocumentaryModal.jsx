@@ -79,7 +79,7 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 overflow-y-auto">
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -91,7 +91,7 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
             commentaryTTS.stop();
             onClose();
           }}
-          className="absolute top-5 right-5 text-slate-400 hover:text-white p-1"
+          className="absolute top-5 right-5 text-ink-500 hover:text-ink-900 p-1"
         >
           <X className="w-5 h-5" />
         </button>
@@ -100,10 +100,10 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
           <span className="bg-gold-500/20 text-gold-400 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded uppercase flex items-center gap-1.5 w-fit">
             <Film className="w-3.5 h-3.5" /> CINEMATIC CRICKET DOCUMENTARY
           </span>
-          <h2 className="font-display font-black text-2xl text-white uppercase mt-1">
+          <h2 className="font-display font-black text-2xl text-ink-900 uppercase mt-1">
             {docData?.title || 'The Historic CricketVerse Clash'}
           </h2>
-          <p className="text-xs font-mono text-slate-400">
+          <p className="text-xs font-mono text-ink-500">
             {docData?.documentaryDuration || '12 Minutes Cut'} • {docData?.narrativeSummary}
           </p>
         </div>
@@ -126,13 +126,7 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
                     sound.playClick();
                     setActiveActIndex(idx);
                   }}
-                  className={`h-2 flex-1 rounded-full transition-all ${
-                    idx === activeActIndex
-                      ? 'bg-gold-400 shadow-gold-glow'
-                      : idx < activeActIndex
-                      ? 'bg-amber-600'
-                      : 'bg-stadium-950'
-                  }`}
+                  className={`h-2 flex-1 rounded-full transition-all ${ idx === activeActIndex ? 'bg-pitch-600' : idx < activeActIndex ? 'bg-amber-600' : 'bg-stadium-950' }`}
                   title={act.actTitle}
                 />
               ))}
@@ -146,7 +140,7 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="bg-stadium-950 p-6 rounded-3xl border border-white/5 space-y-4"
+                  className="bg-stadium-950 p-6 rounded-3xl border border-stadium-750 space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono text-gold-400 uppercase font-bold">
@@ -157,11 +151,11 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
                     </span>
                   </div>
 
-                  <h3 className="font-display font-black text-xl text-white uppercase">
+                  <h3 className="font-display font-black text-xl text-ink-900 uppercase">
                     {currentAct.actTitle}
                   </h3>
 
-                  <p className="text-sm font-serif italic text-slate-200 leading-relaxed bg-black/40 p-4 rounded-2xl border border-white/5">
+                  <p className="text-sm font-serif italic text-ink-900 leading-relaxed bg-black/40 p-4 rounded-2xl border border-stadium-750">
                     "{currentAct.narration}"
                   </p>
 
@@ -169,11 +163,7 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
                   <div className="flex items-center justify-between pt-2">
                     <button
                       onClick={toggleNarration}
-                      className={`px-4 py-2 rounded-xl text-xs font-mono uppercase font-bold flex items-center gap-1.5 transition-all ${
-                        isPlayingAudio
-                          ? 'bg-red-500 text-white animate-pulse'
-                          : 'bg-gold-500 text-slate-950 shadow-gold-glow hover:bg-gold-400'
-                      }`}
+                      className={`px-4 py-2 rounded-xl text-xs font-mono uppercase font-bold flex items-center gap-1.5 transition-all ${ isPlayingAudio ? 'bg-red-500 text-ink-900 animate-pulse' : 'bg-gold-500 text-ink-900 hover:bg-pitch-600' }`}
                     >
                       {isPlayingAudio ? (
                         <>
@@ -190,14 +180,14 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
                       <button
                         disabled={activeActIndex === 0}
                         onClick={handlePrevAct}
-                        className="p-2 rounded-xl bg-stadium-900 text-slate-300 disabled:opacity-30 hover:text-white"
+                        className="p-2 rounded-xl bg-stadium-900 text-ink-700 disabled:opacity-30 hover:text-ink-900"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <button
                         disabled={activeActIndex === (docData.acts?.length || 1) - 1}
                         onClick={handleNextAct}
-                        className="p-2 rounded-xl bg-stadium-900 text-slate-300 disabled:opacity-30 hover:text-white"
+                        className="p-2 rounded-xl bg-stadium-900 text-ink-700 disabled:opacity-30 hover:text-ink-900"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
@@ -209,7 +199,7 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
 
             {/* Hero of the Match Spotlight */}
             {docData.heroOfTheMatch && (
-              <div className="p-4 bg-gradient-to-r from-gold-500/10 via-stadium-950 to-stadium-950 rounded-2xl border border-gold-500/30 flex items-center justify-between">
+              <div className="p-4 bg-stadium-850 rounded-2xl border border-gold-500/30 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-2xl">
                     👑
@@ -218,10 +208,10 @@ export const MatchDocumentaryModal = ({ matchId, isOpen, onClose }) => {
                     <span className="text-[10px] font-mono text-gold-400 uppercase font-bold block">
                       DOCUMENTARY CENTRAL FIGURE
                     </span>
-                    <h4 className="font-display font-black text-sm text-white uppercase">
+                    <h4 className="font-display font-black text-sm text-ink-900 uppercase">
                       {docData.heroOfTheMatch.name}
                     </h4>
-                    <p className="text-[10px] font-mono text-slate-400">
+                    <p className="text-[10px] font-mono text-ink-500">
                       {docData.heroOfTheMatch.impact}
                     </p>
                   </div>

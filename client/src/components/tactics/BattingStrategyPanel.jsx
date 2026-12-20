@@ -119,11 +119,11 @@ export const BattingStrategyPanel = ({
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Flame className="w-5 h-5 text-gold-400" />
-            <h3 className="font-display text-base font-bold uppercase text-white">
+            <h3 className="font-display text-base font-bold uppercase text-ink-900">
               GLOBAL TEAM BATTING TEMPO
             </h3>
           </div>
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono text-ink-500">
             Active: <strong className="text-gold-400 uppercase">{teamStrategy}</strong>
           </span>
         </div>
@@ -141,7 +141,7 @@ export const BattingStrategyPanel = ({
                 onClick={() => handleTeamStrategySelect(strat.id)}
                 className={`p-4 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
                   isSelected
-                    ? `${strat.border} bg-stadium-900 shadow-gold-glow`
+                    ? `${strat.border} bg-white`
                     : 'border-stadium-800 bg-stadium-950 hover:bg-stadium-900/60 opacity-80 hover:opacity-100 disabled:opacity-50'
                 }`}
               >
@@ -150,15 +150,15 @@ export const BattingStrategyPanel = ({
                     <div className={`w-8 h-8 rounded-xl flex items-center justify-center bg-gradient-to-br ${strat.color} text-white`}>
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="font-display font-bold text-sm text-white uppercase">
+                    <span className="font-display font-bold text-sm text-ink-900 uppercase">
                       {strat.name}
                     </span>
                   </div>
                   {isSelected && (
-                    <span className="w-2.5 h-2.5 rounded-full bg-gold-400 shadow-gold-glow" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-pitch-600" />
                   )}
                 </div>
-                <p className="text-[11px] font-sans text-slate-400 leading-relaxed">
+                <p className="text-[11px] font-sans text-ink-500 leading-relaxed">
                   {strat.description}
                 </p>
               </button>
@@ -171,11 +171,11 @@ export const BattingStrategyPanel = ({
       <div className="bg-stadium-950 border border-stadium-800 rounded-3xl p-5 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-stadium-800">
           <div>
-            <h4 className="font-display text-sm font-bold uppercase text-white flex items-center gap-2">
+            <h4 className="font-display text-sm font-bold uppercase text-ink-900 flex items-center gap-2">
               <Sliders className="w-4 h-4 text-pitch-400" />
               INDIVIDUAL BATTER INSTRUCTIONS & MID-INNINGS ADJUSTMENTS
             </h4>
-            <p className="text-xs font-mono text-slate-400 mt-0.5">
+            <p className="text-xs font-mono text-ink-500 mt-0.5">
               Customize aggression, role execution, and scoring intent per batter in the Playing XI
             </p>
           </div>
@@ -196,7 +196,7 @@ export const BattingStrategyPanel = ({
             return (
               <div
                 key={instr.playerId || idx}
-                className="bg-stadium-900 border border-white/5 rounded-2xl p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:border-gold-500/30 transition-all"
+                className="bg-stadium-900 border border-stadium-750 rounded-2xl p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:border-gold-500/30 transition-all"
               >
                 {/* Batter Info */}
                 <div className="flex items-center gap-3 min-w-[200px]">
@@ -208,15 +208,15 @@ export const BattingStrategyPanel = ({
                     <img
                       src={player.imageUrl}
                       alt={player.name}
-                      className="w-10 h-10 rounded-xl object-cover object-top border border-white/10 flex-shrink-0"
+                      className="w-10 h-10 rounded-xl object-cover object-top border border-stadium-750 flex-shrink-0"
                     />
                   )}
 
                   <div>
-                    <h5 className="font-display font-bold text-sm text-white truncate max-w-[150px]">
+                    <h5 className="font-display font-bold text-sm text-ink-900 truncate max-w-[150px]">
                       {player.name}
                     </h5>
-                    <p className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+                    <p className="text-[11px] font-mono text-ink-500 flex items-center gap-1.5">
                       <span>{player.countryFlag}</span>
                       <span>{player.role}</span>
                       <span className="text-gold-400 font-bold">OVR {player.ovr || 88}</span>
@@ -226,17 +226,17 @@ export const BattingStrategyPanel = ({
 
                 {/* Strategy Selector */}
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-slate-400 uppercase font-bold min-w-[65px]">
+                  <span className="text-[11px] font-mono text-ink-500 uppercase font-bold min-w-[65px]">
                     STRATEGY:
                   </span>
                   <select
                     disabled={isReadOnly}
                     value={instr.strategy || 'Balanced'}
                     onChange={(e) => handleIndividualStrategyChange(instr.playerId, e.target.value)}
-                    className="bg-stadium-950 border border-stadium-700 text-white font-mono text-xs rounded-xl px-3 py-1.5 focus:border-gold-400 outline-none disabled:opacity-50"
+                    className="bg-stadium-950 border border-stadium-700 text-ink-900 font-mono text-xs rounded-xl px-3 py-1.5 focus:border-gold-400 outline-none disabled:opacity-50"
                   >
                     {BATTING_STRATEGIES.map(s => (
-                      <option key={s.id} value={s.id} className="bg-stadium-950 text-white">
+                      <option key={s.id} value={s.id} className="bg-stadium-950 text-ink-900">
                         {s.name}
                       </option>
                     ))}
@@ -245,7 +245,7 @@ export const BattingStrategyPanel = ({
 
                 {/* Aggression Level Slider */}
                 <div className="flex items-center gap-3 min-w-[190px]">
-                  <span className="text-[11px] font-mono text-slate-400 uppercase font-bold min-w-[75px]">
+                  <span className="text-[11px] font-mono text-ink-500 uppercase font-bold min-w-[75px]">
                     AGGRESSION:
                   </span>
                   <input

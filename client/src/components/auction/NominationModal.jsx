@@ -87,7 +87,7 @@ export const NominationModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -101,11 +101,11 @@ export const NominationModal = ({
               <span className="bg-gold-500/20 text-gold-400 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
                 <Sparkles className="w-3 h-3" /> GAVEL NOMINATION
               </span>
-              <span className="text-xs font-mono text-slate-400">
+              <span className="text-xs font-mono text-ink-500">
                 1 Cricketer Once Per Auction Rule Active
               </span>
             </div>
-            <h2 className="font-display text-2xl font-black uppercase text-white tracking-wide">
+            <h2 className="font-display text-2xl font-black uppercase text-ink-900 tracking-wide">
               NOMINATE CRICKETER FOR GAVEL
             </h2>
           </div>
@@ -113,13 +113,13 @@ export const NominationModal = ({
           <div className="flex items-center gap-3">
             <button
               onClick={handleRandom}
-              className="bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 px-3.5 py-2 rounded-xl font-display uppercase font-bold text-xs flex items-center gap-2 transition-transform active:scale-95"
+              className="bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-stadium-700 px-3.5 py-2 rounded-xl font-display uppercase font-bold text-xs flex items-center gap-2 transition-transform active:scale-95"
             >
               <Dices className="w-4 h-4" /> RANDOM LOT
             </button>
             <button
               onClick={onClose}
-              className="w-10 h-10 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+              className="w-10 h-10 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-ink-500 hover:text-ink-900 flex items-center justify-center transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -128,7 +128,7 @@ export const NominationModal = ({
 
         {/* Turn banner if not turn */}
         {!isMyTurn && !isHost && (
-          <div className="bg-amber-500/10 border-b border-amber-500/30 px-6 py-2.5 flex items-center gap-2 text-amber-300 text-xs font-mono">
+          <div className="bg-stadium-800 border-b border-stadium-700 px-6 py-2.5 flex items-center gap-2 text-amber-300 text-xs font-mono">
             <Lock className="w-4 h-4 flex-shrink-0" />
             <span>It is currently <strong>{currentTurnUser || 'another manager'}</strong>'s turn to nominate. You can browse cards below.</span>
           </div>
@@ -143,14 +143,14 @@ export const NominationModal = ({
               placeholder="Search by player name or country..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-stadium-900 border border-stadium-700 focus:border-gold-500/60 rounded-xl pl-10 pr-4 py-2 text-xs font-mono text-white placeholder-slate-500 focus:outline-none"
+              className="w-full bg-stadium-900 border border-stadium-700 focus:border-gold-500/60 rounded-xl pl-10 pr-4 py-2 text-xs font-mono text-ink-900 placeholder-ink-500 focus:outline-none"
             />
           </div>
 
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-300 focus:outline-none focus:border-gold-500/60"
+            className="bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-ink-700 focus:outline-none focus:border-gold-500/60"
           >
             <option value="All">All Roles</option>
             <option value="Batter">Batter</option>
@@ -162,7 +162,7 @@ export const NominationModal = ({
           <select
             value={formatFilter}
             onChange={(e) => setFormatFilter(e.target.value)}
-            className="bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-300 focus:outline-none focus:border-gold-500/60"
+            className="bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-ink-700 focus:outline-none focus:border-gold-500/60"
           >
             <option value="All">All Formats</option>
             <option value="Test">Test Eligible</option>
@@ -173,7 +173,7 @@ export const NominationModal = ({
           <select
             value={variantFilter}
             onChange={(e) => setVariantFilter(e.target.value)}
-            className="bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-300 focus:outline-none focus:border-gold-500/60"
+            className="bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-ink-700 focus:outline-none focus:border-gold-500/60"
           >
             <option value="All">All Variants</option>
             <option value="Peak">Peak</option>
@@ -206,16 +206,10 @@ export const NominationModal = ({
                     <div
                       key={player._id}
                       onClick={() => eligible && handleSelect(player)}
-                      className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                        isSelected
-                          ? 'bg-gold-500/10 border-gold-400 shadow-gold-glow'
-                          : eligible
-                          ? 'bg-stadium-950/60 border-stadium-800 hover:border-stadium-700 hover:bg-stadium-950'
-                          : 'bg-stadium-950/20 border-red-500/20 opacity-50 cursor-not-allowed'
-                      }`}
+                      className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${ isSelected ? 'bg-gold-500/10 border-gold-400' : eligible ? 'bg-stadium-950/60 border-stadium-800 hover:border-stadium-700 hover:bg-stadium-950' : 'bg-stadium-950/20 border-red-500/20 opacity-50 cursor-not-allowed' }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-12 h-14 rounded-xl overflow-hidden border border-white/10 flex-shrink-0 bg-stadium-900">
+                        <div className="w-12 h-14 rounded-xl overflow-hidden border border-stadium-750 flex-shrink-0 bg-stadium-900">
                           <img
                             src={player.imageUrl || player.avatarUrl}
                             alt={player.name}
@@ -226,12 +220,12 @@ export const NominationModal = ({
                         <div className="min-w-0 truncate">
                           <div className="flex items-center gap-1.5">
                             <span className="text-sm">{player.countryFlag || '🏏'}</span>
-                            <span className="font-display font-bold text-xs text-white truncate">
+                            <span className="font-display font-bold text-xs text-ink-900 truncate">
                               {player.name}
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400 mt-0.5">
+                          <div className="flex items-center gap-2 text-[10px] font-mono text-ink-500 mt-0.5">
                             <span className="text-gold-400 font-bold">
                               OVR {player.ovr?.t20 || player.ovr?.odi || player.ovr?.test || player.overallRating}
                             </span>
@@ -245,7 +239,7 @@ export const NominationModal = ({
                                 🚫 T2 VETOED
                               </span>
                             ) : !eligible ? (
-                              <span className="text-[9px] font-mono text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded uppercase">
+                              <span className="text-[9px] font-mono text-amber-400 font-bold bg-stadium-800 px-2 py-0.5 rounded uppercase">
                                 🔒 IN AUCTION
                               </span>
                             ) : (
@@ -259,9 +253,7 @@ export const NominationModal = ({
 
                       <div className="flex-shrink-0">
                         {eligible ? (
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center border ${
-                            isSelected ? 'bg-gold-500 border-gold-400 text-slate-950' : 'border-slate-700 text-slate-500'
-                          }`}>
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center border ${ isSelected ? 'bg-gold-500 border-gold-400 text-ink-900' : 'border-slate-700 text-slate-500' }`}>
                             <CheckCircle2 className="w-4 h-4" />
                           </div>
                         ) : (
@@ -288,7 +280,7 @@ export const NominationModal = ({
                   </div>
 
                   <div className="mt-4 p-3 rounded-xl bg-stadium-900 border border-stadium-800 text-center w-full">
-                    <span className="text-[10px] font-mono text-slate-400 uppercase block font-bold">
+                    <span className="text-[10px] font-mono text-ink-500 uppercase block font-bold">
                       FIXED STARTING PRICE
                     </span>
                     <span className="font-display font-black text-xl text-gold-400">
@@ -304,7 +296,7 @@ export const NominationModal = ({
                   <button
                     onClick={handleConfirmNominate}
                     disabled={!isMyTurn && !isHost}
-                    className="w-full bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-display font-black uppercase text-sm py-3.5 rounded-2xl shadow-gold-glow flex items-center justify-center gap-2 transition-transform active:scale-95"
+                    className="w-full bg-pitch-500 hover:bg-pitch-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-black uppercase text-sm py-3.5 rounded-2xl flex items-center justify-center gap-2 transition-transform active:scale-95"
                   >
                     PUT ON AUCTION BLOCK <ChevronRight className="w-4 h-4" />
                   </button>
@@ -313,7 +305,7 @@ export const NominationModal = ({
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-slate-500">
                 <Flame className="w-12 h-12 text-slate-700 mb-3" />
-                <p className="font-display uppercase font-bold text-sm text-slate-400">
+                <p className="font-display uppercase font-bold text-sm text-ink-500">
                   Select a Cricketer
                 </p>
                 <p className="text-xs font-mono mt-1">

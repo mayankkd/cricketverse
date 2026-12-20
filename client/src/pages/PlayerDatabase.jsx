@@ -121,10 +121,10 @@ export const PlayerDatabase = () => {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl font-black uppercase text-white tracking-wide">
+          <h1 className="font-display text-4xl font-black uppercase text-ink-900 tracking-wide">
             PLAYER CARD DATABASE
           </h1>
-          <p className="text-xs font-mono text-slate-400 mt-1">
+          <p className="text-xs font-mono text-ink-500 mt-1">
             HISTORICAL & MODERN INTERNATIONAL CRICKETERS ACROSS TEST, ODI & T20 FORMATS
           </p>
         </div>
@@ -147,16 +147,16 @@ export const PlayerDatabase = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by cricketer name, nation, or initials (e.g. Bradman, Kohli, Bumrah)..."
-              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 font-sans"
+              className="w-full bg-stadium-950 border border-stadium-700 rounded-xl pl-10 pr-4 py-2.5 text-xs text-ink-900 placeholder-ink-500 focus:outline-none focus:border-gold-500 font-sans"
             />
           </div>
 
           <div className="flex items-center gap-2 w-full md:w-auto">
-            <ArrowUpDown className="w-4 h-4 text-slate-400" />
+            <ArrowUpDown className="w-4 h-4 text-ink-500" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-stadium-950 border border-stadium-700 rounded-xl px-3 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-gold-500 w-full md:w-auto"
+              className="bg-stadium-950 border border-stadium-700 rounded-xl px-3 py-2.5 text-xs text-ink-900 font-mono focus:outline-none focus:border-gold-500 w-full md:w-auto"
             >
               <option value="ovr_desc">Sort: Format OVR (120 to 1)</option>
               <option value="bat_desc">Sort: Batting Mastery</option>
@@ -170,7 +170,7 @@ export const PlayerDatabase = () => {
         {/* Row 2: Cricket Format Switcher (Test, ODI, T20) */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-stadium-800">
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold mr-1">
+            <span className="text-[10px] font-mono uppercase text-ink-500 font-bold mr-1">
               FORMAT ELIGIBILITY:
             </span>
             {[
@@ -185,11 +185,7 @@ export const PlayerDatabase = () => {
                   sound.playClick();
                   setFormatFilter(fmt.id);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-display uppercase font-bold transition-all ${
-                  formatFilter === fmt.id
-                    ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                    : 'bg-stadium-950 border border-white/5 text-slate-400 hover:text-white'
-                }`}
+                className={`px-3 py-1.5 rounded-xl text-xs font-display uppercase font-bold transition-all ${ formatFilter === fmt.id ? 'bg-gold-500 text-ink-900' : 'bg-stadium-950 border border-stadium-750 text-ink-500 hover:text-ink-900' }`}
               >
                 {fmt.label}
               </button>
@@ -198,7 +194,7 @@ export const PlayerDatabase = () => {
 
           {/* Role Filter */}
           <div className="flex items-center gap-1.5 overflow-x-auto">
-            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold mr-1">
+            <span className="text-[10px] font-mono uppercase text-ink-500 font-bold mr-1">
               ROLE:
             </span>
             {['All', 'Batter', 'Bowler', 'All-Rounder', 'Wicketkeeper'].map((role) => (
@@ -208,11 +204,7 @@ export const PlayerDatabase = () => {
                   sound.playClick();
                   setRoleFilter(role);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-display uppercase font-bold transition-colors ${
-                  roleFilter === role
-                    ? 'bg-pitch-500 text-slate-950 shadow-pitch-glow'
-                    : 'bg-stadium-950 border border-white/5 text-slate-400 hover:text-white'
-                }`}
+                className={`px-2.5 py-1 rounded-lg text-xs font-display uppercase font-bold transition-colors ${ roleFilter === role ? 'bg-pitch-500 text-ink-900' : 'bg-stadium-950 border border-stadium-750 text-ink-500 hover:text-ink-900' }`}
               >
                 {role}
               </button>
@@ -224,7 +216,7 @@ export const PlayerDatabase = () => {
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stadium-800 text-xs">
           {/* Country Filter */}
           <div className="flex items-center gap-1.5 overflow-x-auto">
-            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold mr-1">
+            <span className="text-[10px] font-mono uppercase text-ink-500 font-bold mr-1">
               NATION:
             </span>
             {['All', 'India', 'Australia', 'West Indies', 'England', 'South Africa', 'Pakistan', 'Sri Lanka', 'Afghanistan'].map((c) => (
@@ -234,11 +226,7 @@ export const PlayerDatabase = () => {
                   sound.playClick();
                   setCountryFilter(c);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-display uppercase font-bold transition-colors ${
-                  countryFilter === c
-                    ? 'bg-electric-500 text-slate-950 shadow-electric-glow'
-                    : 'bg-stadium-950 border border-white/5 text-slate-400 hover:text-white'
-                }`}
+                className={`px-2.5 py-1 rounded-lg text-xs font-display uppercase font-bold transition-colors ${ countryFilter === c ? 'bg-electric-500 text-ink-900 ' : 'bg-stadium-950 border border-stadium-750 text-ink-500 hover:text-ink-900' }`}
               >
                 {c}
               </button>
@@ -247,7 +235,7 @@ export const PlayerDatabase = () => {
 
           {/* Card Variant Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">
+            <span className="text-[10px] font-mono uppercase text-ink-500 font-bold">
               VARIANT:
             </span>
             <select
@@ -296,16 +284,16 @@ export const PlayerDatabase = () => {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-stadium-900 border-2 border-gold-500/60 p-4 rounded-2xl shadow-gold-glow backdrop-blur-xl flex items-center gap-4 max-w-xl w-[92%]"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-stadium-900 border-2 border-gold-500/60 p-4 rounded-2xl flex items-center gap-4 max-w-xl w-[92%]"
           >
             <div className="flex items-center gap-2 flex-1">
               {comparePlayers.map((cp, idx) => (
                 <div
                   key={cp._id}
-                  className="flex items-center gap-2 bg-stadium-950 px-2.5 py-1.5 rounded-xl border border-white/10"
+                  className="flex items-center gap-2 bg-stadium-950 px-2.5 py-1.5 rounded-xl border border-stadium-750"
                 >
                   <span className="text-base">{cp.countryFlag}</span>
-                  <span className="font-display font-bold text-xs text-white truncate max-w-[100px]">
+                  <span className="font-display font-bold text-xs text-ink-900 truncate max-w-[100px]">
                     {cp.shortName}
                   </span>
                   <span className="text-gold-400 font-mono font-bold text-xs">
@@ -320,7 +308,7 @@ export const PlayerDatabase = () => {
                 </div>
               ))}
               {comparePlayers.length === 1 && (
-                <span className="text-xs font-mono text-slate-400 animate-pulse">
+                <span className="text-xs font-mono text-ink-500 animate-pulse">
                   + Select 2nd card to compare
                 </span>
               )}
@@ -329,7 +317,7 @@ export const PlayerDatabase = () => {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setComparePlayers([])}
-                className="text-xs font-mono text-slate-400 hover:text-white px-2 py-1"
+                className="text-xs font-mono text-ink-500 hover:text-ink-900 px-2 py-1"
               >
                 Clear
               </button>
@@ -339,7 +327,7 @@ export const PlayerDatabase = () => {
                   sound.playBidChime();
                   setIsCompareModalOpen(true);
                 }}
-                className="bg-gold-500 hover:bg-gold-400 disabled:opacity-40 text-slate-950 font-display uppercase font-bold text-xs px-4 py-2 rounded-xl shadow-gold-glow flex items-center gap-1.5 transition-transform active:scale-95"
+                className="bg-gold-500 hover:bg-pitch-600 disabled:opacity-40 text-white font-display uppercase font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition-transform active:scale-95"
               >
                 <Zap className="w-3.5 h-3.5 fill-current" /> COMPARE CARDS
               </button>

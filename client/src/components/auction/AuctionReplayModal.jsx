@@ -16,7 +16,7 @@ export const AuctionReplayModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -33,7 +33,7 @@ export const AuctionReplayModal = ({
               <span className="text-[10px] font-mono text-gold-400 font-bold uppercase tracking-widest block">
                 AUDIT LOG & REPLAY
               </span>
-              <h2 className="font-display text-2xl font-black uppercase text-white">
+              <h2 className="font-display text-2xl font-black uppercase text-ink-900">
                 AUCTION REPLAY & SPENDING
               </h2>
             </div>
@@ -41,7 +41,7 @@ export const AuctionReplayModal = ({
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-slate-400 hover:text-white flex items-center justify-center"
+            className="w-9 h-9 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-ink-500 hover:text-ink-900 flex items-center justify-center"
           >
             <X className="w-5 h-5" />
           </button>
@@ -62,11 +62,7 @@ export const AuctionReplayModal = ({
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`pb-3 px-1 text-xs font-mono font-bold flex items-center gap-2 border-b-2 transition-colors ${
-                  isActive
-                    ? 'border-gold-500 text-gold-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
-                }`}
+                className={`pb-3 px-1 text-xs font-mono font-bold flex items-center gap-2 border-b-2 transition-colors ${ isActive ? 'border-gold-500 text-gold-400' : 'border-transparent text-ink-500 hover:text-ink-900' }`}
               >
                 <Icon className="w-3.5 h-3.5" /> {tab.label}
               </button>
@@ -83,10 +79,10 @@ export const AuctionReplayModal = ({
               soldLots.map((item, i) => (
                 <div
                   key={i}
-                  className="p-3.5 rounded-2xl bg-stadium-950 border border-white/5 flex items-center justify-between"
+                  className="p-3.5 rounded-2xl bg-stadium-950 border border-stadium-750 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-12 rounded-lg overflow-hidden border border-white/10 bg-stadium-900">
+                    <div className="w-10 h-12 rounded-lg overflow-hidden border border-stadium-750 bg-stadium-900">
                       <img
                         src={item.lot?.playerImage}
                         alt={item.lot?.playerName}
@@ -94,10 +90,10 @@ export const AuctionReplayModal = ({
                       />
                     </div>
                     <div>
-                      <p className="font-display font-bold text-xs text-white">
+                      <p className="font-display font-bold text-xs text-ink-900">
                         {item.lot?.playerName} ({item.lot?.cardVariant || 'Peak'})
                       </p>
-                      <p className="text-[10px] font-mono text-slate-400">
+                      <p className="text-[10px] font-mono text-ink-500">
                         Bought by: <span className="text-pitch-400 font-bold">{item.buyerUsername}</span> ({item.buyerTeam})
                       </p>
                     </div>
@@ -122,10 +118,10 @@ export const AuctionReplayModal = ({
               unsoldLots.map((item, i) => (
                 <div
                   key={i}
-                  className="p-3.5 rounded-2xl bg-stadium-950 border border-white/5 flex items-center justify-between"
+                  className="p-3.5 rounded-2xl bg-stadium-950 border border-stadium-750 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-12 rounded-lg overflow-hidden border border-white/10 bg-stadium-900">
+                    <div className="w-10 h-12 rounded-lg overflow-hidden border border-stadium-750 bg-stadium-900">
                       <img
                         src={item.lot?.playerImage}
                         alt={item.lot?.playerName}
@@ -133,16 +129,16 @@ export const AuctionReplayModal = ({
                       />
                     </div>
                     <div>
-                      <p className="font-display font-bold text-xs text-white">
+                      <p className="font-display font-bold text-xs text-ink-900">
                         {item.lot?.playerName}
                       </p>
-                      <p className="text-[10px] font-mono text-slate-400">
+                      <p className="text-[10px] font-mono text-ink-500">
                         {item.lot?.role} • OVR {typeof item.lot?.ovr === 'object' ? item.lot?.ovr.t20 : item.lot?.ovr}
                       </p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-xs font-mono font-bold text-slate-400 uppercase bg-stadium-850 px-2 py-0.5 rounded">
+                    <span className="text-xs font-mono font-bold text-ink-500 uppercase bg-stadium-850 px-2 py-0.5 rounded">
                       Unsold at 1 pt
                     </span>
                   </div>
@@ -169,7 +165,7 @@ export const AuctionReplayModal = ({
                       />
                     </div>
                     <div>
-                      <p className="font-display font-bold text-xs text-white">
+                      <p className="font-display font-bold text-xs text-ink-900">
                         {item.lot?.playerName}
                       </p>
                       <p className="text-[10px] font-mono text-red-300">
@@ -194,10 +190,10 @@ export const AuctionReplayModal = ({
               spendingHistory.map((item, i) => (
                 <div
                   key={i}
-                  className="p-3.5 rounded-2xl bg-stadium-950 border border-white/5 flex items-center justify-between text-xs"
+                  className="p-3.5 rounded-2xl bg-stadium-950 border border-stadium-750 flex items-center justify-between text-xs"
                 >
                   <div>
-                    <span className="font-display font-bold text-white block">
+                    <span className="font-display font-bold text-ink-900 block">
                       {item.teamName} ({item.playerName})
                     </span>
                     <span className="text-[10px] font-mono text-slate-500">
@@ -218,7 +214,7 @@ export const AuctionReplayModal = ({
             ) : (
               <div className="space-y-1.5 font-mono text-[11px]">
                 {replayLogs.map((log, i) => (
-                  <div key={i} className="p-2 rounded bg-stadium-950 border border-white/5 text-slate-400 flex items-center justify-between">
+                  <div key={i} className="p-2 rounded bg-stadium-950 border border-stadium-750 text-ink-500 flex items-center justify-between">
                     <div>
                       <span className="text-gold-400 font-bold mr-2">[{log.event}]</span>
                       <span>{JSON.stringify(log.data || {})}</span>

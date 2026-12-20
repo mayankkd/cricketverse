@@ -415,79 +415,61 @@ export const CricketArena = ({
           <span className="flex items-center gap-1.5 bg-pitch-500/20 text-pitch-400 font-mono text-xs font-bold px-3 py-1 rounded-full border border-pitch-500/30">
             <Activity className="w-3.5 h-3.5" /> 2D INTERACTIVE ARENA
           </span>
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono text-ink-500">
             PHASER 3 REAL-TIME MATCH ENGINE
           </span>
         </div>
 
         {/* 3 CONTROL MODES SWITCHER */}
         {!isSpectator ? (
-          <div className="flex items-center gap-1 bg-stadium-950 p-1 rounded-2xl border border-white/10">
+          <div className="flex items-center gap-1 bg-stadium-950 p-1 rounded-2xl border border-stadium-750">
             <button
               onClick={() => { sound.playClick(); setControlMode('manual'); }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-display font-bold uppercase transition-all ${
-                controlMode === 'manual'
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-display font-bold uppercase transition-all ${ controlMode === 'manual' ? 'bg-gold-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
             >
               🎮 MANUAL
             </button>
             <button
               onClick={() => { sound.playClick(); setControlMode('tactical'); }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-display font-bold uppercase transition-all ${
-                controlMode === 'tactical'
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-display font-bold uppercase transition-all ${ controlMode === 'tactical' ? 'bg-gold-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
             >
               🧠 TACTICAL
             </button>
             <button
               onClick={() => { sound.playClick(); setControlMode('hybrid'); }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-display font-bold uppercase transition-all ${
-                controlMode === 'hybrid'
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-display font-bold uppercase transition-all ${ controlMode === 'hybrid' ? 'bg-gold-500 text-ink-900' : 'text-ink-500 hover:text-ink-900' }`}
             >
               ⚡ HYBRID
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-2 bg-blue-950/40 border border-blue-500/30 text-blue-400 px-3 py-1 rounded-xl text-xs font-mono">
+          <div className="flex items-center gap-2 bg-blue-950/40 border border-stadium-700 text-blue-400 px-3 py-1 rounded-xl text-xs font-mono">
             <Eye className="w-3.5 h-3.5" /> LIVE SPECTATOR CAM (READ ONLY)
           </div>
         )}
       </div>
 
       {/* PHASE 9: STADIUM & WEATHER TELEMETRY BANNER */}
-      <div className="mx-4 p-3 bg-stadium-900/90 border border-white/10 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="mx-4 p-3 bg-stadium-900/90 border border-stadium-750 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           {/* Stadium & City */}
-          <span className="font-display font-bold text-white flex items-center gap-1.5">
+          <span className="font-display font-bold text-ink-900 flex items-center gap-1.5">
             <Compass className="w-3.5 h-3.5 text-gold-400" />
             {match?.stadium?.name || match?.venue || 'Eden Gardens'}, {match?.stadium?.city || 'Kolkata'}
           </span>
 
           {/* Boundary Dimensions */}
-          <span className="bg-stadium-950 px-2 py-0.5 rounded text-[11px] font-mono text-slate-300 border border-white/5">
+          <span className="bg-stadium-950 px-2 py-0.5 rounded text-[11px] font-mono text-ink-700 border border-stadium-750">
             Straight: {match?.stadium?.boundaryDimensions?.straight || 72}m | Square: {match?.stadium?.boundaryDimensions?.square || 67}m
           </span>
 
           {/* Pitch Badge */}
-          <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold border ${
-            match?.stadium?.pitchType === 'Green' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' :
-            match?.stadium?.pitchType === 'Cracked' ? 'bg-red-500/20 text-red-400 border-red-500/30' :
-            match?.stadium?.pitchType === 'Turning' ? 'bg-orange-500/20 text-orange-400 border-orange-500/30' :
-            match?.stadium?.pitchType === 'Flat' ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' :
-            'bg-yellow-500/20 text-yellow-400 border-yellow-500/30'
-          }`}>
+          <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold border ${ match?.stadium?.pitchType === 'Green' ? 'bg-stadium-800 text-emerald-400 border-stadium-700' : match?.stadium?.pitchType === 'Cracked' ? 'bg-red-500/20 text-red-400 border-red-500/30' : match?.stadium?.pitchType === 'Turning' ? 'bg-orange-500/20 text-orange-400 border-orange-500/30' : match?.stadium?.pitchType === 'Flat' ? 'bg-stadium-800 text-amber-300 border-stadium-700' : 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30' }`}>
             PITCH: {match?.stadium?.pitchType || 'Turning'}
           </span>
 
           {/* Weather Badge */}
-          <span className="bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded text-[11px] font-mono font-bold flex items-center gap-1">
+          <span className="bg-stadium-800 text-sky-300 border border-stadium-700 px-2 py-0.5 rounded text-[11px] font-mono font-bold flex items-center gap-1">
             {match?.weather?.condition === 'Overcast' ? <Cloud className="w-3 h-3" /> :
              match?.weather?.condition === 'Rain' ? <Droplets className="w-3 h-3" /> :
              match?.weather?.condition === 'Windy' ? <Wind className="w-3 h-3" /> :
@@ -497,14 +479,14 @@ export const CricketArena = ({
 
           {/* Dew Indicator */}
           {(match?.stadium?.dewConditions?.hasEveningDew || match?.conditions?.isEveningSession) && (
-            <span className="bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded text-[11px] font-mono font-bold flex items-center gap-1">
+            <span className="bg-stadium-800 text-cyan-300 border border-stadium-700 px-2 py-0.5 rounded text-[11px] font-mono font-bold flex items-center gap-1">
               <Droplets className="w-3 h-3" /> DEW ACTIVE (-30% Spin)
             </span>
           )}
 
           {/* Active Multipliers Pill */}
           {match?.conditions && (
-            <span className="bg-stadium-950 px-2.5 py-0.5 rounded text-[10px] font-mono text-slate-400 border border-white/5">
+            <span className="bg-stadium-950 px-2.5 py-0.5 rounded text-[10px] font-mono text-ink-500 border border-stadium-750">
               Swing x{match.conditions.swingMultiplier} • Spin x{match.conditions.spinMultiplier} • Boundary x{match.conditions.boundaryDifficulty}
             </span>
           )}
@@ -515,13 +497,13 @@ export const CricketArena = ({
           {/* TEST FORMAT CONTROLS */}
           {match?.format === 'TEST' && (
             <div className="flex items-center gap-2">
-              <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1">
+              <span className="bg-stadium-800 text-amber-300 border border-stadium-700 px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" /> DAY {match?.testDetails?.day || 1} • {match?.testDetails?.session || 'Morning'}
               </span>
               {!isSpectator && (
                 <button
                   onClick={handleDeclareInnings}
-                  className="bg-amber-600/30 hover:bg-amber-600/50 text-amber-300 border border-amber-500/40 px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
+                  className="bg-amber-600/30 hover:bg-amber-600/50 text-amber-300 border border-stadium-700 px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all"
                 >
                   DECLARE INNINGS
                 </button>
@@ -540,7 +522,7 @@ export const CricketArena = ({
           {/* T20 FORMAT TIMEOUT CONTROLS */}
           {match?.format === 'T20' && (
             <div className="flex items-center gap-2">
-              <span className="bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2.5 py-1 rounded-lg text-xs font-mono font-bold">
+              <span className="bg-stadium-800 text-purple-300 border border-stadium-700 px-2.5 py-1 rounded-lg text-xs font-mono font-bold">
                 {match?.powerplayStage?.stage || 'Powerplay'}
               </span>
               {!isSpectator && (
@@ -555,7 +537,7 @@ export const CricketArena = ({
                   <button
                     onClick={handleCallTimeout}
                     disabled={(match?.tacticalTimeouts?.teamATimeoutsUsed || 0) >= 2}
-                    className="bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 border border-purple-500/40 px-3 py-1 rounded-lg text-xs font-mono font-bold disabled:opacity-40"
+                    className="bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 border border-stadium-700 px-3 py-1 rounded-lg text-xs font-mono font-bold disabled:opacity-40"
                   >
                     TIMEOUT ({2 - (match?.tacticalTimeouts?.teamATimeoutsUsed || 0)}/2)
                   </button>
@@ -567,18 +549,18 @@ export const CricketArena = ({
           {/* ODI FORMAT CONTROLS */}
           {match?.format === 'ODI' && (
             <div className="flex items-center gap-2">
-              <span className="bg-blue-500/20 text-blue-300 border border-blue-500/30 px-2.5 py-1 rounded-lg text-xs font-mono font-bold">
+              <span className="bg-stadium-800 text-blue-300 border border-stadium-700 px-2.5 py-1 rounded-lg text-xs font-mono font-bold">
                 {match?.powerplayStage?.stage || 'Powerplay 1'}
               </span>
               {match?.weather?.isDLSActive ? (
-                <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-lg text-xs font-mono font-bold">
+                <span className="bg-stadium-800 text-amber-300 border border-stadium-700 px-2.5 py-1 rounded-lg text-xs font-mono font-bold">
                   DLS: {match.weather.dlsDetails?.revisedTarget} ({match.weather.dlsDetails?.revisedOvers} ov)
                 </span>
               ) : (
                 !isSpectator && (
                   <button
                     onClick={handleApplyDLS}
-                    className="bg-sky-600/30 hover:bg-sky-600/50 text-sky-300 border border-sky-500/40 px-2.5 py-1 rounded-lg text-[11px] font-mono"
+                    className="bg-sky-600/30 hover:bg-sky-600/50 text-sky-300 border border-stadium-700 px-2.5 py-1 rounded-lg text-[11px] font-mono"
                   >
                     🌧️ RAIN (DLS)
                   </button>
@@ -595,25 +577,25 @@ export const CricketArena = ({
 
         {/* IN-GAME MINI BROADCAST HUD OVERLAY */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-          <div className="bg-stadium-950/85 backdrop-blur-md border border-gold-500/30 rounded-2xl px-4 py-2 flex items-center gap-4 text-xs font-mono">
+          <div className="bg-black/40 border border-gold-500/30 rounded-2xl px-4 py-2 flex items-center gap-4 text-xs font-mono">
             <div>
-              <span className="text-[10px] text-slate-400 block uppercase">STRIKER</span>
+              <span className="text-[10px] text-ink-500 block uppercase">STRIKER</span>
               <strong className="text-gold-400">{match?.currentStriker?.name || 'V. Kohli'}</strong>{' '}
-              <span className="text-white font-bold">{match?.currentStriker?.runs || 0}*</span>
+              <span className="text-ink-900 font-bold">{match?.currentStriker?.runs || 0}*</span>
             </div>
-            <div className="border-l border-white/10 pl-3">
-              <span className="text-[10px] text-slate-400 block uppercase">BOWLER</span>
+            <div className="border-l border-stadium-750 pl-3">
+              <span className="text-[10px] text-ink-500 block uppercase">BOWLER</span>
               <strong className="text-pitch-400">{match?.currentBowler?.name || 'J. Bumrah'}</strong>{' '}
-              <span className="text-white font-bold">{match?.currentBowler?.wickets || 0}-{match?.currentBowler?.runs || 0}</span>
+              <span className="text-ink-900 font-bold">{match?.currentBowler?.wickets || 0}-{match?.currentBowler?.runs || 0}</span>
             </div>
           </div>
 
-          <div className="bg-stadium-950/85 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-2 flex items-center gap-3 text-xs font-mono">
+          <div className="bg-black/40 border border-stadium-750 rounded-2xl px-4 py-2 flex items-center gap-3 text-xs font-mono">
             <div>
-              <span className="text-[10px] text-slate-400 uppercase">SCORE</span>
-              <p className="font-display font-black text-lg text-white">
+              <span className="text-[10px] text-ink-500 uppercase">SCORE</span>
+              <p className="font-display font-black text-lg text-ink-900">
                 {match?.teamA?.score || 0}/{match?.teamA?.wickets || 0}{' '}
-                <span className="text-xs font-mono text-slate-400 font-normal">
+                <span className="text-xs font-mono text-ink-500 font-normal">
                   ({match?.teamA?.overs || 0}/{match?.teamA?.maxOvers || 20} ov)
                 </span>
               </p>
@@ -623,8 +605,8 @@ export const CricketArena = ({
 
         {/* SPECTATOR WATERMARK OVERLAY */}
         {isSpectator && (
-          <div className="absolute bottom-4 left-4 bg-stadium-900/80 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded-xl text-[11px] font-mono text-slate-300 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+          <div className="absolute bottom-4 left-4 bg-stadium-900/80 backdrop-blur-sm border border-stadium-750 px-3 py-1.5 rounded-xl text-[11px] font-mono text-ink-700 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-500" />
             SYNCHRONIZED AUTHORITATIVE BROADCAST FEED
           </div>
         )}
@@ -640,14 +622,14 @@ export const CricketArena = ({
                 <span className="text-xs font-mono font-bold uppercase text-gold-400 flex items-center gap-1.5">
                   <Shield className="w-4 h-4" /> TACTICAL AUTONOMOUS SIMULATION ACTIVE
                 </span>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-ink-500">
                   Deliveries execute automatically guided by your 18-zone field placement, bowler strategies, and batting tempos.
                 </p>
               </div>
               <button
                 onClick={handleExecuteDelivery}
                 disabled={isDelivering || match?.status === 'completed'}
-                className="w-full md:w-auto px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-slate-950 font-display font-bold uppercase text-sm shadow-gold-glow flex items-center justify-center gap-2 disabled:opacity-40"
+                className="w-full md:w-auto px-6 py-3 rounded-xl bg-gold-500 hover:bg-pitch-600 text-white font-display font-bold uppercase text-sm flex items-center justify-center gap-2 disabled:opacity-40"
               >
                 <Zap className="w-4 h-4 fill-current" /> {isDelivering ? 'SIMULATING...' : 'EXECUTE TACTICAL BALL'}
               </button>
@@ -658,16 +640,16 @@ export const CricketArena = ({
               {/* TIMING METER BAR */}
               <div className="bg-stadium-950 border border-stadium-800 p-4 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-slate-400 font-bold uppercase flex items-center gap-1.5">
+                  <span className="text-ink-500 font-bold uppercase flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-gold-400" /> TIMING METER
                   </span>
                   <div className="flex items-center gap-3">
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-ink-500">
                       CURRENT: <strong className={
                         lockedTiming === 'Perfect' ? 'text-gold-400' :
                         lockedTiming === 'Good' ? 'text-cyan-400' :
                         lockedTiming === 'Early' ? 'text-amber-500' :
-                        lockedTiming === 'Late' ? 'text-red-400' : 'text-slate-300'
+                        lockedTiming === 'Late' ? 'text-red-400' : 'text-ink-700'
                       }>
                         {lockedTiming || calculateTimingFromPos(timingPosition).toUpperCase()}
                       </strong>
@@ -675,7 +657,7 @@ export const CricketArena = ({
                     <button
                       onClick={handleLockTiming}
                       disabled={isDelivering}
-                      className="px-3 py-1 rounded-lg text-[10px] font-bold font-mono bg-stadium-800 hover:bg-gold-500 hover:text-slate-950 text-gold-400 transition-all border border-gold-500/30"
+                      className="px-3 py-1 rounded-lg text-[10px] font-bold font-mono bg-stadium-800 hover:bg-pitch-500 hover:text-white text-pitch-500 transition-all border border-stadium-700"
                     >
                       {lockedTiming ? 'UNLOCK / RESUME' : 'LOCK TIMING'}
                     </button>
@@ -683,21 +665,21 @@ export const CricketArena = ({
                 </div>
 
                 {/* Meter Graphic */}
-                <div className="relative h-6 rounded-xl overflow-hidden bg-stadium-900 border border-white/10 flex">
+                <div className="relative h-6 rounded-xl overflow-hidden bg-stadium-900 border border-stadium-750 flex">
                   {/* Early Zone (0-25%) */}
-                  <div className="w-[25%] bg-amber-950/60 flex items-center justify-center text-[9px] font-mono text-amber-500/70 border-r border-white/5">
+                  <div className="w-[25%] bg-amber-950/60 flex items-center justify-center text-[9px] font-mono text-amber-500/70 border-r border-stadium-750">
                     EARLY
                   </div>
                   {/* Good Zone (25-42%) */}
-                  <div className="w-[17%] bg-cyan-950/60 flex items-center justify-center text-[9px] font-mono text-cyan-400/70 border-r border-white/5">
+                  <div className="w-[17%] bg-cyan-950/60 flex items-center justify-center text-[9px] font-mono text-cyan-400/70 border-r border-stadium-750">
                     GOOD
                   </div>
                   {/* Perfect Sweet Spot (42-58%) */}
-                  <div className="w-[16%] bg-gold-950/80 flex items-center justify-center text-[9px] font-mono font-bold text-gold-400 border-r border-white/5 shadow-gold-glow">
+                  <div className="w-[16%] bg-gold-950/80 flex items-center justify-center text-[9px] font-mono font-bold text-gold-400 border-r border-stadium-750">
                     PERFECT ★
                   </div>
                   {/* Good Zone (58-75%) */}
-                  <div className="w-[17%] bg-cyan-950/60 flex items-center justify-center text-[9px] font-mono text-cyan-400/70 border-r border-white/5">
+                  <div className="w-[17%] bg-cyan-950/60 flex items-center justify-center text-[9px] font-mono text-cyan-400/70 border-r border-stadium-750">
                     GOOD
                   </div>
                   {/* Late Zone (75-100%) */}
@@ -721,14 +703,14 @@ export const CricketArena = ({
                     <span className="text-xs font-display font-bold uppercase text-gold-400 flex items-center gap-1.5">
                       <Flame className="w-3.5 h-3.5" /> BATTER STANCE & SHOT
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[10px] font-mono text-ink-500">
                       OVR {match?.currentStriker?.ovr || 115}
                     </span>
                   </div>
 
                   {/* Shot Selection */}
                   <div>
-                    <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1.5">
+                    <label className="text-[10px] font-mono text-ink-500 uppercase block mb-1.5">
                       SHOT TYPE
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -736,11 +718,7 @@ export const CricketArena = ({
                         <button
                           key={shot}
                           onClick={() => setSelectedShot(shot)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${
-                            selectedShot === shot
-                              ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                              : 'bg-stadium-900 border border-white/10 text-slate-300 hover:text-white'
-                          }`}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${ selectedShot === shot ? 'bg-gold-500 text-ink-900' : 'bg-stadium-900 border border-stadium-750 text-ink-700 hover:text-ink-900' }`}
                         >
                           {shot}
                         </button>
@@ -750,7 +728,7 @@ export const CricketArena = ({
 
                   {/* Direction Selection */}
                   <div>
-                    <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1.5">
+                    <label className="text-[10px] font-mono text-ink-500 uppercase block mb-1.5">
                       DIRECTION TARGET
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -758,11 +736,7 @@ export const CricketArena = ({
                         <button
                           key={dir}
                           onClick={() => setSelectedDirection(dir)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${
-                            selectedDirection === dir
-                              ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                              : 'bg-stadium-900 border border-white/10 text-slate-300 hover:text-white'
-                          }`}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${ selectedDirection === dir ? 'bg-gold-500 text-ink-900' : 'bg-stadium-900 border border-stadium-750 text-ink-700 hover:text-ink-900' }`}
                         >
                           {dir}
                         </button>
@@ -772,37 +746,25 @@ export const CricketArena = ({
 
                   {/* Running between wickets selection */}
                   <div>
-                    <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1.5">
+                    <label className="text-[10px] font-mono text-ink-500 uppercase block mb-1.5">
                       RUNNING INTENT
                     </label>
                     <div className="grid grid-cols-3 gap-2">
                       <button
                         onClick={() => setRunsChoice(0)}
-                        className={`py-1.5 rounded-lg text-[11px] font-mono font-bold ${
-                          runsChoice === 0
-                            ? 'bg-slate-700 text-white border border-white/30'
-                            : 'bg-stadium-900 text-slate-400 border border-white/5'
-                        }`}
+                        className={`py-1.5 rounded-lg text-[11px] font-mono font-bold ${ runsChoice === 0 ? 'bg-slate-700 text-ink-900 border border-stadium-750' : 'bg-stadium-900 text-ink-500 border border-stadium-750' }`}
                       >
                         HOLD CREASE
                       </button>
                       <button
                         onClick={() => setRunsChoice(1)}
-                        className={`py-1.5 rounded-lg text-[11px] font-mono font-bold ${
-                          runsChoice === 1
-                            ? 'bg-pitch-500 text-slate-950 font-bold'
-                            : 'bg-stadium-900 text-slate-400 border border-white/5'
-                        }`}
+                        className={`py-1.5 rounded-lg text-[11px] font-mono font-bold ${ runsChoice === 1 ? 'bg-pitch-500 text-ink-900 font-bold' : 'bg-stadium-900 text-ink-500 border border-stadium-750' }`}
                       >
                         RUN (1)
                       </button>
                       <button
                         onClick={() => setRunsChoice(2)}
-                        className={`py-1.5 rounded-lg text-[11px] font-mono font-bold ${
-                          runsChoice === 2
-                            ? 'bg-amber-500 text-slate-950 font-bold'
-                            : 'bg-stadium-900 text-slate-400 border border-white/5'
-                        }`}
+                        className={`py-1.5 rounded-lg text-[11px] font-mono font-bold ${ runsChoice === 2 ? 'bg-pitch-500 text-ink-900 font-bold' : 'bg-stadium-900 text-ink-500 border border-stadium-750' }`}
                       >
                         PUSH FOR 2! ⚡
                       </button>
@@ -816,14 +778,14 @@ export const CricketArena = ({
                     <span className="text-xs font-display font-bold uppercase text-pitch-400 flex items-center gap-1.5">
                       <Target className="w-3.5 h-3.5" /> BOWLER LINE & LENGTH
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[10px] font-mono text-ink-500">
                       OVR {match?.currentBowler?.ovr || 118}
                     </span>
                   </div>
 
                   {/* Bowling Line */}
                   <div>
-                    <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1.5">
+                    <label className="text-[10px] font-mono text-ink-500 uppercase block mb-1.5">
                       LINE
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -831,11 +793,7 @@ export const CricketArena = ({
                         <button
                           key={line}
                           onClick={() => setSelectedLine(line)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${
-                            selectedLine === line
-                              ? 'bg-pitch-500 text-slate-950 shadow-pitch-glow'
-                              : 'bg-stadium-900 border border-white/10 text-slate-300 hover:text-white'
-                          }`}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${ selectedLine === line ? 'bg-pitch-500 text-ink-900' : 'bg-stadium-900 border border-stadium-750 text-ink-700 hover:text-ink-900' }`}
                         >
                           {line}
                         </button>
@@ -845,7 +803,7 @@ export const CricketArena = ({
 
                   {/* Bowling Length */}
                   <div>
-                    <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1.5">
+                    <label className="text-[10px] font-mono text-ink-500 uppercase block mb-1.5">
                       LENGTH
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -853,11 +811,7 @@ export const CricketArena = ({
                         <button
                           key={len}
                           onClick={() => setSelectedLength(len)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${
-                            selectedLength === len
-                              ? 'bg-pitch-500 text-slate-950 shadow-pitch-glow'
-                              : 'bg-stadium-900 border border-white/10 text-slate-300 hover:text-white'
-                          }`}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${ selectedLength === len ? 'bg-pitch-500 text-ink-900' : 'bg-stadium-900 border border-stadium-750 text-ink-700 hover:text-ink-900' }`}
                         >
                           {len}
                         </button>
@@ -867,7 +821,7 @@ export const CricketArena = ({
 
                   {/* Bowling Variation */}
                   <div>
-                    <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1.5">
+                    <label className="text-[10px] font-mono text-ink-500 uppercase block mb-1.5">
                       DELIVERY VARIATION
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -875,11 +829,7 @@ export const CricketArena = ({
                         <button
                           key={v}
                           onClick={() => setSelectedVariation(v)}
-                          className={`px-2 py-1 rounded-lg text-[10px] font-mono font-bold transition-all ${
-                            selectedVariation === v
-                              ? 'bg-purple-500 text-white shadow-md'
-                              : 'bg-stadium-900 border border-white/10 text-slate-300 hover:text-white'
-                          }`}
+                          className={`px-2 py-1 rounded-lg text-[10px] font-mono font-bold transition-colors ${ selectedVariation === v ? 'bg-pitch-500 text-white' : 'bg-white border border-stadium-700 text-ink-700 hover:border-pitch-500' }`}
                         >
                           {v}
                         </button>
@@ -894,7 +844,7 @@ export const CricketArena = ({
                 <button
                   onClick={handleExecuteDelivery}
                   disabled={isDelivering || match?.status === 'completed'}
-                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-slate-950 font-display font-black uppercase text-base tracking-wide shadow-gold-glow flex items-center justify-center gap-2 transition-transform active:scale-[0.99] disabled:opacity-40"
+                  className="w-full py-4 rounded-2xl bg-pitch-500 hover:bg-pitch-600 text-white font-display font-black uppercase text-base tracking-wide flex items-center justify-center gap-2 transition-transform active:scale-[0.99] disabled:opacity-40"
                 >
                   <Zap className="w-5 h-5 fill-current" />
                   {isDelivering ? 'DELIVERY IN PROGRESS...' : 'PLAY DELIVERY (BOWL & HIT)'}

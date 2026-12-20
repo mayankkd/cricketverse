@@ -50,20 +50,20 @@ export default function PitchMap({ deliveries = [], pitchType = 'Turning' }) {
   };
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl backdrop-blur-md">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-amber-500/10 rounded-lg border border-amber-500/20 text-amber-400">
+          <div className="p-2 bg-stadium-800 rounded-lg border border-stadium-700 text-amber-400">
             <Crosshair className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-white text-base tracking-wide flex items-center gap-2">
+            <h3 className="font-bold text-ink-900 text-base tracking-wide flex items-center gap-2">
               Pitch Map
-              <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-stadium-800 text-amber-300 font-mono">
                 {pitchType} Surface
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Delivery line & length impact coordinates</p>
+            <p className="text-xs text-ink-500">Delivery line & length impact coordinates</p>
           </div>
         </div>
 
@@ -73,7 +73,7 @@ export default function PitchMap({ deliveries = [], pitchType = 'Turning' }) {
             <select
               value={selectedBowler}
               onChange={(e) => setSelectedBowler(e.target.value)}
-              className="bg-slate-800 text-xs text-slate-200 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500"
+              className="bg-slate-800 text-xs text-ink-900 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500"
             >
               <option value="ALL">All Bowlers</option>
               {bowlers.map(b => (
@@ -85,7 +85,7 @@ export default function PitchMap({ deliveries = [], pitchType = 'Turning' }) {
           <select
             value={selectedLength}
             onChange={(e) => setSelectedLength(e.target.value)}
-            className="bg-slate-800 text-xs text-slate-200 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500"
+            className="bg-slate-800 text-xs text-ink-900 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500"
           >
             <option value="ALL">All Lengths</option>
             <option value="Yorker">Yorker</option>
@@ -175,15 +175,15 @@ export default function PitchMap({ deliveries = [], pitchType = 'Turning' }) {
 
         {/* Hover Tooltip */}
         {hoveredDelivery && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-950/95 border border-slate-700 px-3.5 py-2 rounded-xl shadow-xl text-xs backdrop-blur-md pointer-events-none z-20 min-w-[190px] text-center">
-            <div className="font-bold text-white border-b border-slate-800 pb-1 mb-1">
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-950/95 border border-slate-700 px-3.5 py-2 rounded-xl shadow-xl text-xs pointer-events-none z-20 min-w-[190px] text-center">
+            <div className="font-bold text-ink-900 border-b border-slate-800 pb-1 mb-1">
               {hoveredDelivery.bowler?.name || 'Bowler'}
             </div>
             <div className="text-[11px] text-amber-300 font-semibold">
               {hoveredDelivery.pitchLength || 'Good Length'} • {hoveredDelivery.pitchLine || 'Off Stump'}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              Result: <span className="text-white font-medium">{hoveredDelivery.badge || `${hoveredDelivery.runs} runs`}</span>
+            <div className="text-[11px] text-ink-500 mt-0.5">
+              Result: <span className="text-ink-900 font-medium">{hoveredDelivery.badge || `${hoveredDelivery.runs} runs`}</span>
             </div>
           </div>
         )}
@@ -193,19 +193,19 @@ export default function PitchMap({ deliveries = [], pitchType = 'Turning' }) {
       <div className="flex flex-wrap items-center justify-center gap-3 mt-3 pt-3 border-t border-slate-800 text-xs">
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-          <span className="text-slate-300">Wicket</span>
+          <span className="text-ink-700">Wicket</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span className="text-slate-300">Four</span>
+          <span className="text-ink-700">Four</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
-          <span className="text-slate-300">Six</span>
+          <span className="text-ink-700">Six</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-          <span className="text-slate-300">Dot Ball</span>
+          <span className="text-ink-700">Dot Ball</span>
         </div>
       </div>
     </div>

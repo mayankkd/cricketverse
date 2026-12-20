@@ -84,7 +84,7 @@ export const StadiumSelectorModal = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/85 backdrop-blur-md">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -98,10 +98,10 @@ export const StadiumSelectorModal = ({
                 <Shield className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-display text-xl font-black uppercase text-white tracking-wide">
+                <h2 className="font-display text-xl font-black uppercase text-ink-900 tracking-wide">
                   HOST STADIUM SELECTION
                 </h2>
-                <p className="text-xs font-mono text-slate-400">
+                <p className="text-xs font-mono text-ink-500">
                   {isHost
                     ? 'SELECT 1 ICONIC GROUND FOR THE MATCH • REAL PITCH & BOUNDARY EFFECTS'
                     : 'VIEWING HOST-SELECTED GROUND (HOST PERMISSION REQUIRED TO CHANGE)'}
@@ -113,7 +113,7 @@ export const StadiumSelectorModal = ({
                 sound.playClick();
                 onClose();
               }}
-              className="p-2 text-slate-400 hover:text-white hover:bg-stadium-800 rounded-xl transition-colors"
+              className="p-2 text-ink-500 hover:text-ink-900 hover:bg-stadium-800 rounded-xl transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -123,7 +123,7 @@ export const StadiumSelectorModal = ({
           <div className="p-6 overflow-y-auto space-y-6">
             {/* Live Preview of Selected Stadium */}
             {selectedStadium && (
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-stadium-950 via-stadium-900 to-amber-950/40 border border-gold-500/40 flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-white border border-gold-500/40 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <div className="w-20 h-14 rounded-xl overflow-hidden bg-stadium-800 flex-shrink-0">
                     <img
@@ -136,10 +136,10 @@ export const StadiumSelectorModal = ({
                     <span className="text-[10px] font-mono text-gold-400 font-bold uppercase tracking-wider block">
                       PREVIEW SELECTED VENUE
                     </span>
-                    <h3 className="font-display font-black text-lg uppercase text-white">
+                    <h3 className="font-display font-black text-lg uppercase text-ink-900">
                       {selectedStadium.fullName || selectedStadium.name}
                     </h3>
-                    <p className="text-xs text-slate-300">
+                    <p className="text-xs text-ink-700">
                       {selectedStadium.city}, {selectedStadium.country} • {selectedStadium.pitchType} Pitch • Pace: {selectedStadium.paceSupport}% • Spin: {selectedStadium.spinSupport}%
                     </p>
                   </div>
@@ -149,13 +149,13 @@ export const StadiumSelectorModal = ({
                   <button
                     onClick={handleConfirm}
                     disabled={saving}
-                    className="w-full md:w-auto px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider shadow-gold-glow flex items-center justify-center gap-2 transition-transform active:scale-95 disabled:opacity-50"
+                    className="w-full md:w-auto px-6 py-3 rounded-xl bg-gold-500 hover:bg-pitch-600 text-white font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-transform active:scale-95 disabled:opacity-50"
                   >
                     <Check className="w-4 h-4" />
                     {saving ? 'CONFIRMING...' : 'CONFIRM STADIUM SELECTION'}
                   </button>
                 ) : (
-                  <span className="text-xs font-mono text-slate-400 bg-stadium-950 px-3 py-1.5 rounded-lg border border-stadium-800">
+                  <span className="text-xs font-mono text-ink-500 bg-stadium-950 px-3 py-1.5 rounded-lg border border-stadium-800">
                     Host decides stadium
                   </span>
                 )}

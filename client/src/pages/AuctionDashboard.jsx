@@ -636,13 +636,13 @@ export const AuctionDashboard = () => {
   if (isLoadingRoom) {
     return (
       <div className="min-h-screen bg-stadium-950 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-16 h-16 rounded-3xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4 shadow-gold-glow animate-pulse">
+        <div className="w-16 h-16 rounded-3xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4 animate-pulse">
           <Gavel className="w-8 h-8 animate-bounce" />
         </div>
-        <h2 className="font-display font-black text-2xl uppercase tracking-wider text-white">
+        <h2 className="font-display font-black text-2xl uppercase tracking-wider text-ink-900">
           ENTERING THE HAMMER ARENA
         </h2>
-        <p className="text-xs font-mono text-slate-400 mt-2">
+        <p className="text-xs font-mono text-ink-500 mt-2">
           Synchronizing room <span className="text-gold-400 font-bold">{roomCode}</span> with authoritative MongoDB ledger...
         </p>
       </div>
@@ -657,22 +657,22 @@ export const AuctionDashboard = () => {
           <div className="w-14 h-14 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 mx-auto">
             <ShieldAlert className="w-7 h-7" />
           </div>
-          <h1 className="font-display font-black text-2xl uppercase text-white tracking-wide">
+          <h1 className="font-display font-black text-2xl uppercase text-ink-900 tracking-wide">
             ROOM NOT AVAILABLE
           </h1>
-          <p className="text-xs text-slate-400 font-mono leading-relaxed">
+          <p className="text-xs text-ink-500 font-mono leading-relaxed">
             {roomError}
           </p>
           <div className="flex gap-2 justify-center pt-2">
             <button
               onClick={() => window.location.reload()}
-              className="bg-gold-500 hover:bg-gold-400 text-slate-950 font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-transform active:scale-95 shadow-gold-glow"
+              className="bg-gold-500 hover:bg-pitch-600 text-white font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-transform active:scale-95"
             >
               <RefreshCw className="w-4 h-4" /> RETRY
             </button>
             <button
               onClick={() => window.location.href = '/'}
-              className="bg-stadium-950 hover:bg-stadium-850 text-slate-300 font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl border border-stadium-700 flex items-center gap-1.5"
+              className="bg-stadium-950 hover:bg-stadium-850 text-ink-700 font-display uppercase font-bold text-xs px-4 py-2.5 rounded-xl border border-stadium-700 flex items-center gap-1.5"
             >
               <Home className="w-4 h-4" /> HOME
             </button>
@@ -690,28 +690,28 @@ export const AuctionDashboard = () => {
 
     return (
       <div className="max-w-4xl mx-auto px-4 py-12 space-y-6">
-        <div className="bg-gradient-to-r from-stadium-950 via-stadium-900 to-amber-950/40 border border-gold-500/40 p-8 rounded-3xl shadow-2xl text-center space-y-4">
-          <div className="w-16 h-16 rounded-3xl bg-gold-500/10 border border-gold-500/40 flex items-center justify-center text-gold-400 mx-auto shadow-gold-glow">
+        <div className="bg-white border border-gold-500/40 p-8 rounded-3xl shadow-2xl text-center space-y-4">
+          <div className="w-16 h-16 rounded-3xl bg-gold-500/10 border border-gold-500/40 flex items-center justify-center text-gold-400 mx-auto">
             <Gavel className="w-8 h-8" />
           </div>
           <div>
             <span className="bg-gold-500/20 text-gold-300 border border-gold-500/40 font-mono text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
               AUCTION WAITING ROOM
             </span>
-            <h1 className="font-display font-black text-3xl sm:text-4xl uppercase text-white tracking-wide mt-3">
+            <h1 className="font-display font-black text-3xl sm:text-4xl uppercase text-ink-900 tracking-wide mt-3">
               {roomData.name || 'CRICKETVERSE ARENA'}
             </h1>
-            <p className="text-xs font-mono text-slate-400 mt-1">
-              ROOM CODE: <strong className="text-gold-400">{roomCode}</strong> • FORMAT: <strong className="text-white">{roomData.format}</strong> ({formatPurse} PTS PURSE)
+            <p className="text-xs font-mono text-ink-500 mt-1">
+              ROOM CODE: <strong className="text-gold-400">{roomCode}</strong> • FORMAT: <strong className="text-ink-900">{roomData.format}</strong> ({formatPurse} PTS PURSE)
             </p>
           </div>
 
-          <div className="bg-stadium-950/80 border border-white/10 rounded-2xl p-4 max-w-md mx-auto">
+          <div className="bg-stadium-950 border border-stadium-750 rounded-2xl p-4 max-w-md mx-auto">
             <div className="flex items-center justify-between text-xs font-mono mb-2">
-              <span className="text-slate-400">ACTIVE PLAYERS</span>
+              <span className="text-ink-500">ACTIVE PLAYERS</span>
               <span className="text-gold-400 font-bold">{activeCount} / {roomData.maxPlayers || 6}</span>
             </div>
-            <div className="w-full bg-stadium-900 h-2.5 rounded-full overflow-hidden border border-white/5">
+            <div className="w-full bg-stadium-900 h-2.5 rounded-full overflow-hidden border border-stadium-750">
               <div
                 className="bg-gold-500 h-full rounded-full transition-all"
                 style={{ width: `${Math.min(100, (activeCount / (roomData.maxPlayers || 6)) * 100)}%` }}
@@ -730,7 +730,7 @@ export const AuctionDashboard = () => {
               <button
                 onClick={handleStartAuction}
                 disabled={!canStart}
-                className="bg-gold-500 hover:bg-gold-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-display uppercase font-black text-sm px-6 py-3.5 rounded-xl shadow-gold-glow transition-transform active:scale-95 flex items-center gap-2"
+                className="bg-gold-500 hover:bg-pitch-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display uppercase font-black text-sm px-6 py-3.5 rounded-xl transition-transform active:scale-95 flex items-center gap-2"
               >
                 <Gavel className="w-5 h-5 fill-current" /> START AUCTION NOW
               </button>
@@ -742,7 +742,7 @@ export const AuctionDashboard = () => {
             )}
             <button
               onClick={() => window.location.href = `/lobby?room=${roomCode}`}
-              className="bg-stadium-950 hover:bg-stadium-850 text-slate-300 font-display uppercase font-bold text-xs px-5 py-3.5 rounded-xl border border-white/10"
+              className="bg-stadium-950 hover:bg-stadium-850 text-ink-700 font-display uppercase font-bold text-xs px-5 py-3.5 rounded-xl border border-stadium-750"
             >
               GO TO LOBBY
             </button>
@@ -751,28 +751,24 @@ export const AuctionDashboard = () => {
 
         {/* Participants Dugout */}
         <div className="bg-stadium-900 border border-stadium-800 rounded-3xl p-6">
-          <h3 className="font-display font-bold uppercase text-white text-sm mb-4">
+          <h3 className="font-display font-bold uppercase text-ink-900 text-sm mb-4">
             CONNECTED MANAGERS & SPECTATORS ({roomData.participants?.length || 0})
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             {(roomData.participants || []).map((p) => (
               <div
                 key={p.userId}
-                className="bg-stadium-950 border border-white/5 p-3 rounded-xl flex items-center justify-between"
+                className="bg-stadium-950 border border-stadium-750 p-3 rounded-xl flex items-center justify-between"
               >
                 <div>
-                  <span className="font-display font-bold text-xs text-white block">
+                  <span className="font-display font-bold text-xs text-ink-900 block">
                     {p.teamName || `${p.username}'s XI`}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-[10px] font-mono text-ink-500">
                     @{p.username} {p.isHost && '(Host)'}
                   </span>
                 </div>
-                <span className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded border ${
-                  p.role === 'player'
-                    ? 'bg-pitch-500/20 text-pitch-300 border-pitch-500/40'
-                    : 'bg-electric-500/20 text-electric-300 border-electric-500/40'
-                }`}>
+                <span className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded border ${ p.role === 'player' ? 'bg-pitch-500/20 text-pitch-300 border-pitch-500/40' : 'bg-electric-500/20 text-electric-300 border-electric-500/40' }`}>
                   {p.role}
                 </span>
               </div>
@@ -792,11 +788,11 @@ export const AuctionDashboard = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.1 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-red-950/90 backdrop-blur-xl pointer-events-none"
+            className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-red-950/90 pointer-events-none"
           >
             <div className="text-center space-y-3 max-w-lg">
               <ShieldAlert className="w-20 h-20 text-red-400 mx-auto animate-bounce" />
-              <h2 className="font-display font-black text-4xl sm:text-5xl uppercase tracking-wider text-white">
+              <h2 className="font-display font-black text-4xl sm:text-5xl uppercase tracking-wider text-ink-900">
                 {dramaticOverlay.title}
               </h2>
               <p className="font-mono text-sm text-red-200">
@@ -823,7 +819,7 @@ export const AuctionDashboard = () => {
       )}
 
       {/* Auction Stage Header */}
-      <div className="bg-gradient-to-r from-stadium-950 via-stadium-900 to-amber-950/40 border border-gold-500/40 p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white border border-gold-500/40 p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-2 flex-wrap">
             <span className="flex items-center gap-1.5 bg-red-600 text-white font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider animate-pulse">
@@ -832,7 +828,7 @@ export const AuctionDashboard = () => {
             <span className="bg-gold-500/10 border border-gold-500/30 text-xs font-mono text-gold-400 font-bold px-2 py-0.5 rounded">
               FORMAT: {roomData?.format || 'T20'} ({formatPurse} PTS PURSE)
             </span>
-            <span className="bg-stadium-850 text-xs font-mono text-slate-300 font-bold px-2 py-0.5 rounded">
+            <span className="bg-stadium-850 text-xs font-mono text-ink-700 font-bold px-2 py-0.5 rounded">
               ROOM: {roomCode}
             </span>
             {auctionState?.unsoldRoundActive && (
@@ -842,10 +838,10 @@ export const AuctionDashboard = () => {
             )}
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-white tracking-wide">
+          <h1 className="font-display text-3xl sm:text-4xl font-black uppercase text-ink-900 tracking-wide">
             THE HAMMER ARENA
           </h1>
-          <p className="text-xs font-mono text-slate-400 mt-1">
+          <p className="text-xs font-mono text-ink-500 mt-1">
             ALL CARDS START AT EXACTLY 1 POINT • 1 CRICKETER ONLY ONCE PER AUCTION • 2 T2 VETO TOKENS
           </p>
         </div>
@@ -858,7 +854,7 @@ export const AuctionDashboard = () => {
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono text-slate-400 uppercase block font-bold">
+              <span className="text-[10px] font-mono text-ink-500 uppercase block font-bold">
                 T2 VETO TOKENS
               </span>
               <span className="font-display font-black text-xl text-red-400">
@@ -868,12 +864,12 @@ export const AuctionDashboard = () => {
           </div>
 
           {/* Remaining Purse Card */}
-          <div className="bg-stadium-950 p-4 rounded-2xl border border-gold-500/40 shadow-gold-glow flex items-center gap-3">
+          <div className="bg-stadium-950 p-4 rounded-2xl border border-gold-500/40 flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/40 flex items-center justify-center text-gold-400">
               <Coins className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono text-slate-400 uppercase block font-bold">
+              <span className="text-[10px] font-mono text-ink-500 uppercase block font-bold">
                 REMAINING PURSE
               </span>
               <span className="font-display font-black text-2xl text-gold-300">
@@ -891,7 +887,7 @@ export const AuctionDashboard = () => {
             <Sparkles className="w-4 h-4 text-pitch-400" />
             AUTOMATIC RANDOM NOMINATION
           </span>
-          <span className="text-xs font-mono text-slate-400 bg-stadium-950 px-3 py-1.5 rounded-xl border border-white/5">
+          <span className="text-xs font-mono text-ink-500 bg-stadium-950 px-3 py-1.5 rounded-xl border border-stadium-750">
             Queue Lot: <strong className="text-gold-400">{(auctionState?.queueIndex !== undefined ? auctionState.queueIndex + 1 : 1)}</strong>
             {auctionState?.auctionQueueLength ? ` of ${auctionState.auctionQueueLength}` : ''}
           </span>
@@ -900,7 +896,7 @@ export const AuctionDashboard = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setReplayModalOpen(true)}
-            className="bg-stadium-950 hover:bg-stadium-850 border border-white/10 text-slate-300 hover:text-white font-mono text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 transition-colors"
+            className="bg-stadium-950 hover:bg-stadium-850 border border-stadium-750 text-ink-700 hover:text-ink-900 font-mono text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 transition-colors"
           >
             <History className="w-3.5 h-3.5 text-gold-400" /> REPLAY & LOGS
           </button>
@@ -921,7 +917,7 @@ export const AuctionDashboard = () => {
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="bg-gradient-to-r from-gold-950 via-stadium-950 to-amber-950 border-2 border-gold-400 p-5 rounded-3xl shadow-gold-glow flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden"
+            className="bg-gradient-to-r from-gold-950 via-stadium-950 to-amber-950 border-2 border-gold-400 p-5 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden"
           >
             <div className="flex items-center gap-4">
               <div className="relative w-16 h-20 rounded-xl overflow-hidden border-2 border-gold-400 bg-stadium-900 flex-shrink-0 shadow-lg">
@@ -942,23 +938,23 @@ export const AuctionDashboard = () => {
                 <span className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-gold-400">
                   <Gavel className="w-3.5 h-3.5 text-gold-400" /> OFFICIAL SALE ANNOUNCEMENT: SOLD!
                 </span>
-                <h2 className="font-display font-black text-2xl text-white uppercase tracking-tight">
+                <h2 className="font-display font-black text-2xl text-ink-900 uppercase tracking-tight">
                   {soldAnnouncement.playerName}
                 </h2>
-                <p className="text-xs font-mono text-slate-300 mt-0.5">
+                <p className="text-xs font-mono text-ink-700 mt-0.5">
                   Role: <strong className="text-pitch-400">{soldAnnouncement.role}</strong> • Variant: <strong className="text-gold-400">{soldAnnouncement.cardVariant}</strong>
                 </p>
               </div>
             </div>
 
             <div className="flex flex-col md:items-end text-center md:text-right bg-stadium-900/80 border border-gold-500/30 px-5 py-3 rounded-2xl">
-              <span className="text-[10px] font-mono text-slate-400 uppercase font-bold tracking-wider">
+              <span className="text-[10px] font-mono text-ink-500 uppercase font-bold tracking-wider">
                 PURCHASED BY FRANCHISE
               </span>
-              <span className="font-display font-black text-lg text-white">
+              <span className="font-display font-black text-lg text-ink-900">
                 {soldAnnouncement.buyerTeam}
               </span>
-              <span className="text-xs font-mono text-slate-400">
+              <span className="text-xs font-mono text-ink-500">
                 Manager: <strong className="text-pitch-300">{soldAnnouncement.buyerUsername}</strong>
               </span>
               <div className="mt-1.5 font-display font-black text-xl text-gold-400">
@@ -974,7 +970,7 @@ export const AuctionDashboard = () => {
         {/* Left: Player Stage & FUT Card (1 Col) */}
         <div className="flex flex-col items-center justify-center bg-stadium-900 border border-stadium-800 p-6 rounded-3xl relative">
           <div className="w-full flex items-center justify-between mb-4">
-            <span className="text-xs font-mono text-slate-400 uppercase font-bold">
+            <span className="text-xs font-mono text-ink-500 uppercase font-bold">
               CURRENT GAVEL LOT
             </span>
             <span className="text-xs font-mono text-pitch-400 font-bold bg-pitch-500/10 px-2 py-0.5 rounded">
@@ -997,12 +993,12 @@ export const AuctionDashboard = () => {
               )}
 
               {isSold && (
-                <div className="absolute inset-0 z-20 bg-stadium-950/80 backdrop-blur-sm rounded-3xl flex flex-col items-center justify-center p-4 text-center border-2 border-gold-400">
+                <div className="absolute inset-0 z-20 bg-black/40 rounded-3xl flex flex-col items-center justify-center p-4 text-center border-2 border-gold-400">
                   <Gavel className="w-14 h-14 text-gold-400 mb-2" />
                   <span className="font-display font-black text-2xl text-gold-400 uppercase">
                     HAMMER DOWN: SOLD!
                   </span>
-                  <span className="text-xs font-mono text-white mt-1">
+                  <span className="text-xs font-mono text-ink-900 mt-1">
                     Won by {highestBidder} for {currentBid} pts
                   </span>
                 </div>
@@ -1028,18 +1024,18 @@ export const AuctionDashboard = () => {
               />
 
               {/* Batting and Bowling Styles Info Display */}
-              <div className="mt-3 w-full bg-stadium-950/90 border border-white/10 rounded-xl p-2.5 text-center text-xs font-mono text-slate-300 shadow-inner">
+              <div className="mt-3 w-full bg-stadium-950 border border-stadium-750 rounded-xl p-2.5 text-center text-xs font-mono text-ink-700 shadow-inner">
                 <div className="flex items-center justify-around">
-                  <span>🏏 <strong className="text-white">Bat:</strong> {currentLot.battingStyle || 'Right-hand bat'}</span>
+                  <span>🏏 <strong className="text-ink-900">Bat:</strong> {currentLot.battingStyle || 'Right-hand bat'}</span>
                   <span className="text-slate-600">•</span>
-                  <span>⚡ <strong className="text-white">Bowl:</strong> {currentLot.bowlingStyle || 'Right-arm medium fast'}</span>
+                  <span>⚡ <strong className="text-ink-900">Bowl:</strong> {currentLot.bowlingStyle || 'Right-arm medium fast'}</span>
                 </div>
               </div>
             </div>
           ) : (
             <div className="w-full h-80 flex flex-col items-center justify-center border-2 border-dashed border-stadium-800 rounded-2xl text-center p-6 text-slate-500">
               <Gavel className="w-12 h-12 text-slate-700 mb-3 animate-pulse" />
-              <p className="font-display font-bold uppercase text-slate-400 text-sm">
+              <p className="font-display font-bold uppercase text-ink-500 text-sm">
                 Preparing Auction Lot
               </p>
               <p className="text-xs font-mono mt-1">
@@ -1062,16 +1058,16 @@ export const AuctionDashboard = () => {
 
           {/* Auction Completed Banner */}
           {(auctionState?.status === 'completed' || auctionState?.stage === 'AUCTION_COMPLETED') && (
-            <div className="mt-4 w-full text-center p-4 rounded-xl bg-gold-950/60 border border-gold-500/50 shadow-gold-glow">
+            <div className="mt-4 w-full text-center p-4 rounded-xl bg-gold-950/60 border border-gold-500/50">
               <span className="font-display font-black text-sm text-gold-300 uppercase block mb-1">
                 🏆 AUCTION COMPLETED
               </span>
-              <p className="text-[11px] font-mono text-slate-300 mb-3">
+              <p className="text-[11px] font-mono text-ink-700 mb-3">
                 All franchise rosters are finalized. Head over to squad management to configure your Playing XI!
               </p>
               <button
                 onClick={() => window.location.href = `/teams?room=${roomCode}`}
-                className="w-full bg-gold-500 hover:bg-gold-400 text-slate-950 font-display font-bold uppercase text-xs py-2.5 rounded-lg shadow-gold-glow transition-transform active:scale-95"
+                className="w-full bg-gold-500 hover:bg-pitch-600 text-white font-display font-bold uppercase text-xs py-2.5 rounded-lg transition-transform active:scale-95"
               >
                 PROCEED TO SQUAD MANAGEMENT
               </button>
@@ -1082,8 +1078,8 @@ export const AuctionDashboard = () => {
         {/* Middle: Live Bid Control Console & T2 Veto (1 Col) */}
         <div className="bg-stadium-900 border border-gold-500/30 p-6 rounded-3xl space-y-6 shadow-xl">
           {/* Hammer Countdown Clock */}
-          <div className="bg-stadium-950 p-4 rounded-2xl border border-white/5 text-center">
-            <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+          <div className="bg-stadium-950 p-4 rounded-2xl border border-stadium-750 text-center">
+            <div className="flex items-center justify-between text-xs font-mono text-ink-500 mb-2">
               <span className="flex items-center gap-1.5 font-bold uppercase text-red-400">
                 <Clock className="w-4 h-4" /> HAMMER CLOCK
               </span>
@@ -1091,33 +1087,31 @@ export const AuctionDashboard = () => {
             </div>
 
             {/* Countdown Bar */}
-            <div className="w-full bg-stadium-900 h-3 rounded-full overflow-hidden border border-white/5">
+            <div className="w-full bg-stadium-900 h-3 rounded-full overflow-hidden border border-stadium-750">
               <motion.div
-                className={`h-full rounded-full transition-all duration-300 ${
-                  timeLeft <= 5 ? 'bg-red-500 animate-pulse' : 'bg-gold-500'
-                }`}
+                className={`h-full rounded-full transition-all duration-300 ${ timeLeft <= 5 ? 'bg-red-500 animate-pulse' : 'bg-gold-500' }`}
                 style={{ width: `${(timeLeft / 15) * 100}%` }}
               />
             </div>
           </div>
 
           {/* Current Top Bid Standout Display */}
-          <div className="text-center p-6 rounded-2xl bg-gradient-to-b from-stadium-950 to-stadium-850 border border-gold-500/40 shadow-gold-glow">
-            <span className="text-[11px] font-mono text-slate-400 uppercase tracking-widest block font-bold">
+          <div className="text-center p-6 rounded-2xl bg-gradient-to-b from-stadium-950 to-stadium-850 border border-gold-500/40">
+            <span className="text-[11px] font-mono text-ink-500 uppercase tracking-widest block font-bold">
               CURRENT HIGHEST BID
             </span>
             <span className="font-display font-black text-4xl sm:text-5xl text-gold-400 tracking-tight block my-1">
               {currentBid} <span className="text-lg font-mono text-gold-500">POINTS</span>
             </span>
-            <span className="text-xs font-mono text-slate-300 font-bold block mt-1">
+            <span className="text-xs font-mono text-ink-700 font-bold block mt-1">
               Leader: <span className="text-pitch-400">{highestBidder}</span>
-              {highestBidderTeam && <span className="text-slate-400"> ({highestBidderTeam})</span>}
+              {highestBidderTeam && <span className="text-ink-500"> ({highestBidderTeam})</span>}
             </span>
           </div>
 
           {/* Interactive Bidding Increment Buttons */}
           <div>
-            <span className="text-[11px] font-mono text-slate-400 uppercase font-bold block mb-2">
+            <span className="text-[11px] font-mono text-ink-500 uppercase font-bold block mb-2">
               RAISE BID INCREMENT
             </span>
             {isSpectator ? (
@@ -1137,7 +1131,7 @@ export const AuctionDashboard = () => {
                     key={i}
                     disabled={isSold || isVetoed || !currentLot || currentLot.status !== 'nominated'}
                     onClick={() => handlePlaceBid(btn.inc)}
-                    className="bg-stadium-950 hover:bg-gold-500 hover:text-slate-950 border border-gold-500/40 text-gold-300 font-display font-bold uppercase text-xs py-3.5 rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
+                    className="bg-stadium-950 hover:bg-pitch-500 hover:text-white border border-stadium-700 text-pitch-500 font-display font-bold uppercase text-xs py-3.5 rounded-xl transition-colors active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
                   >
                     <Zap className="w-3.5 h-3.5 fill-current" /> {btn.label}
                   </button>
@@ -1158,7 +1152,7 @@ export const AuctionDashboard = () => {
                   currentLot.status !== 'nominated'
                 }
                 onClick={() => setVetoModalOpen(true)}
-                className="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 disabled:opacity-30 disabled:cursor-not-allowed text-white font-display font-black uppercase text-xs py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95"
+                className="w-full bg-crimson-500 hover:bg-crimson-600 disabled:opacity-30 disabled:cursor-not-allowed text-white font-display font-black uppercase text-xs py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95"
               >
                 <ShieldAlert className="w-4 h-4" /> PLAY T2 VETO TOKEN ({vetoTokens}/2 REMAINING)
               </button>
@@ -1172,7 +1166,7 @@ export const AuctionDashboard = () => {
         {/* Right: Live Gavel Feed (1 Col) */}
         <div className="bg-stadium-900 border border-stadium-800 p-6 rounded-3xl flex flex-col h-[560px]">
           <div className="flex items-center justify-between pb-3 border-b border-stadium-800 mb-3">
-            <h3 className="font-display text-base font-bold uppercase text-white">LIVE GAVEL FEED</h3>
+            <h3 className="font-display text-base font-bold uppercase text-ink-900">LIVE GAVEL FEED</h3>
             <span className="text-[10px] font-mono text-gold-400 font-bold">REAL-TIME LOGS</span>
           </div>
 
@@ -1185,10 +1179,10 @@ export const AuctionDashboard = () => {
               bidHistory.map((b) => (
                 <div
                   key={b.id || Math.random()}
-                  className="p-3 rounded-xl bg-stadium-950 border border-white/5 flex items-center justify-between text-xs"
+                  className="p-3 rounded-xl bg-stadium-950 border border-stadium-750 flex items-center justify-between text-xs"
                 >
                   <div>
-                    <span className="font-display font-bold text-white block truncate max-w-[140px]">
+                    <span className="font-display font-bold text-ink-900 block truncate max-w-[140px]">
                       {b.bidderUsername || b.manager || 'Manager'}
                     </span>
                     <span className="text-[10px] font-mono text-slate-500">
@@ -1206,7 +1200,7 @@ export const AuctionDashboard = () => {
           </div>
 
           {/* Quick Room Stats Footer */}
-          <div className="mt-4 pt-3 border-t border-stadium-800 text-[10px] font-mono text-slate-400 flex items-center justify-between">
+          <div className="mt-4 pt-3 border-t border-stadium-800 text-[10px] font-mono text-ink-500 flex items-center justify-between">
             <span>Sold: {auctionState?.soldLots?.length || 0}</span>
             <span>Unsold: {auctionState?.unsoldLots?.length || 0}</span>
             <span>Vetoed: {auctionState?.vetoedLots?.length || 0}</span>
@@ -1223,11 +1217,7 @@ export const AuctionDashboard = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setBottomTab('squads')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold uppercase text-xs transition-all ${
-                bottomTab === 'squads'
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'bg-stadium-950 text-slate-400 hover:text-white border border-white/5'
-              }`}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold uppercase text-xs transition-all ${ bottomTab === 'squads' ? 'bg-gold-500 text-ink-900' : 'bg-stadium-950 text-ink-500 hover:text-ink-900 border border-stadium-750' }`}
             >
               <Users className="w-4 h-4" />
               FRANCHISE SQUADS ({activeParticipants.length})
@@ -1235,11 +1225,7 @@ export const AuctionDashboard = () => {
 
             <button
               onClick={() => setBottomTab('sold')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold uppercase text-xs transition-all ${
-                bottomTab === 'sold'
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'bg-stadium-950 text-slate-400 hover:text-white border border-white/5'
-              }`}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold uppercase text-xs transition-all ${ bottomTab === 'sold' ? 'bg-gold-500 text-ink-900' : 'bg-stadium-950 text-ink-500 hover:text-ink-900 border border-stadium-750' }`}
             >
               <Trophy className="w-4 h-4" />
               RECENTLY SOLD ({auctionState?.soldLots?.length || 0})
@@ -1247,19 +1233,15 @@ export const AuctionDashboard = () => {
 
             <button
               onClick={() => setBottomTab('participants')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold uppercase text-xs transition-all ${
-                bottomTab === 'participants'
-                  ? 'bg-gold-500 text-slate-950 shadow-gold-glow'
-                  : 'bg-stadium-950 text-slate-400 hover:text-white border border-white/5'
-              }`}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold uppercase text-xs transition-all ${ bottomTab === 'participants' ? 'bg-gold-500 text-ink-900' : 'bg-stadium-950 text-ink-500 hover:text-ink-900 border border-stadium-750' }`}
             >
               <Radio className="w-4 h-4 text-pitch-400" />
               LIVE PARTICIPANTS ({roomData?.participants?.length || 0})
             </button>
           </div>
 
-          <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-pitch-400 animate-ping" />
+          <span className="text-xs font-mono text-ink-500 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-pitch-400" />
             MongoDB Authoritative Sync Active
           </span>
         </div>
@@ -1277,14 +1259,10 @@ export const AuctionDashboard = () => {
                   <button
                     key={p.userId}
                     onClick={() => setSelectedTeamUserId(p.userId)}
-                    className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs font-mono transition-all ${
-                      isSelected
-                        ? 'bg-stadium-950 border-gold-400 text-gold-300 shadow-md ring-1 ring-gold-400/50'
-                        : 'bg-stadium-950/60 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
-                    }`}
+                    className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs font-mono transition-all ${ isSelected ? 'bg-stadium-950 border-gold-400 text-gold-300 shadow-md ring-1 ring-gold-400/50' : 'bg-stadium-950/60 border-stadium-750 text-ink-500 hover:text-ink-900 hover:border-stadium-750' }`}
                   >
-                    <span className="font-bold font-display text-white">{p.teamName}</span>
-                    <span className="text-[10px] bg-stadium-850 px-2 py-0.5 rounded text-slate-400">
+                    <span className="font-bold font-display text-ink-900">{p.teamName}</span>
+                    <span className="text-[10px] bg-stadium-850 px-2 py-0.5 rounded text-ink-500">
                       {squadCount}/{maxSquad} Players
                     </span>
                     <span className="text-[10px] text-gold-400 font-bold">
@@ -1297,15 +1275,15 @@ export const AuctionDashboard = () => {
 
             {/* Currently Selected Team Header & Cards */}
             {currentViewedTeam ? (
-              <div className="bg-stadium-950 border border-white/5 p-5 rounded-2xl space-y-4">
+              <div className="bg-stadium-950 border border-stadium-750 p-5 rounded-2xl space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stadium-800">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-display font-black text-xl text-white">
+                      <h3 className="font-display font-black text-xl text-ink-900">
                         {currentViewedTeam.teamName}
                       </h3>
                       {currentViewedTeam.isHost && (
-                        <span className="bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-amber-500/40">
+                        <span className="bg-stadium-800 text-amber-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-stadium-700">
                           HOST
                         </span>
                       )}
@@ -1315,28 +1293,28 @@ export const AuctionDashboard = () => {
                         </span>
                       )}
                     </div>
-                    <span className="text-xs font-mono text-slate-400">
-                      Manager: <strong className="text-slate-200">@{currentViewedTeam.username}</strong>
+                    <span className="text-xs font-mono text-ink-500">
+                      Manager: <strong className="text-ink-900">@{currentViewedTeam.username}</strong>
                     </span>
                   </div>
 
                   <div className="flex items-center gap-4 text-xs font-mono">
                     <div className="bg-stadium-900 border border-gold-500/30 px-3.5 py-1.5 rounded-xl">
-                      <span className="text-slate-400 block text-[10px]">PURSE REMAINING</span>
+                      <span className="text-ink-500 block text-[10px]">PURSE REMAINING</span>
                       <strong className="text-gold-300 text-sm font-display">
                         {currentViewedTeam.budgetRemaining !== undefined ? currentViewedTeam.budgetRemaining : formatPurse} PTS
                       </strong>
                     </div>
 
-                    <div className="bg-stadium-900 border border-white/10 px-3.5 py-1.5 rounded-xl">
-                      <span className="text-slate-400 block text-[10px]">SPENT</span>
-                      <strong className="text-slate-200 text-sm font-display">
+                    <div className="bg-stadium-900 border border-stadium-750 px-3.5 py-1.5 rounded-xl">
+                      <span className="text-ink-500 block text-[10px]">SPENT</span>
+                      <strong className="text-ink-900 text-sm font-display">
                         {(currentViewedTeam.squad || []).reduce((sum, s) => sum + (s.acquiredPrice || 0), 0)} PTS
                       </strong>
                     </div>
 
-                    <div className="bg-stadium-900 border border-white/10 px-3.5 py-1.5 rounded-xl">
-                      <span className="text-slate-400 block text-[10px]">SQUAD</span>
+                    <div className="bg-stadium-900 border border-stadium-750 px-3.5 py-1.5 rounded-xl">
+                      <span className="text-ink-500 block text-[10px]">SQUAD</span>
                       <strong className="text-pitch-400 text-sm font-display">
                         {(currentViewedTeam.squad || []).length} / {roomData?.format === 'T20' ? 13 : 15}
                       </strong>
@@ -1359,11 +1337,11 @@ export const AuctionDashboard = () => {
                       const playerName = cardObj.playerName || cardObj.name || 'Cricketer';
                       const role = cardObj.role || 'Batter';
                       const roleBadgeColor = {
-                        Batter: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-                        Bowler: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                        Batter: 'bg-stadium-800 text-amber-300 border-stadium-700',
+                        Bowler: 'bg-stadium-800 text-emerald-300 border-stadium-700',
                         'All-Rounder': 'bg-purple-500/20 text-purple-300 border-purple-500/40',
                         Wicketkeeper: 'bg-sky-500/20 text-sky-300 border-sky-500/40'
-                      }[role] || 'bg-slate-700 text-slate-300 border-slate-600';
+                      }[role] || 'bg-slate-700 text-ink-700 border-slate-600';
 
                       const ovrVal = typeof cardObj.ovr === 'object' ? (cardObj.ovr.t20 || 90) : (cardObj.ovr || cardObj.overallRating || 90);
                       const playerImg = cardObj.playerImage || cardObj.imageUrl || cardObj.avatarUrl;
@@ -1373,7 +1351,7 @@ export const AuctionDashboard = () => {
                           key={cardObj.cardId || cardObj._id || `${cardObj.playerId || 'card'}_${idx}`}
                           className="bg-stadium-900 border border-gold-500/20 hover:border-gold-400/60 rounded-xl p-2.5 flex flex-col justify-between transition-all hover:scale-[1.02] shadow-sm relative overflow-hidden group"
                         >
-                          <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-stadium-950 mb-2 border border-white/5">
+                          <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-stadium-950 mb-2 border border-stadium-750">
                             {playerImg ? (
                               <img
                                 src={playerImg}
@@ -1390,7 +1368,7 @@ export const AuctionDashboard = () => {
                           </div>
 
                           <div>
-                            <span className="font-display font-bold text-xs text-white truncate block">
+                            <span className="font-display font-bold text-xs text-ink-900 truncate block">
                               {playerName}
                             </span>
                             <div className="flex items-center justify-between mt-1">
@@ -1448,10 +1426,10 @@ export const AuctionDashboard = () => {
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <span className="font-display font-bold text-sm text-white truncate block">
+                        <span className="font-display font-bold text-sm text-ink-900 truncate block">
                           {lotName}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400 block truncate">
+                        <span className="text-[10px] font-mono text-ink-500 block truncate">
                           {lot.country || ''} {lot.role ? `• ${lot.role}` : ''}
                         </span>
                         <div className="mt-1 flex items-center justify-between text-xs font-mono">
@@ -1483,35 +1461,27 @@ export const AuctionDashboard = () => {
               return (
                 <div
                   key={p.userId}
-                  className={`bg-stadium-950 border p-4 rounded-2xl space-y-3 transition-colors ${
-                    isMe
-                      ? 'border-gold-500/60 shadow-gold-glow'
-                      : 'border-white/5 hover:border-white/20'
-                  }`}
+                  className={`bg-stadium-950 border p-4 rounded-2xl space-y-3 transition-colors ${ isMe ? 'border-gold-500/60 ' : 'border-stadium-750 hover:border-stadium-750' }`}
                 >
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-display font-bold text-sm text-white">
+                        <span className="font-display font-bold text-sm text-ink-900">
                           {p.teamName || `${p.username}'s XI`}
                         </span>
                         {p.isHost && (
-                          <span className="bg-amber-500/20 text-amber-300 text-[9px] font-mono font-bold px-1.5 py-0.2 rounded border border-amber-500/40">
+                          <span className="bg-stadium-800 text-amber-300 text-[9px] font-mono font-bold px-1.5 py-0.2 rounded border border-stadium-700">
                             HOST
                           </span>
                         )}
                       </div>
-                      <span className="text-xs font-mono text-slate-400">
+                      <span className="text-xs font-mono text-ink-500">
                         @{p.username} {isMe && '(You)'}
                       </span>
                     </div>
 
                     <span
-                      className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border ${
-                        isPPlayer
-                          ? 'bg-pitch-500/10 text-pitch-300 border-pitch-500/30'
-                          : 'bg-electric-500/10 text-electric-300 border-electric-500/30'
-                      }`}
+                      className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border ${ isPPlayer ? 'bg-pitch-500/10 text-pitch-300 border-pitch-500/30' : 'bg-electric-500/10 text-electric-300 border-electric-500/30' }`}
                     >
                       {p.role}
                     </span>

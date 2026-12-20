@@ -39,7 +39,7 @@ export const PlayerComparisonModal = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -56,7 +56,7 @@ export const PlayerComparisonModal = ({
               <span className="text-[10px] font-mono text-gold-400 font-bold uppercase tracking-widest block">
                 HEAD-TO-HEAD TACTICAL COMPARISON
               </span>
-              <h2 className="font-display text-2xl font-black uppercase text-white">
+              <h2 className="font-display text-2xl font-black uppercase text-ink-900">
                 SQUAD ROSTER COMPARISON
               </h2>
             </div>
@@ -64,7 +64,7 @@ export const PlayerComparisonModal = ({
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-ink-500 hover:text-ink-900 flex items-center justify-center transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -73,9 +73,9 @@ export const PlayerComparisonModal = ({
         {/* Content Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Selectors Bar */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-stadium-950/40 p-4 rounded-2xl border border-white/5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-stadium-950/40 p-4 rounded-2xl border border-stadium-750">
             <div>
-              <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1.5">
+              <label className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1.5">
                 Player 1 Selection
               </label>
               <select
@@ -84,7 +84,7 @@ export const PlayerComparisonModal = ({
                   sound.playClick();
                   setPlayer1Id(e.target.value);
                 }}
-                className="w-full bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-gold-500"
+                className="w-full bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-ink-900 focus:outline-none focus:border-gold-500"
               >
                 {squad.map((p) => (
                   <option key={p._id} value={p._id}>
@@ -95,7 +95,7 @@ export const PlayerComparisonModal = ({
             </div>
 
             <div>
-              <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1.5">
+              <label className="text-[10px] font-mono text-ink-500 uppercase font-bold block mb-1.5">
                 Player 2 Selection
               </label>
               <select
@@ -104,7 +104,7 @@ export const PlayerComparisonModal = ({
                   sound.playClick();
                   setPlayer2Id(e.target.value);
                 }}
-                className="w-full bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-gold-500"
+                className="w-full bg-stadium-900 border border-stadium-700 rounded-xl px-3 py-2 text-xs font-mono text-ink-900 focus:outline-none focus:border-gold-500"
               >
                 {squad.map((p) => (
                   <option key={p._id} value={p._id}>
@@ -125,7 +125,7 @@ export const PlayerComparisonModal = ({
             </div>
 
             {/* Middle Attribute Comparison Bars (6 cols) */}
-            <div className="md:col-span-6 space-y-3 bg-stadium-950 p-4 rounded-2xl border border-white/5">
+            <div className="md:col-span-6 space-y-3 bg-stadium-950 p-4 rounded-2xl border border-stadium-750">
               <div className="flex items-center justify-between text-[11px] font-mono font-bold border-b border-stadium-800 pb-2 mb-2">
                 <span className="text-gold-400 truncate max-w-[130px]">{player1?.shortName || player1?.name}</span>
                 <span className="text-slate-500 uppercase tracking-widest text-[9px]">1–120 Scale</span>
@@ -141,11 +141,11 @@ export const PlayerComparisonModal = ({
                 return (
                   <div key={attr.key} className="space-y-1">
                     <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className={`font-bold ${p1Adv ? 'text-gold-400 font-black' : 'text-slate-400'}`}>
+                      <span className={`font-bold ${p1Adv ? 'text-gold-400 font-black' : 'text-ink-500'}`}>
                         {v1} {p1Adv && '▲'}
                       </span>
-                      <span className="text-slate-300 text-[10px] uppercase font-bold">{attr.label}</span>
-                      <span className={`font-bold ${p2Adv ? 'text-cyan-400 font-black' : 'text-slate-400'}`}>
+                      <span className="text-ink-700 text-[10px] uppercase font-bold">{attr.label}</span>
+                      <span className={`font-bold ${p2Adv ? 'text-cyan-400 font-black' : 'text-ink-500'}`}>
                         {p2Adv && '▲'} {v2}
                       </span>
                     </div>
@@ -161,7 +161,7 @@ export const PlayerComparisonModal = ({
                       {/* Player 2 bar */}
                       <div className="bg-stadium-900 rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-300 ${p2Adv ? 'bg-cyan-500' : 'bg-cyan-500/40'}`}
+                          className={`h-full rounded-full transition-all duration-300 ${p2Adv ? 'bg-pitch-500' : 'bg-cyan-500/40'}`}
                           style={{ width: `${Math.min(100, (v2 / 120) * 100)}%` }}
                         />
                       </div>

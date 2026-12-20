@@ -69,7 +69,7 @@ export const JoinRoleModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stadium-950/85 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -83,14 +83,14 @@ export const JoinRoleModal = ({
               <span className="bg-gold-500/20 text-gold-400 border border-gold-500/40 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase">
                 {room?.format || 'T20'} ARENA PREVIEW
               </span>
-              <span className="text-xs font-mono text-slate-400">
-                Code: <strong className="text-white font-bold">{room?.roomCode}</strong>
+              <span className="text-xs font-mono text-ink-500">
+                Code: <strong className="text-ink-900 font-bold">{room?.roomCode}</strong>
               </span>
             </div>
-            <h2 className="font-display text-2xl font-black uppercase text-white tracking-wide">
+            <h2 className="font-display text-2xl font-black uppercase text-ink-900 tracking-wide">
               {room?.name || 'Multiplayer Championship'}
             </h2>
-            <p className="text-xs font-mono text-slate-400 mt-0.5">
+            <p className="text-xs font-mono text-ink-500 mt-0.5">
               Host: <strong className="text-gold-400">{room?.hostUsername}</strong>
             </p>
           </div>
@@ -101,7 +101,7 @@ export const JoinRoleModal = ({
                 sound.playClick();
                 onClose();
               }}
-              className="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-stadium-800 transition-colors"
+              className="text-ink-500 hover:text-ink-900 p-2 rounded-xl hover:bg-stadium-800 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -110,18 +110,18 @@ export const JoinRoleModal = ({
 
         {/* Real-time Room Capacity Metrics */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="bg-stadium-950 p-3.5 rounded-2xl border border-white/5 text-center">
-            <span className="text-[10px] font-mono text-slate-400 uppercase block">Active Players</span>
+          <div className="bg-stadium-950 p-3.5 rounded-2xl border border-stadium-750 text-center">
+            <span className="text-[10px] font-mono text-ink-500 uppercase block">Active Players</span>
             <span className={`font-display font-black text-2xl ${isPlayerSlotsFull ? 'text-red-400' : 'text-pitch-400'}`}>
               {activePlayers} / 6
             </span>
-            <span className="text-[10px] font-mono text-slate-400 block mt-0.5">
+            <span className="text-[10px] font-mono text-ink-500 block mt-0.5">
               {isPlayerSlotsFull ? 'SLOTS FULL' : `${6 - activePlayers} Available`}
             </span>
           </div>
 
-          <div className="bg-stadium-950 p-3.5 rounded-2xl border border-white/5 text-center">
-            <span className="text-[10px] font-mono text-slate-400 uppercase block">Min Required</span>
+          <div className="bg-stadium-950 p-3.5 rounded-2xl border border-stadium-750 text-center">
+            <span className="text-[10px] font-mono text-ink-500 uppercase block">Min Required</span>
             <span className="font-display font-black text-2xl text-gold-400">
               2
             </span>
@@ -130,12 +130,12 @@ export const JoinRoleModal = ({
             </span>
           </div>
 
-          <div className="bg-stadium-950 p-3.5 rounded-2xl border border-white/5 text-center">
-            <span className="text-[10px] font-mono text-slate-400 uppercase block">Spectators</span>
+          <div className="bg-stadium-950 p-3.5 rounded-2xl border border-stadium-750 text-center">
+            <span className="text-[10px] font-mono text-ink-500 uppercase block">Spectators</span>
             <span className="font-display font-black text-2xl text-electric-400">
               {spectatorsCount}
             </span>
-            <span className="text-[10px] font-mono text-slate-400 block mt-0.5">
+            <span className="text-[10px] font-mono text-ink-500 block mt-0.5">
               Watching Live
             </span>
           </div>
@@ -151,7 +151,7 @@ export const JoinRoleModal = ({
 
         {/* Explicit Role Selection (Two Cards) */}
         <div className="space-y-3">
-          <label className="text-xs font-mono text-slate-300 font-bold uppercase block">
+          <label className="text-xs font-mono text-ink-700 font-bold uppercase block">
             Select Your Role in this Arena:
           </label>
 
@@ -164,13 +164,7 @@ export const JoinRoleModal = ({
                   setSelectedRole('player');
                 }
               }}
-              className={`p-5 rounded-2xl border transition-all cursor-pointer relative ${
-                isPlayerSlotsFull || !isPlayerJoiningAllowed
-                  ? 'bg-stadium-950/60 border-red-500/30 opacity-70 cursor-not-allowed'
-                  : selectedRole === 'player'
-                  ? 'bg-pitch-500/10 border-pitch-400 shadow-pitch-glow'
-                  : 'bg-stadium-950 border-stadium-800 hover:border-stadium-700'
-              }`}
+              className={`p-5 rounded-2xl border transition-all cursor-pointer relative ${ isPlayerSlotsFull || !isPlayerJoiningAllowed ? 'bg-stadium-950/60 border-red-500/30 opacity-70 cursor-not-allowed' : selectedRole === 'player' ? 'bg-pitch-500/10 border-pitch-400' : 'bg-stadium-950 border-stadium-800 hover:border-stadium-700' }`}
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="w-9 h-9 rounded-xl bg-pitch-500/20 border border-pitch-500/40 flex items-center justify-center text-pitch-400">
@@ -187,10 +181,10 @@ export const JoinRoleModal = ({
                 )}
               </div>
 
-              <h3 className="font-display text-lg font-bold uppercase text-white">
+              <h3 className="font-display text-lg font-bold uppercase text-ink-900">
                 JOIN AS PLAYER
               </h3>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-ink-500 mt-1 leading-relaxed">
                 Take command of a franchise, nominate players, place live bids in the mega auction, and lock playing XIs.
               </p>
 
@@ -210,13 +204,7 @@ export const JoinRoleModal = ({
                   setSelectedRole('spectator');
                 }
               }}
-              className={`p-5 rounded-2xl border transition-all cursor-pointer relative ${
-                !isSpectatorsAllowed
-                  ? 'bg-stadium-950/60 border-slate-800 opacity-60 cursor-not-allowed'
-                  : selectedRole === 'spectator'
-                  ? 'bg-electric-500/10 border-electric-400 shadow-electric-glow'
-                  : 'bg-stadium-950 border-stadium-800 hover:border-stadium-700'
-              }`}
+              className={`p-5 rounded-2xl border transition-all cursor-pointer relative ${ !isSpectatorsAllowed ? 'bg-stadium-950/60 border-slate-800 opacity-60 cursor-not-allowed' : selectedRole === 'spectator' ? 'bg-electric-500/10 border-electric-400 ' : 'bg-stadium-950 border-stadium-800 hover:border-stadium-700' }`}
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="w-9 h-9 rounded-xl bg-electric-500/20 border border-electric-500/40 flex items-center justify-center text-electric-400">
@@ -227,10 +215,10 @@ export const JoinRoleModal = ({
                 </span>
               </div>
 
-              <h3 className="font-display text-lg font-bold uppercase text-white">
+              <h3 className="font-display text-lg font-bold uppercase text-ink-900">
                 JOIN AS SPECTATOR
               </h3>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-ink-500 mt-1 leading-relaxed">
                 Watch live auction bids, inspect real player photos & 1–120 OVR cards, view match ball-by-ball commentary and worm graphs.
               </p>
             </div>
@@ -240,7 +228,7 @@ export const JoinRoleModal = ({
         {/* Inputs conditional on selected role */}
         {selectedRole === 'player' && (
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-slate-300 uppercase block font-bold">
+            <label className="text-xs font-mono text-ink-700 uppercase block font-bold">
               Your Franchise Name
             </label>
             <input
@@ -249,7 +237,7 @@ export const JoinRoleModal = ({
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
               placeholder="e.g. Bangalore Royal Titans"
-              className="w-full bg-stadium-950 border border-pitch-500/40 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-pitch-400 font-mono"
+              className="w-full bg-stadium-950 border border-pitch-500/40 rounded-xl px-4 py-3 text-xs text-ink-900 placeholder-ink-500 focus:outline-none focus:ring-1 focus:ring-pitch-400 font-mono"
             />
           </div>
         )}
@@ -257,7 +245,7 @@ export const JoinRoleModal = ({
         {/* Password input if room is protected */}
         {requiresPassword && (
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-slate-300 uppercase block font-bold flex items-center gap-1.5">
+            <label className="text-xs font-mono text-ink-700 uppercase block font-bold flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-gold-400" /> Room / Invitation Passcode
             </label>
             <input
@@ -266,7 +254,7 @@ export const JoinRoleModal = ({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter room password"
-              className="w-full bg-stadium-950 border border-gold-500/40 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-gold-400 font-mono"
+              className="w-full bg-stadium-950 border border-gold-500/40 rounded-xl px-4 py-3 text-xs text-ink-900 placeholder-ink-500 focus:outline-none focus:ring-1 focus:ring-gold-400 font-mono"
             />
           </div>
         )}
@@ -275,13 +263,7 @@ export const JoinRoleModal = ({
         <button
           onClick={() => handleJoin()}
           disabled={loading || !selectedRole}
-          className={`w-full font-display uppercase font-bold text-xs py-4 rounded-2xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-xl ${
-            !selectedRole || loading
-              ? 'bg-stadium-800 text-slate-500 cursor-not-allowed'
-              : selectedRole === 'player'
-              ? 'bg-pitch-500 hover:bg-pitch-400 text-slate-950 shadow-pitch-glow'
-              : 'bg-electric-500 hover:bg-electric-400 text-slate-950 shadow-electric-glow'
-          }`}
+          className={`w-full font-display uppercase font-bold text-xs py-4 rounded-2xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-xl ${ !selectedRole || loading ? 'bg-stadium-800 text-slate-500 cursor-not-allowed' : selectedRole === 'player' ? 'bg-pitch-500 hover:bg-pitch-400 text-ink-900' : 'bg-electric-500 hover:bg-electric-400 text-ink-900 ' }`}
         >
           {loading ? (
             'AUTHENTICATING DUGOUT ACCESS...'
